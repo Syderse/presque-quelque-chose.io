@@ -1,7 +1,7 @@
 ---
 title: "À la racine"
 date: 2026-12-08
-draft: true
+draft: false
 weight: 20
 description: "Déportation ou transplantation : la bataille des mots autour des enfants dits de la Creuse."
 tags:

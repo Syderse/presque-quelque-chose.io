@@ -1,7 +1,7 @@
 ---
 title: "Bisbille de Bismillah"
 date: 2026-12-08
-draft: true
+draft: false
 weight: 30
 description: "« Bismillah c’est les ténèbres » : quand la police imite le parler des jeunes, et que les jeunes s’en moquent."
 tags:
