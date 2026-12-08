@@ -1,0 +1,4 @@
+{{ define "main" }}
+{{/* Pages 2…N de l'index (créées par content/antenne-radio/_content.gotmpl). */}}
+{{ partial "antenne/index.html" (dict "pageno" (.Params.pageno | default 1)) }}
+{{ end }}

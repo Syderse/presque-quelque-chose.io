@@ -1,0 +1,16 @@
+{{/* Pagination de l'index antenne radio : précédent, numéros, suivant.
+     Page 1 = /antenne-radio/, page n = /antenne-radio/page/n/. */}}
+{{- $base := .base -}}{{- $cur := .pageno -}}{{- $n := .pages -}}
+{{- if gt $n 1 -}}
+<nav class="pager" aria-label="Pages de l'index" data-antenne-pager>
+  {{- $url := dict -}}
+  {{- range seq $n -}}{{- $url = merge $url (dict (string .) (cond (eq . 1) $base (printf "%spage/%d/" $base .))) -}}{{- end -}}
+  {{ if gt $cur 1 }}<a class="pager-step" rel="prev" href="{{ index $url (string (sub $cur 1)) }}">← précédente</a>{{ end }}
+  <ol class="pager-list">
+    {{- range seq $n }}
+    <li>{{ if eq . $cur }}<span class="pager-current" aria-current="page">{{ . }}</span>{{ else }}<a href="{{ index $url (string .) }}">{{ . }}</a>{{ end }}</li>
+    {{- end }}
+  </ol>
+  {{ if lt $cur $n }}<a class="pager-step" rel="next" href="{{ index $url (string (add $cur 1)) }}">suivante →</a>{{ end }}
+</nav>
+{{- end -}}

@@ -2159,6 +2159,41 @@ caption {
   font-variant-numeric: tabular-nums;
 }
 
+/* Pagination : numéros en mono, page courante en aplat de l'encre de section. */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  margin: 1rem 0;
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+.pager-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.pager-list li + li {
+  margin-top: 0;
+}
+.pager a,
+.pager a:visited {
+  color: var(--fg);
+}
+.pager-current {
+  padding-inline: 0.3em;
+  color: var(--on-ink);
+  background: var(--sec-ink);
+}
+.pager-step:last-child {
+  margin-left: auto;
+}
+
 /* Table : un peu plus compacte que le corps, chiffres tabulaires pour les dates. */
 .antenne-table {
   font-size: 0.95rem;

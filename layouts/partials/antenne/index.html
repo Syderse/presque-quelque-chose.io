@@ -1,0 +1,186 @@
+{{/* Antenne radio (P18) — index de veille en table statique, sur le socle
+     site.css. Le JSON whitelisté est lu au build (readFile | Unmarshal) ; on
+     n'affiche que les champs déjà exposés, 50 par page (page 1 = liste de
+     section, pages 2…N créées par content/antenne-radio/_content.gotmpl).
+     Tout est lisible sans JS. Le filtre (révélé par JS) cherche dans tout
+     l'index : il charge le JSON public à la première frappe seulement.
+     Contexte : dict "pageno" (numéro, à partir de 1). */}}
+{{ $pageno := .pageno | default 1 }}
+{{ $per := 50 }}
+{{ $section := site.GetPage "/antenne-radio" }}
+{{ $publicPath := "static/antenne-radio/index.json" }}
+{{ $data := dict "generated_at" "" "item_count" 0 "items" (slice) "schema_version" "" "sources" (slice) }}
+{{ if fileExists $publicPath }}
+  {{ $data = readFile $publicPath | transform.Unmarshal }}
+{{ end }}
+{{ $items := slice }}
+{{ $sources := slice }}
+{{ $generatedAt := "" }}
+{{ with $data.items }}{{ $items = . }}{{ end }}
+{{ with $data.sources }}{{ $sources = . }}{{ end }}
+{{ with $data.generated_at }}{{ $generatedAt = . }}{{ end }}
+{{ $generatedLabel := "non datée" }}
+{{ if $generatedAt }}{{ $generatedLabel = (time $generatedAt).Format "2006-01-02 15:04 UTC" }}{{ end }}
+{{ $items = sort $items "published_at" "desc" }}
+{{ $total := len $items }}
+{{ $pages := int (math.Ceil (div (float (math.Max $total 1)) $per)) }}
+{{ $slice := $items | after (mul (sub $pageno 1) $per) | first $per }}
+{{ $base := $section.RelPermalink }}
+
+<div class="antenne">
+
+  <header class="list-head page-head">
+    <p class="page-kicker">section</p>
+    {{ with partial "functions/section-no.html" $section }}<span class="page-no" aria-hidden="true">{{ . }}</span>{{ end }}
+    <h1 class="list-title"><span class="hl hl-sec">{{ $section.Title }}</span></h1>
+    {{ if eq $pageno 1 }}
+      {{ with $section.Content }}<div class="list-intro">{{ . }}</div>
+      {{ else }}{{ with $section.Description }}<p class="list-intro">{{ . }}</p>{{ end }}{{ end }}
+    {{ end }}
+    <p class="antenne-meta kicker">
+      {{ $total }} signaux · {{ len $sources }} sources · mise à jour {{ $generatedLabel }}{{ if gt $pages 1 }} · page {{ $pageno }} sur {{ $pages }}{{ end }}
+    </p>
+  </header>
+
+  {{ if $items }}
+    {{/* Filtre minimal sans dépendance, révélé par JS (caché sinon). */}}
+    <div class="antenne-filter" data-antenne-filter hidden>
+      <label class="kicker" for="antenne-q">filtrer</label>
+      <input id="antenne-q" type="search" autocomplete="off" placeholder="titre, source, langue, DOI…">
+      <span class="antenne-filter-count" data-antenne-count aria-live="polite"></span>
+    </div>
+
+    {{ $pager := partial "antenne/pager.html" (dict "base" $base "pageno" $pageno "pages" $pages) }}
+    {{ $pager }}
+
+    <table class="antenne-table" data-antenne-table>
+      <caption class="visually-hidden">Index public des signaux de veille</caption>
+      <thead>
+        <tr>
+          <th scope="col">source</th>
+          <th scope="col">titre</th>
+          <th scope="col">date</th>
+          <th scope="col">langue</th>
+          <th scope="col">doi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{ range $slice }}
+          {{ $dateLabel := "—" }}
+          {{ with .published_at }}{{ $dateLabel = (time .).Format "2006-01-02" }}{{ end }}
+          <tr>
+            <td data-label="source">{{ .source_name }}</td>
+            <td data-label="titre">
+              <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>
+            </td>
+            <td data-label="date"><time datetime="{{ .published_at }}">{{ $dateLabel }}</time></td>
+            <td data-label="langue"><span class="smallcaps">{{ .language }}</span></td>
+            <td data-label="doi">
+              {{ with .doi }}<a href="https://doi.org/{{ . }}" target="_blank" rel="noopener noreferrer">{{ . }}</a>{{ else }}—{{ end }}
+            </td>
+          </tr>
+        {{ end }}
+      </tbody>
+    </table>
+
+    {{ $pager }}
+  {{ else }}
+    <p class="antenne-empty">Aucun index public validé n'est disponible pour le moment.</p>
+  {{ end }}
+
+  <section class="antenne-about" aria-labelledby="antenne-about-title">
+    <h2 id="antenne-about-title" class="antenne-about-title">à propos &amp; retrait</h2>
+    <p><span class="smallcaps">Finalité.</span> Veille académique non commerciale sur les études radiophoniques. Aucune publicité, aucune exploitation commerciale.</p>
+    <p><span class="smallcaps">Données.</span> L'index ne republie que des métadonnées librement accessibles (titre, source, date, lien d'origine, langue, DOI). Aucun texte intégral, résumé ni donnée personnelle. Les liens pointent vers les sources originales ; les droits restent à leurs auteurs et éditeurs.</p>
+    <p><span class="smallcaps">Retrait.</span> Toute demande de retrait peut être adressée par courriel et sera traitée dans les meilleurs délais.</p>
+
+    {{ with $sources }}
+      <h3 class="antenne-about-subtitle">sources référencées</h3>
+      <ul class="antenne-sources">
+        {{ range . }}
+          <li>
+            <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .name }}</a>
+            {{ with .attribution_text }}<span class="antenne-source-note">{{ . }}</span>{{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    {{ end }}
+  </section>
+
+</div>
+
+<script>
+  // Filtre sans dépendance, sur tout l'index (pas seulement la page affichée) :
+  // à la première frappe, charge le JSON public déjà servi (/antenne-radio/index.json),
+  // puis affiche les correspondances à la place de la page ; vide, on revient
+  // à la page et à sa pagination. Sans JS, la table paginée reste entière.
+  (function () {
+    var box = document.querySelector('[data-antenne-filter]');
+    var input = document.getElementById('antenne-q');
+    var tbody = document.querySelector('[data-antenne-table] tbody');
+    var count = document.querySelector('[data-antenne-count]');
+    var pagers = document.querySelectorAll('[data-antenne-pager]');
+    if (!box || !input || !tbody) return;
+    box.hidden = false;
+    var pageRows = tbody.innerHTML;
+    var all = null, loading = null;
+
+    function load() {
+      if (!loading) loading = fetch('/antenne-radio/index.json')
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          all = (d.items || []).slice().sort(function (a, b) {
+            return String(b.published_at || '').localeCompare(String(a.published_at || ''));
+          });
+        });
+      return loading;
+    }
+    function cell(label, child) {
+      var td = document.createElement('td');
+      td.setAttribute('data-label', label);
+      if (typeof child === 'string') td.textContent = child; else td.appendChild(child);
+      return td;
+    }
+    function link(href, text) {
+      if (!/^https?:\/\//.test(href || '')) return document.createTextNode(text);
+      var a = document.createElement('a');
+      a.href = href; a.textContent = text; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      return a;
+    }
+    function row(it) {
+      var tr = document.createElement('tr');
+      var day = (it.published_at || '').slice(0, 10) || '—';
+      var t = document.createElement('time');
+      t.dateTime = it.published_at || ''; t.textContent = day;
+      var lang = document.createElement('span');
+      lang.className = 'smallcaps'; lang.textContent = it.language || '';
+      tr.appendChild(cell('source', it.source_name || ''));
+      tr.appendChild(cell('titre', link(it.url, it.title || '')));
+      tr.appendChild(cell('date', t));
+      tr.appendChild(cell('langue', lang));
+      tr.appendChild(cell('doi', it.doi ? link('https://doi.org/' + it.doi, it.doi) : '—'));
+      return tr;
+    }
+    function render() {
+      var q = input.value.trim().toLowerCase();
+      if (!q) {
+        tbody.innerHTML = pageRows;
+        count.textContent = '';
+        pagers.forEach(function (p) { p.hidden = false; });
+        return;
+      }
+      load().then(function () {
+        if (input.value.trim().toLowerCase() !== q) return; // frappe plus récente
+        var hits = all.filter(function (it) {
+          return [it.source_name, it.title, it.published_at, it.language, it.doi]
+            .join(' ').toLowerCase().indexOf(q) !== -1;
+        });
+        tbody.textContent = '';
+        hits.forEach(function (it) { tbody.appendChild(row(it)); });
+        count.textContent = hits.length + ' / ' + all.length;
+        pagers.forEach(function (p) { p.hidden = true; });
+      }).catch(function () { count.textContent = 'index indisponible'; });
+    }
+    input.addEventListener('input', render);
+  })();
+</script>

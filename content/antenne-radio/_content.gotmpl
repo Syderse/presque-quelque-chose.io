@@ -1,0 +1,25 @@
+{{/* Antenne radio — pages 2…N de l'index, 50 signaux par page.
+     Content adapter : on ne crée que des coquilles numérotées (/antenne-radio/page/2/…),
+     sans aucun champ du JSON ; le gabarit antenne-radio/single.html relit le JSON
+     whitelisté et n'en affiche que la tranche. La page 1 reste la liste de section.
+     build.list = never : ces pages n'entrent dans aucune collection (accueil,
+     hasard, compte de pièces, RSS, sitemap). Le dict build doit être complet :
+     une clé omise vaut zéro, et render vide = page jamais rendue. */}}
+{{ $per := 50 }}
+{{ $path := "static/antenne-radio/index.json" }}
+{{ if fileExists $path }}
+  {{ $data := readFile $path | transform.Unmarshal }}
+  {{ $n := len (or $data.items slice) }}
+  {{ $pages := int (math.Ceil (div (float $n) $per)) }}
+  {{ range seq 2 (cond (ge $pages 2) $pages 1) }}
+    {{ if ge $pages 2 }}
+      {{ $.AddPage (dict
+        "path" (printf "page/%d" .)
+        "title" (printf "antenne radio, page %d" .)
+        "kind" "page"
+        "build" (dict "list" "never" "render" "always" "publishResources" true)
+        "params" (dict "pageno" . "pages" $pages)
+      ) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
