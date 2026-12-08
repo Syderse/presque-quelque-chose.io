@@ -13,7 +13,7 @@ authors:
   - Mathieu Allag
 ---
 
-{{< embed type="acast" src="https://embed.acast.com/66f2a18a7a3d63d20ff5a0b5/6707c373faebb1a9f1130c03" height="110" >}}
+{{< embed type="youtube" id="DMeta_IdoBs" title="Autour du pot #3 : Pot-au-feu" >}}
 
 **Pot-au-feu** - masculin. Plat traditionnel de la cuisine française, composé de viande de bœuf cuisant dans un bouillon aromatisé par des légumes et un bouquet garni.
 

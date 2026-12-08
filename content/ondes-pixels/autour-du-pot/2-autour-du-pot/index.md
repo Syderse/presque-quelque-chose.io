@@ -13,7 +13,7 @@ authors:
   - Mathieu Allag
 ---
 
-{{< embed type="acast" src="https://embed.acast.com/66f2a18a7a3d63d20ff5a0b5/66feb97be43e42d91756409d" height="110" >}}
+{{< embed type="youtube" id="d9TYgLjotJ8" title="Autour du pot #2 : Plat de résistance" >}}
 
 **Plat de résistance** - masculin. Ce qui constitue le _coeur_ d'un repas, plat le plus copieux.
 

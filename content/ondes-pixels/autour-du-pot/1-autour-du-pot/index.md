@@ -13,7 +13,7 @@ authors:
   - Mathieu Allag
 ---
 
-{{< embed type="acast" src="https://embed.acast.com/66f2a18a7a3d63d20ff5a0b5/66f6d223bc593991487a515c" height="110" >}}
+{{< embed type="youtube" id="X2l8-0ZLmkg" title="Autour du pot #1 : Coup de feu" >}}
 
 **Pôt** - nom commun. Cantine de l’École normale supérieure, et par extension, repas de cette cantine.
 
