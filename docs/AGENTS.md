@@ -1,8 +1,8 @@
 # AGENTS.md - presque-quelque-chose.com
 
 **Version :** 9.0, fiche lightweight
-**Dernier audit :** 2026-05-15
-**Stack observee :** Hugo Extended `0.160.1`, pnpm `10.14.0`, Tailwind CSS v4, Hugo Blox vendorie, D3, Supabase, Hugo Pipes/ESBuild.
+**Dernier audit :** 2026-12-08
+**Stack observee :** Hugo Extended `0.160.1`, pnpm `10.14.0`, un CSS ecrit a la main (`assets/css/site.css`), Supabase, Hugo Pipes/ESBuild, Pagefind.
 
 Ce fichier est surtout une fiche de reprise pour Codex. Lire ceci, puis verifier l'etat reel avec `git status --short` et les fichiers sources. Ne jamais supposer que le worktree est propre.
 
@@ -26,9 +26,9 @@ Par defaut :
 - ne charger une image que si elle porte un contenu reel ou une identite impossible a rendre proprement en CSS ;
 - eviter les animations infinies decoratives, `transition-all`, `will-change` permanent, grands `filter`, `drop-shadow`, `backdrop-filter` et `backdrop-blur` ;
 - limiter les transitions a `opacity`, `transform`, couleurs et bordures ;
-- charger D3, Supabase et les moteurs JS seulement sur les pages utiles ;
+- charger Supabase et les moteurs JS seulement sur les pages utiles ;
 - conserver URLs, front matters, endpoints JSON et workflows editoriaux ;
-- mesurer avant/apres quand on touche a `static/`, `_vendor/`, `assets/css/main.css`, aux embeds ou au pipeline Hugo.
+- mesurer avant/apres quand on touche a `static/`, `assets/css/site.css`, aux embeds ou au pipeline Hugo.
 
 Critere de sortie : la page reste belle et identifiable, mais elle charge moins, anime moins, et se lit mieux sur mobile.
 
@@ -48,17 +48,18 @@ Critere de sortie : la page reste belle et identifiable, mais elle charge moins,
 - Config : `config/_default/hugo.yaml`
 - Shell global : `layouts/_default/baseof.html`
 - Articles : `layouts/_default/single.html`
-- Accueil : `layouts/index.html` et `layouts/partials/widgets/`
-- CSS : `layouts/partials/css.html`, `assets/css/main.css`
+- Accueil : `layouts/index.html`
+- CSS : `layouts/partials/css.html`, `assets/css/site.css`
 - JS loader : `layouts/partials/functions/js-loader.html`
+- Scripts en ligne : `layouts/partials/functions/inline-js.html` (source unique, empreintes dans la CSP)
 - SEO : `layouts/partials/seo.html`
-- Nav : `layouts/partials/sidebar.html`, `layouts/partials/mobile-nav.html`
+- Nav : `layouts/partials/header.html`
 - Footer article : `layouts/partials/article-footer.html`
-- Sidenotes : `layouts/shortcodes/sidenote.html`, `assets/js/sidenote-adjuster.js`
+- Sidenotes : `layouts/shortcodes/sidenote.html`
 - Almanach : `data/almanach.yaml`, `content/almanach/_index.md`, `layouts/almanach/list.almanach.json`, `assets/js/almanach.js`
-- Rhizome : `layouts/rhizome-curieux/list.html`, `layouts/rhizome-curieux/list.rhizome.json`, `assets/js/rhizome-engine.js`
+- Rhizome : `layouts/rhizome-curieux/list.html`, `layouts/rhizome-curieux/list.rhizome.json`, `layouts/partials/functions/get-rhizome-items.html`
 - Patafoin : `layouts/patafoin/list.html`, `assets/js/patafoin.js`
-- Vendor Hugo Blox : `_vendor/` contient des correctifs locaux, prudence avant regen.
+- Antenne radio : `content/antenne-radio/_content.gotmpl` (pages 2…N, filtres par source et par langue), `layouts/partials/antenne/`, `layouts/antenne-radio/list.rss.xml`
 
 ---
 
@@ -76,23 +77,19 @@ Hugo recent :
 Sorties JSON :
 
 - `/articles-aleatoires.json` vient de `layouts/index.randomizer.json` ;
-- `/rhizome-curieux/index.json` vient de `RHIZOME` ;
+- `/rhizome-curieux/index.json` vient de `RHIZOME` (plus lu par aucun script) ;
 - `/almanach/index.json` vient de `ALMANACH` declare seulement dans `content/almanach/_index.md` ;
 - ne pas remettre `ALMANACH` dans `outputs.section` ;
 - apres build propre, `public/almanach/index.json` doit exister et `public/almanach/index.html` ne doit pas exister.
 
-Tailwind/Hugo Pipes :
-
-- `layouts/partials/css.html` utilise `css.TailwindCSS` ;
-- ne pas ajouter `| minify` apres `css.TailwindCSS` sans verifier le CSS nesting et les couleurs ;
-- `build.writeStats: true` est utile a Tailwind ;
-- ne pas remonter `hugo_stats.json` dans les mounts.
+CSS : `layouts/partials/css.html` minifie et empreinte `assets/css/site.css` (hors dev).
 
 Netlify :
 
 - Netlify utilise le `hugo-extended` epingle par le projet via `pnpm exec hugo` ;
 - `HUGO_VERSION` et `HUGO_EXTENDED` restent absents de `netlify.toml` ;
-- la CSP vit dans `netlify.toml`. Si un embed/API casse en prod, verifier la CSP.
+- la CSP est generee par Hugo dans `public/_headers` (`layouts/index.headers`) avec les empreintes des scripts en ligne ; si un embed/API casse en prod, verifier la CSP ;
+- Pagefind est epingle en devDependency (`pnpm exec pagefind`).
 
 ---
 
@@ -140,7 +137,7 @@ L’antenne radio est un outil léger de veille académique, non une archive exh
 
 `/rhizome-curieux/`
 
-- Graphe D3 charge depuis `index.json`.
+- Liste statique (racines et spores), sans JS.
 - Front matter critique : `full_width: true`, `layout: "list"`, outputs `HTML` + `RHIZOME`.
 
 `/patafoin/`
@@ -153,7 +150,7 @@ L’antenne radio est un outil léger de veille académique, non une archive exh
 
 ## Articles Et Sidenotes
 
-- Le single article contient breadcrumb, titre, tags, bouton `Plan`, TOC overlay, contenu `article.content.max-w-[60ch].prose.prose-catppuccin`, footer, puis `sidenote-adjuster.js`.
+- Le single article contient breadcrumb, titre, tags, bouton `Plan`, TOC flottante, contenu `article.article-prose`, footer.
 - Le TOC nettoie parfois des placeholders `HAHAHUGOSHORTCODE...HBHB`.
 - Les sidenotes dependent du positionnement de l'`article`; verifier les marges desktop apres changement de layout.
 - Shortcode classique : `{{< sidenote >}}Texte.{{< /sidenote >}}`
@@ -195,29 +192,7 @@ pnpm exec hugo --gc --minify --cleanDestinationDir
 pnpm exec hugo --logLevel info --printPathWarnings
 ```
 
-Apres gros chantier, garder une baseline simple : `du -sh .git static _vendor public`, taille CSS generee, endpoints JSON, absence de `public/almanach/index.html`.
-
----
-
-## Dernier Etat Utile
-
-Chantier lightweight de mai 2026 :
-
-- branche rapportee : `codex/lightweight-reform` ;
-- `/solutions-imaginaires/` rendu en CSS lightweight ;
-- `latest-posts` ne charge plus `/media/inventory/` ;
-- plusieurs suppressions d'assets decoratifs sont visibles dans le worktree ;
-- dernier build rapporte OK : `pnpm exec hugo --gc --minify --cleanDestinationDir --logLevel info --printPathWarnings` ;
-- warning connu : deprecation Node/Tailwind `module.register()`.
-
-Mesures locales notees le 2026-05-15 :
-
-- `.git` : `177M`
-- `static` : `1.4M`
-- `_vendor` : `16M`
-- `public` : `14M`
-- CSS genere visible dans `public/css/` : environ `283632` octets
-- seul fichier suivi de plus de 500K dans `static/media/` : `static/media/logo.png`
+Apres gros chantier, garder une baseline simple : `du -sh .git static public`, taille CSS generee, endpoints JSON, absence de `public/almanach/index.html`.
 
 ---
 

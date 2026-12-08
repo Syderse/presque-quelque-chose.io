@@ -14,7 +14,7 @@ make dev            # = pnpm dev = pnpm exec hugo server --disableFastRender
 make build          # = pnpm exec hugo --gc --minify
 pnpm exec hugo --gc --minify --cleanDestinationDir --printPathWarnings   # build de vérif complet
 
-make clean          # rm -rf public resources && hugo mod clean (si Tailwind semble bloqué)
+make clean          # rm -rf public resources (caches Hugo)
 
 # Veille radiophonique (projet Python séparé, hors site)
 cd antenne_radio && make test      # tests pytest ; make run ; make export-public
@@ -27,14 +27,15 @@ cd antenne_radio && make test      # tests pytest ; make run ; make export-publi
 
 ## Architecture (le non-évident)
 
-- **Sorties JSON custom = API statique.** Trois `outputFormats` dans `config/_default/hugo.yaml` produisent des endpoints consommés par du JS : `RANDOMIZER` → `/articles-aleatoires.json` (article au hasard), `RHIZOME` → `/rhizome-curieux/index.json` (graphe), `ALMANACH` → `/almanach/index.json`. **`ALMANACH` est déclaré uniquement dans `content/almanach/_index.md`** ; ne jamais le remettre dans `outputs.section`. Après build : `public/almanach/index.json` doit exister, `public/almanach/index.html` ne doit PAS exister.
+- **Sorties JSON custom = API statique.** Trois `outputFormats` dans `config/_default/hugo.yaml` produisent des endpoints consommés par du JS : `RANDOMIZER` → `/articles-aleatoires.json` (article au hasard), `RHIZOME` → `/rhizome-curieux/index.json` (plus lu par aucun script), `ALMANACH` → `/almanach/index.json`. **`ALMANACH` est déclaré uniquement dans `content/almanach/_index.md`** ; ne jamais le remettre dans `outputs.section`. Après build : `public/almanach/index.json` doit exister, `public/almanach/index.html` ne doit PAS exister.
 - **Données build-time.** `data/almanach.yaml` et `static/data/*.json` (dom-story, pataphysique) sont lus au build/runtime ; `static/antenne-radio/index.json` est rendu côté serveur (`readFile | transform.Unmarshal`) — c'est une **whitelist auditée**, n'ajouter aucun champ.
-- **Moteurs JS vanilla, chargés par page** (via `layouts/partials/functions/js-loader.html`), pas globalement : `PataphysicalDate.js`, `almanach.js`, `dom-engine.js`, `rhizome-engine.js` (+ D3), `patafoin.js` (+ Supabase), `antenne-radio.js`, `sidenote-adjuster.js`.
+- **Moteurs JS vanilla, chargés par page** (via `layouts/partials/functions/js-loader.html`), pas globalement : `PataphysicalDate.js`, `almanach.js`, `dom.js`, `patafoin.js` (+ `assets/vendor/supabase.min.js`).
+- **Scripts en ligne = une seule source** : `layouts/partials/functions/inline-js.html`, écrits par `functions/inline-script.html "nom"`. Hugo génère `public/_headers` (`layouts/index.headers`) avec la CSP et leurs empreintes sha256, sans `'unsafe-inline'`. Aucun autre `<script>` en ligne, aucun attribut `onclick` : des écouteurs.
+- **Antenne radio** : page 1 = liste de section ; pages 2…N (`/antenne-radio/page/n/`) et filtres par source et par langue (`/antenne-radio/source/…`, `/antenne-radio/langue/…`) créés par le content adapter `content/antenne-radio/_content.gotmpl`, hors collections et sitemap ; flux RSS `/antenne-radio/index.xml`.
 - **Sidenotes Tufte** via `layouts/shortcodes/sidenote.html` (variantes `note` / `comment`) — utilisées massivement dans le contenu. La syntaxe `{{< sidenote >}}` ne doit jamais casser.
 - **Forum Patafoin** : Supabase, projet `patafoin` lié par la CLI (`supabase`, connectée). Variables `HUGO_SUPABASE_URL` / `_KEY` (`.env.local` en local, Netlify en prod, repli params). Tables `topics` / `posts`, structure dans `supabase/migrations/`. Lectures avec `supabase db query --remote --read-only`. Projet gratuit tenu éveillé par `.github/workflows/patafoin-reveil.yml` (secrets GitHub `SUPABASE_URL` / `SUPABASE_KEY`). Sauvegardes des messages dans `~/Documents/sauvegardes/patafoin/`, hors git.
-- **Projet ancien publié après coup** : garder `date` (date de réalisation) et ajouter `publishDate` (jour de mise en ligne). L’accueil trie et date « Derniers textes » sur `publishDate`.
-- **`_vendor/`** contient des correctifs locaux Hugo Blox : toute régénération peut les écraser, prudence.
-- **`netlify.toml`** porte la CSP, les headers de sécurité/perf et les redirects SEO. Si un embed/API casse en prod, vérifier la CSP. Pagefind est indexé après build (étape Netlify).
+- **Projet ancien publié après coup** : garder `date` (date de réalisation) et ajouter `publishDate` (jour de mise en ligne). L’accueil trie et date « Nouvelles entrées » sur `publishDate`.
+- **`netlify.toml`** porte les headers de sécurité/perf et les redirects SEO ; la CSP est dans `layouts/index.headers`. Si un embed/API casse en prod, vérifier la CSP. Pagefind (épinglé en devDependency) est indexé après build (étape Netlify).
 - **`antenne_radio/`** (Python) est un projet séparé qui moissonne et exporte le JSON whitelisté — **hors périmètre du site** ; seul son rendu Hugo nous concerne.
 - Doc de reprise détaillée : `docs/AGENTS.md` (config à ne pas casser), `docs/HISTORIQUE.md` (archéologie), `docs/CHANTIERS.md` (tâches).
 
@@ -47,7 +48,7 @@ Le site est en **refonte vers un idéal ultra-typographique** — esprit (souple
 | Palette | **Clair par défaut** (papier chaud `#fbfaf7`, texte quasi-noir), **bascule sombre** mémorisée (`data-theme="dark"`, `localStorage` `pqch.theme`), haut contraste dans les deux modes. Tout passe par les tokens `:root` de `site.css` : jamais de couleur en dur |
 | Corps | **Serif système** (Charter/Georgia/Times…) |
 | CSS/build | **Un seul CSS écrit à la main** (`assets/css/site.css`), **sans Tailwind ni Hugo Blox** |
-| Accueil | **Planche imprimée** dense : cartes de section, derniers textes, objets (hasard, almanach, DOM, thésaurus). Pas d'en-tête général sur l'accueil |
+| Accueil | **Planche imprimée** dense : cartes de section, nouvelles entrées, objets (hasard, almanach, DOM, thésaurus). Pas d'en-tête général sur l'accueil |
 | DOM | **Sacré** : le bouton-récit (000→999, `dom-story.json`, pierre tombale) reconverti, jamais supprimé |
 | Layout | **Limité et centré** (`max-width: ~40em-45em` pour la lecture, ~68rem pour l'accueil-index), respirant, responsive par défaut |
 
@@ -77,10 +78,10 @@ Quand tu touches à l'UI : tends vers ces principes, n'en ré-éloigne pas le si
 ## Règles d'or quand tu édites
 
 - **Le contenu est sacré.** Ne jamais modifier `content/**/*.md`, `data/`, `static/data/`, `static/antenne-radio/index.json` sauf demande explicite. On refond l'UI (layouts, CSS, JS, build), pas les textes. Préserver les URLs accentuées (`/blog_coree/`) et les front matters.
-- **Préserver les endpoints & la discipline.** Sorties JSON (ALMANACH/RANDOMIZER/RHIZOME), RSS, whitelist antenne radio, redirects SEO, CSP. Si on retire un domaine (fonte, CDN), **adapter** la CSP de `netlify.toml`, ne pas la casser.
-- **Mesurer avant/après** dès qu'on touche `static/`, `_vendor/`, le CSS généré, les embeds ou le pipeline : `du -sh .git static _vendor public`, poids CSS/JS, présence des endpoints.
+- **Préserver les endpoints & la discipline.** Sorties JSON (ALMANACH/RANDOMIZER/RHIZOME), RSS, whitelist antenne radio, redirects SEO, CSP. Si on retire un domaine (fonte, CDN), **adapter** la CSP de `layouts/index.headers`, ne pas la casser.
+- **Mesurer avant/après** dès qu'on touche `static/`, le CSS, les embeds ou le pipeline : `du -sh .git static public`, poids CSS/JS, présence des endpoints.
 - **Hugo récent** : `build` (pas `_build`), `cascade.target`, `files`, `locale`, `hugo.Data`, parcours via `hugo.Sites` (pas `site.AllPages`). Détails dans `docs/AGENTS.md` › « Configuration A Ne Pas Casser ».
-- **Liens internes** : toujours `[texte](/chemin/de/contenu/#ancre)` — le render hook (`layouts/_markup/render-link.html`) résout via `GetPage` → permalien canonique (dé-accentuation, validation). Ne jamais écrire `{{< relref … >}}` ni de chemins relatifs `../`.
+- **Liens internes** : toujours `[texte](/chemin/de/contenu/#ancre)` — le render hook (`layouts/_markup/render-link.html`) résout via `GetPage` → permalien canonique (dé-accentuation, validation). Un chemin relatif non résolu fait échouer le build. Ne jamais écrire `{{< relref … >}}` ni de chemins relatifs `../`.
 - **Commits** petits, testés, réversibles ; un sujet par commit. Ne jamais masquer un build ou un test échoué.
 - **Style** : non catégorique aux emojis et aux tirets cadratins. Attention à la casse, évite de mettre des majuscules partout comme en anglais. Les tags doivent systématiquement être écrits en minuscules.
 - **Autant que possible** : fais des suggestions de modifications ou d'autres manières de faire qui te semblent meilleures par rapport à ma demande et suggère les en me posant des questions avant exécution si tu juges cela pertinent.
