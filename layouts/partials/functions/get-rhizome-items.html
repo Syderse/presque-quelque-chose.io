@@ -6,17 +6,12 @@ Retourne: Un Dict avec "internal" et "external".
 {{/* 1. Couleurs : les anciens noms Catppuccin du front matter (color: "mauve"…)
    sont rabattus sur la teinte la plus proche de la gamme pastel du site. La
    page HTML utilise le nom d'encre (classe ink-*, donc les tokens clair/sombre
-   de site.css) ; l'endpoint JSON garde colorName et donne en colorHex le
-   pastel de référence (mode sombre). */}}
+   de site.css). */}}
 {{ $inkOf := dict
   "rosewater" "rose" "flamingo" "rose" "red" "rose" "maroon" "rose"
   "peach" "abricot" "yellow" "miel" "green" "sauge" "teal" "menthe"
   "sky" "ciel" "sapphire" "ciel" "blue" "ciel"
   "lavender" "lavande" "mauve" "lavande" "pink" "mauve"
-}}
-{{ $hexOf := dict
-  "rose" "#f2abb2" "abricot" "#ebb48a" "miel" "#e8cb84" "sauge" "#a2cf9c"
-  "menthe" "#7ed3c8" "ciel" "#8cc9f2" "lavande" "#c0b8f5" "mauve" "#e4add7"
 }}
 
 {{ $internalItems := slice }}
@@ -26,15 +21,12 @@ Retourne: Un Dict avec "internal" et "external".
 {{ range .Pages }}
   {{ $colorName := .Params.color | default "mauve" }}
   {{ $ink := index $inkOf $colorName | default "lavande" }}
-  {{ $hex := index $hexOf $ink }}
   
   {{ $item := dict
     "id" (printf "int-%s" .File.UniqueID)
     "title" .Title
     "url" .RelPermalink
     "summary" .Description
-    "colorName" $colorName
-    "colorHex" $hex
     "ink" $ink
     "type" "internal"
     "date" .Date
@@ -47,7 +39,6 @@ Retourne: Un Dict avec "internal" et "external".
   {{ range $index, $element := .Params.items }}
     {{ $colorName := .color | default "subtext0" }}
     {{ $ink := index $inkOf $colorName | default "miel" }}
-    {{ $hex := index $hexOf $ink }}
     
     {{/* Création d'un ID unique stable basé sur l'index */}}
     {{ $id := printf "ext-%d" $index }}
@@ -57,8 +48,6 @@ Retourne: Un Dict avec "internal" et "external".
       "title" .title
       "url" .url
       "summary" ""
-      "colorName" $colorName
-      "colorHex" $hex
       "ink" $ink
       "type" "external"
       "date" .Date
