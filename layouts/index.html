@@ -82,12 +82,23 @@
         <span class="hasard-label">un texte au hasard&nbsp;↗</span>
       </a>
 
-      {{/* Almanach — entrée tirée au hasard (P16). Cachée sans JS. */}}
+      {{/* DOM reconverti (P15) — le bouton récalcitrant, haut dans la colonne
+           pour qu'on ne le manque pas. */}}
+      <div class="card home-dom">
+        {{ partial "dom.html" . }}
+      </div>
+
+      {{/* Almanach — entrée tirée au hasard (P16). Cachée sans JS. La carte
+           n'apparaît qu'une fois l'almanach écrit : tant que data/almanach.yaml
+           ne contient que l'entrée d'attente, elle se tait. */}}
+      {{ $almanach := where (hugo.Data.almanach.entries | default slice) "id" "ne" "en-cours-d-ecriture" }}
+      {{ if $almanach }}
       <section class="card home-almanach ink-lavande" aria-labelledby="almanach-h">
         <h2 class="card-h" id="almanach-h"><span class="hl">Almanach</span></h2>
         <p id="almanach-entry" class="almanach-entry" hidden></p>
         <p class="almanach-more"><a href="/almanach/">tout l'almanach</a></p>
       </section>
+      {{ end }}
 
       {{/* --- Thésaurus : les mots-clés les plus fournis --- */}}
       {{ with site.Taxonomies.tags }}
@@ -105,10 +116,6 @@
     </div>
 
   </div>
-
-  {{/* DOM reconverti (P15) — le bouton récalcitrant, dernier élément du DOM de
-       la planche : en bas, centré, la réplique a toute la largeur de lecture. */}}
-  {{ partial "dom.html" . }}
 </div>
 {{ end }}
 

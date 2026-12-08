@@ -1346,6 +1346,21 @@ caption {
   font-size: 0.75rem;
 }
 
+/* DOM dans sa carte : une seule encre (abricot) pour l'ombre de la carte et
+   celle du bouton ; on retire l'habillage de bas de page. */
+.home-dom {
+  --ink: var(--p-abricot);
+}
+.home-dom .dom {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.home-dom .dom-line {
+  max-width: none;
+  margin-top: 1rem;
+}
+
 /* Thésaurus : étiquettes carrées. */
 .tag-cloud {
   display: flex;
