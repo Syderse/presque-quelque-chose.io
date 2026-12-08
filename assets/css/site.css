@@ -2033,14 +2033,33 @@ body:has(.home) {
 }
 
 /* --- Rhizome (P17) : liste lisible, sans JS --------------------------------
-   Page full_width (donc <main> est .wide) : on recentre comme une liste. Deux
-   sections : racines (notes internes, titre + petit texte) et spores (liens
-   externes en colonnes). Le compte par section se différencie en mono, jamais
-   par un gris. L'icône emoji reste discrète, sans couleur d'appui. */
+   Racines (notes internes) en entrées, spores (liens externes) en étiquettes
+   carrées. Chaque item porte son encre (ancienne couleur Catppuccin rabattue
+   sur rose/bleu/jaune) : petit pavé devant le titre, aplat au survol. */
 
 .rhizome {
   max-width: 44rem;
   margin-inline: auto;
+}
+
+.ink-pink   { --ink: var(--ink-pink); }
+.ink-blue   { --ink: var(--ink-blue); }
+.ink-yellow { --ink: var(--ink-yellow); }
+
+.swatch {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-right: 0.45em;
+  vertical-align: 0.02em;
+  background: var(--ink);
+  outline: 1.5px solid var(--rule);
+  outline-offset: 1px;
+}
+
+.rhizome .entry-title:hover,
+.rhizome .entry-title:focus-visible {
+  background: var(--ink);
 }
 
 .rhizome-roots,
@@ -2050,9 +2069,11 @@ body:has(.home) {
 
 .rhizome-section-title {
   margin: 0 0 0.8rem;
-  padding-bottom: 0.3rem;
-  font-size: 1.3rem;
-  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  border-bottom: 3px double var(--rule);
 }
 
 .rhizome-count {
@@ -2064,24 +2085,31 @@ body:has(.home) {
   vertical-align: 0.1em;
 }
 
-/* L'emoji introductif : taille mesurée, espacement à droite, jamais coloré. */
-.rhizome-icon {
-  margin-right: 0.4em;
-  font-style: normal;
-}
-
-/* Spores : liens externes en colonnes compactes, sobres. */
+/* Spores : étiquettes carrées, l'aplat prend l'encre de la spore au survol. */
 .rhizome-spore-list {
-  list-style: none;
-  padding-inline-start: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
   margin: 0;
-  columns: 14rem 2;
-  column-gap: 2rem;
+  padding: 0;
+  list-style: none;
 }
-
-.rhizome-spore {
-  break-inside: avoid;
-  padding-block: 0.35rem;
+.rhizome-spore + .rhizome-spore {
+  margin-top: 0;
+}
+.rhizome-spore a,
+.rhizome-spore a:visited {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.98rem;
+  color: var(--fg);
+  text-decoration: none;
+  border: 1.5px solid var(--rule);
+}
+.rhizome-spore a:hover,
+.rhizome-spore a:focus-visible {
+  color: var(--on-ink);
+  background: var(--ink);
 }
 
 /* --- Antenne radio (P18) : index de veille en table statique ---------------

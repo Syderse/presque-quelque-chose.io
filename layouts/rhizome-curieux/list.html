@@ -3,13 +3,16 @@
      Racines = notes internes (.Pages, avec leur petit texte) ; spores = liens
      externes (front matter `items`). Les données viennent de la même fonction
      que l'endpoint RHIZOME (/rhizome-curieux/index.json), conservé intact.
+     Chaque item porte l'encre de sa couleur (pavé, aplat au survol).
      Différenciation par taille/graisse/mono, jamais par un gris. */}}
 {{ $rhizome := partial "functions/get-rhizome-items.html" . }}
 
 <div class="rhizome">
 
-  <header class="list-head">
-    <h1 class="list-title">{{ .Title }}</h1>
+  <header class="list-head page-head">
+    <p class="page-kicker">section</p>
+    {{ with partial "functions/section-no.html" . }}<span class="page-no" aria-hidden="true">{{ . }}</span>{{ end }}
+    <h1 class="list-title"><span class="hl hl-sec">{{ .Title }}</span></h1>
     {{ with .Content }}<div class="list-intro">{{ . }}</div>
     {{ else }}{{ with .Description }}<p class="list-intro">{{ . }}</p>{{ end }}{{ end }}
   </header>
@@ -22,8 +25,8 @@
     </h2>
     <ul class="entry-list">
       {{ range . }}
-      <li class="entry">
-        <a class="entry-title internal-link" href="{{ .url }}">
+      <li class="entry ink-{{ .ink }}">
+        <a class="entry-title" href="{{ .url }}"><span class="swatch" aria-hidden="true"></span>
           {{ .title }}
         </a>
         {{ with .summary }}<p class="entry-desc">{{ . }}</p>{{ end }}
@@ -41,8 +44,8 @@
     </h2>
     <ul class="rhizome-spore-list">
       {{ range . }}
-      <li class="rhizome-spore">
-        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+      <li class="rhizome-spore ink-{{ .ink }}">
+        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer"><span class="swatch" aria-hidden="true"></span>
           {{ .title }}
         </a>
       </li>
