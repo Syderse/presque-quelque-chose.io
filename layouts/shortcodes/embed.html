@@ -1,12 +1,16 @@
 {{- /* SHORTCODE: EMBED (P19 — façade click-to-load)
-  But : ne rien charger tant qu'on n'a pas cliqué. On rend une façade sobre
-  (type + titre) ; au clic, un petit script vanilla injecte l'iframe réelle
-  (ou, pour redcircle, le script + le conteneur du lecteur).
+  But : ne rien charger de tiers tant qu'on n'a pas cliqué, sans pour autant
+  cacher qu'il y a quelque chose à voir ou à écouter.
+  - Vidéo : vraie miniature, téléchargée au build (i.ytimg.com), réduite en
+    WebP et servie par le site (aucune requête vers Google avant le clic),
+    avec un bouton ▶. Au clic, l'iframe youtube-nocookie démarre la lecture.
+  - Audio : façade en forme de lecteur (▶ rond, type, titre, « écouter »).
+    Au clic, l'iframe (ou le script + conteneur redcircle) la remplace.
   Paramètres :
     type   youtube | spotify | acast | redcircle   (obligatoire)
     id     identifiant (vidéo YouTube, ou épisode redcircle pour la classe)
     src    URL complète (iframe, ou src du script redcircle)
-    title  libellé affiché sur la façade
+    title  libellé affiché sur la façade (audio : titre de la page par défaut)
     height hauteur en px pour les lecteurs audio (défaut selon le type)
   Aucune fonte/CDN ajouté, CSP inchangée. Le script n'est émis qu'une fois
   par page (garde via .Page.Store). */ -}}
@@ -25,9 +29,27 @@
 {{- with $label | default "média" -}}{{- $label = . -}}{{- end -}}
 {{- /* URL réelle selon le type */ -}}
 {{- $url := $src -}}
-{{- if and $isVideo $id (not $src) -}}
-  {{- $url = printf "https://www.youtube.com/embed/%s" $id -}}
+{{- if and $isVideo (not $id) $src -}}
+  {{- with findRESubmatch `/embed/([A-Za-z0-9_-]{11})` $src 1 -}}
+    {{- $id = index (index . 0) 1 -}}
+  {{- end -}}
 {{- end -}}
+{{- $thumb := "" -}}
+{{- if and $isVideo $id -}}
+  {{- $url = printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1" $id -}}
+  {{- /* miniature : maxres si elle existe, sinon hq ; un échec réseau
+         n'empêche jamais le build (repli sur la façade texte). */ -}}
+  {{- range slice "maxresdefault" "hqdefault" -}}
+    {{- if not $thumb -}}
+      {{- with try (resources.GetRemote (printf "https://i.ytimg.com/vi/%s/%s.jpg" $id .)) -}}
+        {{- with .Err -}}{{- warnf "embed : miniature %s indisponible (%s)" $id . -}}{{- else -}}
+          {{- with .Value -}}{{- $thumb = . -}}{{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if and (not $isVideo) (not $title) -}}{{- $title = .Page.Title -}}{{- end -}}
 {{- /* hauteur par défaut des lecteurs audio */ -}}
 {{- if and (not $isVideo) (not $height) -}}
   {{- $height = cond (eq $type "acast") "110" (cond (eq $type "spotify") "152" "") -}}
@@ -39,10 +61,30 @@
     data-embed-src="{{ $url }}"
     {{ with $id }}data-embed-id="{{ . }}"{{ end }}
     data-embed-title="{{ $title }}"
-    aria-label="Charger : {{ with $title }}{{ . }}{{ else }}{{ $label }}{{ end }}">
-    <span class="embed-facade-kind">{{ $label }}</span>
-    {{ with $title }}<span class="embed-facade-title">{{ . }}</span>{{ end }}
-    <span class="embed-facade-cue">cliquer pour charger</span>
+    aria-label="{{ cond $isVideo "Lire" "Écouter" }} : {{ with $title }}{{ . }}{{ else }}{{ $label }}{{ end }}">
+    {{- if $isVideo }}
+      <span class="embed-screen">
+        {{- with $thumb }}
+          {{- $s := .Resize "640x webp q72" | resources.Copy (printf "miniatures/%s-640.webp" $id) }}
+          {{- $l := .Resize (printf "%dx webp q65" (cond (gt .Width 1280) 1280 .Width)) | resources.Copy (printf "miniatures/%s-grand.webp" $id) }}
+          <img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 640w, {{ $l.RelPermalink }} {{ $l.Width }}w"
+            sizes="(min-width: 50em) 45em, 100vw" width="{{ $s.Width }}" height="{{ $s.Height }}"
+            alt="" loading="lazy" decoding="async">
+        {{- end }}
+        <span class="embed-play" aria-hidden="true"></span>
+      </span>
+      <span class="embed-caption">
+        <span class="embed-facade-kind">{{ $label }}</span>
+        {{ with $title }}<span class="embed-facade-title">{{ . }}</span>{{ end }}
+      </span>
+    {{- else }}
+      <span class="embed-play" aria-hidden="true"></span>
+      <span class="embed-caption">
+        <span class="embed-facade-kind">{{ $label }}</span>
+        {{ with $title }}<span class="embed-facade-title">{{ . }}</span>{{ end }}
+        <span class="embed-facade-cue">écouter</span>
+      </span>
+    {{- end }}
   </button>
 </div>
 {{- if not (.Page.Store.Get "embed_js_done") -}}
@@ -63,7 +105,7 @@
     }
     var f = document.createElement("iframe");
     f.src = d.embedSrc;
-    f.title = d.embedTitle || "";
+    f.title = d.embedTitle || document.title;
     f.loading = "lazy";
     f.setAttribute("frameborder", "0");
     f.setAttribute("allowfullscreen", "");
