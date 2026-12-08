@@ -1,0 +1,37 @@
+{{- /* Flux RSS du site (accueil) et des sections. Même règle que la carte
+       « Nouvelles entrées » de l'accueil : tri par mise en ligne (publishDate,
+       sinon date), pages sans date écartées. Accueil : les sections de contenu ;
+       section : toutes ses pages, sous-sections comprises. antenne-radio a son
+       propre flux (antenne-radio/list.rss.xml). */ -}}
+{{- $pages := .RegularPagesRecursive -}}
+{{- if .IsHome -}}
+  {{- $pages = where site.RegularPages "Section" "in" (slice "solutions-imaginaires" "ondes-pixels" "recherches" "rhizome-curieux") -}}
+{{- end -}}
+{{- $dated := slice -}}
+{{- range $pages }}{{ if not .PublishDate.IsZero }}{{ $dated = $dated | append . }}{{ end }}{{ end -}}
+{{- $pages = sort $dated "PublishDate" "desc" | first 50 -}}
+{{- $fmt := "Mon, 02 Jan 2006 15:04:05 -0700" -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ .Description | default site.Params.description }}</description>
+    <language>fr-fr</language>
+    {{- with $pages }}
+    <lastBuildDate>{{ (index . 0).PublishDate.Format $fmt | safeHTML }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "rss" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- range $pages }}
+    <item>
+      <title>{{ .Title }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      <pubDate>{{ .PublishDate.Format $fmt | safeHTML }}</pubDate>
+      <description>{{ .Description | default .Summary | transform.XMLEscape | safeHTML }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>
