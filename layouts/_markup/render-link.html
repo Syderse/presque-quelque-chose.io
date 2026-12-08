@@ -32,8 +32,19 @@
 {{- with $parsed.Fragment -}}{{- $fragment = printf "#%s" . -}}{{- end -}}
 
 {{- $page := .Page.GetPage $path -}}
+{{- /* Ressource du bundle (PDF, image… à côté de index.md) : lien relatif simple. */ -}}
+{{- $res := cond (strings.HasPrefix $path "/") nil (.Page.Resources.Get $path) -}}
+{{- /* Repli : un nom accentué tapé sur macOS arrive décomposé (e + ◌́), alors que
+       Hugo range la ressource sous la forme composée. On compare dé-accentué. */ -}}
+{{- if and (not $res) (not (strings.HasPrefix $path "/")) -}}
+  {{- $want := urlize $path -}}
+  {{- range .Page.Resources -}}{{- if and (not $res) (eq (urlize .Name) $want) -}}{{- $res = . -}}{{- end -}}{{- end -}}
+{{- end -}}
 
-{{- if $page -}}
+{{- if $res -}}
+<a href="{{ $res.RelPermalink }}{{ $fragment }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+
+{{- else if $page -}}
 {{- /* Page trouvée : permalien canonique (accents retirés, config-proof) + ancre */ -}}
 <a href="{{ $page.RelPermalink }}{{ $fragment }}" class="internal-link"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
 
