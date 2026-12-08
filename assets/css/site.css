@@ -1212,6 +1212,14 @@ body:has(.home) {
   padding: 0;
 }
 
+/* Tout le texte de la carte reste à --fg, visitée ou non (pas de dérive violet). */
+.section-link,
+.section-link:visited,
+.section-link:hover,
+.section-link:active {
+  color: var(--fg);
+}
+
 .section-link {
   display: flex;
   flex-direction: column;
