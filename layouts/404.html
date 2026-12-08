@@ -2,26 +2,29 @@
 {{/* 404 minimale (P14b) : message sobre + quelques liens de secours.
      Type-heavy, contraste franc, zéro gris, zéro fonte distante. */}}
 {{- $routes := slice
-  (dict "href" "/" "label" "Accueil")
-  (dict "href" "/solutions-imaginaires/" "label" "Solutions imaginaires")
-  (dict "href" "/ondes-pixels/" "label" "Ondes & pixels")
-  (dict "href" "/recherches/" "label" "Recherches")
-  (dict "href" "/rhizome-curieux/" "label" "Rhizome curieux")
-  (dict "href" "/tags/" "label" "Thésaurus")
+  (dict "href" "/" "label" "accueil")
+  (dict "href" "/solutions-imaginaires/" "label" "solutions imaginaires")
+  (dict "href" "/ondes-pixels/" "label" "ondes & pixels")
+  (dict "href" "/recherches/" "label" "recherches")
+  (dict "href" "/rhizome-curieux/" "label" "rhizome curieux")
+  (dict "href" "/tags/" "label" "thésaurus")
 -}}
 
 <div class="notfound" data-pagefind-ignore>
-  <p class="kicker">erreur 404</p>
-  <h1 class="notfound-title">Page introuvable</h1>
+  <header class="page-head">
+    <p class="page-kicker">erreur</p>
+    <span class="page-no" aria-hidden="true">404</span>
+    <h1 class="list-title"><span class="hl hl-sec">page introuvable</span></h1>
+  </header>
   <p class="notfound-intro">Cette adresse a posé son sac ailleurs. Reprenez un fil par ici&nbsp;:</p>
 
   <nav aria-label="Chemins de secours">
-    <ul class="notfound-links">
+    <ul class="tag-cloud notfound-links">
       {{- range $routes }}
       <li><a href="{{ .href }}">{{ .label }}</a></li>
       {{- end }}
-      <li><a href="/recherche/">Chercher</a></li>
-      <li><a href="/solutions-imaginaires/" onclick="randomArticle(); return false;">Un texte au hasard</a></li>
+      <li><a href="/recherche/">chercher</a></li>
+      <li><a href="/solutions-imaginaires/" onclick="randomArticle(); return false;">un texte au hasard</a></li>
     </ul>
   </nav>
 </div>

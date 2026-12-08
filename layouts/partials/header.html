@@ -1,12 +1,14 @@
-{{/* En-tête typographique — titre + navigation texte (P05). */}}
+{{/* En-tête des pages intérieures — titre lourd en surimpression, sections en
+     liens texte (la section courante prend l'aplat d'encre de sa section),
+     puis outils transversaux en mono sous un filet. Pas d'en-tête sur l'accueil. */}}
 <header class="site-header wide">
   <a class="site-title" href="/">{{ .Site.Title }}</a>
 
   {{/* Sections de contenu — navigation principale. */}}
   <nav class="site-nav" aria-label="Sections du site">
     {{- range .Site.Menus.main }}
-      {{- $current := $.IsMenuCurrent "main" . }}
-      <a href="{{ .URL }}"{{ if $current }} class="is-current" aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- $current := or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (eq .URL (printf "/%s/" $.Section)) }}
+      <a href="{{ .URL }}"{{ if $current }} class="is-current" aria-current="{{ if $.IsMenuCurrent "main" . }}page{{ else }}location{{ end }}"{{ end }}><span>{{ .Name }}</span></a>
     {{- end }}
   </nav>
 

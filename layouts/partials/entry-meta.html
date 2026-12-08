@@ -1,13 +1,7 @@
-{{/* Ligne de méta d'une page : date longue puis tags (mono, petites capitales). */}}
-{{ $hasDate := and .Date (not .Date.IsZero) }}
-{{ if or $hasDate .Params.tags }}
-  <p class="entry-meta kicker">
-    {{- if $hasDate -}}
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
-    {{- end -}}
-    {{- range $i, $t := .Params.tags -}}
-      {{- if or $hasDate (gt $i 0) }}<span class="entry-meta-sep"> · </span>{{ end -}}
-      <a href="{{ printf "/tags/%s/" ($t | urlize) | relURL }}">#{{ $t | lower }}</a>
-    {{- end -}}
-  </p>
+{{/* Méta d'une entrée de liste : la date seule (mono). Les mots-clés restent
+     sur la page de la pièce et au thésaurus, pour garder les listes calmes.
+     Élément nu, sans enveloppe : il se cale dans la colonne de gauche de
+     l'entrée (grille .entry, cf. site.css). */}}
+{{ if and .Date (not .Date.IsZero) }}
+  <time class="entry-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
 {{ end }}

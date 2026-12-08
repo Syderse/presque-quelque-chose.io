@@ -3,5 +3,5 @@
      Contexte : un objet Page. */}}
 <li class="related-item">
   <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-  <time class="related-date kicker" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  <time class="related-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
 </li>

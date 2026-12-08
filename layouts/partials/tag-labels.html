@@ -1,0 +1,8 @@
+{{/* Étiquettes carrées de tags (minuscules), en liste. Reçoit dict "tags" "class". */}}
+{{ with .tags }}
+  <ul class="tags {{ $.class }}" aria-label="mots-clés">
+    {{- range . }}
+      <li><a href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">{{ . | lower }}</a></li>
+    {{- end }}
+  </ul>
+{{ end }}

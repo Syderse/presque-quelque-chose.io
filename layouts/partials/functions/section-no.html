@@ -1,0 +1,8 @@
+{{/* Numéro d'inventaire de la section d'une page (« 01 »…), d'après l'ordre du
+     menu principal, comme les cartes de l'accueil. Chaîne vide hors menu. */}}
+{{ $no := "" }}
+{{ $url := printf "/%s/" .Section }}
+{{ range $i, $m := site.Menus.main }}
+  {{ if eq $m.URL $url }}{{ $no = printf "%02d" (add $i 1) }}{{ end }}
+{{ end }}
+{{ return $no }}

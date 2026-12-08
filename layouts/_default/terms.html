@@ -1,24 +1,47 @@
 {{ define "main" }}
-{{/* Thésaurus (P14) : index alphabétique de tous les tags, chacun en lien avec
-     son nombre d'entrées. Le compte se distingue par la taille/mono, jamais par
-     un gris. Type-heavy, zéro Tailwind. */}}
+{{/* Thésaurus : index alphabétique de tous les mots-clés, en étiquettes
+     carrées (compte en exposant), groupées sous une lettrine d'encre.
+     Les lettres accentuées rejoignent leur lettre de base. */}}
+{{ $base := dict "à" "a" "â" "a" "ä" "a" "ç" "c" "é" "e" "è" "e" "ê" "e" "ë" "e" "î" "i" "ï" "i" "ô" "o" "ö" "o" "ù" "u" "û" "u" "ü" "u" }}
 <div class="list thesaurus">
 
-  <header class="list-head">
-    <h1 class="list-title">{{ .Title }}</h1>
+  <header class="list-head page-head">
+    <p class="page-kicker">index</p>
+    <h1 class="list-title"><span class="hl hl-sec">{{ .Title }}</span></h1>
     {{ with .Content }}<div class="list-intro">{{ . }}</div>
     {{ else }}{{ with .Description }}<p class="list-intro">{{ . }}</p>{{ end }}{{ end }}
+    <p class="list-count">{{ len .Data.Terms }} mots-clés</p>
   </header>
 
   {{ with .Data.Terms.Alphabetical }}
-    <ul class="thesaurus-list">
-      {{ range . }}
-        <li class="thesaurus-item">
-          <a class="thesaurus-term" href="{{ .Page.RelPermalink }}">{{ if eq $.Data.Singular "tag" }}{{ .Page.Title | lower }}{{ else }}{{ .Page.Title }}{{ end }}</a>
-          <span class="thesaurus-count" aria-label="{{ .Count }} entrée{{ if gt .Count 1 }}s{{ end }}">{{ .Count }}</span>
-        </li>
+    {{/* Regroupement par initiale : on ouvre un bloc à chaque nouvelle lettre. */}}
+    {{ $groups := slice }}
+    {{ $cur := "" }}
+    {{ $items := slice }}
+    {{ range . }}
+      {{ $l := substr (.Page.Title | lower) 0 1 }}
+      {{ $l = index $base $l | default $l }}
+      {{ if and $cur (ne $l $cur) }}
+        {{ $groups = $groups | append (dict "letter" $cur "items" $items) }}
+        {{ $items = slice }}
       {{ end }}
-    </ul>
+      {{ $cur = $l }}
+      {{ $items = $items | append . }}
+    {{ end }}
+    {{ with $items }}{{ $groups = $groups | append (dict "letter" $cur "items" .) }}{{ end }}
+
+    <div class="thesaurus-index">
+      {{ range $groups }}
+        <section class="thesaurus-group">
+          <h2 class="thesaurus-letter"><span class="hl hl-sec">{{ .letter }}</span></h2>
+          <ul class="tag-cloud">
+            {{ range .items }}
+              <li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title | lower }}<sup>{{ .Count }}</sup></a></li>
+            {{ end }}
+          </ul>
+        </section>
+      {{ end }}
+    </div>
   {{ else }}
     <p>Aucune étiquette pour le moment.</p>
   {{ end }}

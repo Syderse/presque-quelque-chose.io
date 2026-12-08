@@ -8,7 +8,8 @@
   {{- partial "css.html" . -}}
 </head>
 
-<body>
+{{/* Classe de section : porte l'encre de la section (--sec-ink), cf. site.css. */}}
+<body class="sec-{{ .Section | default "racine" | urlize }}">
 
   {{/* Sur l'accueil, les cartes de section tiennent lieu de navigation. */}}
   {{- if not .IsHome }}{{ partial "header.html" . }}{{ end -}}

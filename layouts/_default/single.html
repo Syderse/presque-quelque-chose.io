@@ -13,42 +13,48 @@
   <span class="breadcrumb-current">{{ .Title | plainify | truncate 40 "…" | lower | safeHTML }}</span>
 </nav>
 
-{{/* --- EN-TÊTE ARTICLE — titre serif + ligne de métadonnées mono ---------- */}}
-<header class="article-header">
-  <h1>{{ .Title }}</h1>
+{{/* --- EN-TÊTE ARTICLE — titre lourd en surimpression, chapeau, méta ------ */}}
+{{/* Plan : seulement s'il y a des intertitres (Hugo rend sinon un <nav> vide). */}}
+{{ $hasToc := strings.Contains .TableOfContents "<li" }}
+{{/* Poids lisible de la pièce jointe PDF, s'il y en a une. */}}
+{{ $pdf := .Resources.GetMatch "*.pdf" }}
+{{ $pdfSize := "" }}
+{{ with $pdf }}
+  {{ $ko := div (len .Content) 1024 }}
+  {{ $pdfSize = cond (gt $ko 1024) (replace (printf "%.1f Mo" (div (float $ko) 1024)) "." ",") (printf "%d ko" $ko) }}
+{{ end }}
+<header class="article-header page-head">
+  <h1 class="article-title">{{ .Title }}</h1>
+  {{ with .Description }}<p class="article-lede">{{ . }}</p>{{ end }}
 
-  <p class="article-meta kicker">
-    {{- with .Date -}}
-      <time datetime="{{ .Format "2006-01-02" }}">{{ time.Format ":date_long" . }}</time>
-    {{- end -}}
-    {{- with $.Params.tags -}}
-      {{- range . -}}
-        <span class="article-meta-sep"> · </span><a href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">#{{ . | lower }}</a>
-      {{- end -}}
-    {{- end -}}
-  </p>
+  <div class="article-meta">
+    {{- with .Date -}}{{ if not .IsZero }}
+      <time class="article-date" datetime="{{ .Format "2006-01-02" }}">{{ time.Format ":date_long" . }}</time>
+    {{- end }}{{ end -}}
+    {{ partial "tag-labels.html" (dict "tags" .Params.tags "class" "article-tags") }}
+  </div>
 </header>
 
 {{/* --- PLAN : fallback <details> (no-JS) + bouton flottant (JS) ----------- */}}
-{{ with .TableOfContents }}
+{{ if $hasToc }}{{ with .TableOfContents }}
   {{ $toc := . | replaceRE `HAHAHUGOSHORTCODE-?\d+s\d+HBHB` "" | safeHTML }}
   <details class="article-toc">
-    <summary>Plan</summary>
+    <summary>plan</summary>
     <nav aria-label="Table des matières">{{ $toc }}</nav>
   </details>
   <button class="toc-btn" id="toc-btn" hidden
           aria-label="Ouvrir le plan" aria-expanded="false">plan</button>
-{{ end }}
+{{ end }}{{ end }}
 
-{{/* --- CONTENU — ne pas toucher à .Content ; prose stylée au P08 --------- */}}
+{{/* --- CONTENU — ne pas toucher à .Content ------------------------------- */}}
 <article class="measure article-prose">
   {{ .Content }}
 </article>
 
-{{/* --- PIÈCE JOINTE PDF — sobre, n'apparaît que si la page en porte un ---- */}}
-{{ with .Resources.GetMatch "*.pdf" }}
+{{/* --- PIÈCE JOINTE PDF — objet à trame, n'apparaît que si la page en porte un */}}
+{{ with $pdf }}
   <p class="article-attachment measure">
-    <a href="{{ .RelPermalink }}" target="_blank" rel="noopener">↓ télécharger le document (PDF)</a>
+    <a class="card attachment-link" href="{{ .RelPermalink }}" target="_blank" rel="noopener">↓ télécharger le document <span class="attachment-kind">PDF · {{ replace $pdfSize " " "&nbsp;" | safeHTML }}</span></a>
   </p>
 {{ end }}
 
@@ -60,7 +66,7 @@
 {{ end }}
 
 {{/* --- JS bouton plan flottant (uniquement si TOC existe) ------------------ */}}
-{{ define "scripts" }}{{ with .TableOfContents }}
+{{ define "scripts" }}{{ if strings.Contains .TableOfContents "<li" }}
 <script>
 (function () {
   var btn = document.getElementById('toc-btn');

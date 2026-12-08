@@ -146,6 +146,26 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Encre de section : chaque section reprend l'aplat de sa carte d'accueil
+   (impaires jaune calé rose, paires rose calé bleu). Cf. classe sec-* sur <body>. */
+body {
+  --sec-ink: var(--ink-yellow);
+  --sec-ink2: var(--ink-pink);
+  /* Les trames débordent volontairement des objets : on coupe sans barre de défilement. */
+  overflow-x: clip;
+}
+.sec-recherches,
+.sec-antenne-radio,
+.sec-patafoin {
+  --sec-ink: var(--ink-pink);
+  --sec-ink2: var(--ink-blue);
+}
+
+/* Les trames en z-index -1 restent au-dessus du fond de page. */
+main {
+  isolation: isolate;
+}
+
 ::selection {
   background: var(--fg);
   color: var(--bg);
@@ -283,7 +303,7 @@ a.broken-link::after {
 /* --- Citations : filet à gauche, couleur du texte ------------------------ */
 
 blockquote {
-  border-left: 3px solid var(--rule);
+  border-left: 6px double var(--rule);
   padding-left: 1em;
   font-style: italic;
 }
@@ -309,11 +329,11 @@ samp {
 :not(pre) > code {
   background: var(--code-bg);
   padding: 0.1em 0.35em;
-  border-radius: 2px;
 }
 
 pre {
   background: var(--code-bg);
+  border: 1.5px solid var(--rule);
   padding: 1em;
   overflow-x: auto;
   line-height: 1.45;
@@ -329,8 +349,13 @@ pre code {
 
 hr {
   border: 0;
-  border-top: 1px solid var(--rule);
   margin-block: 2rem;
+  text-align: center;
+  line-height: 1;
+}
+hr::after {
+  content: "⁂";
+  font-size: 1.3rem;
 }
 
 mark {
@@ -369,7 +394,7 @@ td {
 }
 
 thead th {
-  border-bottom-width: 2px;
+  border-bottom: 3px double var(--rule);
 }
 
 caption {
@@ -390,6 +415,11 @@ caption {
   padding-inline: 1rem;
 }
 
+/* Colonne dans la colonne (article dans <main>) : pas de double retrait. */
+.measure .measure {
+  padding-inline: 0;
+}
+
 /* Pages larges (listes, tableaux de bord textuels). */
 .wide {
   max-width: 72rem;
@@ -403,42 +433,53 @@ caption {
    Rempli au fil des prompts : en-tête, pied, sidenotes, DOM, almanach, etc.
    ========================================================================== */
 
-/* --- En-tête + navigation texte (P05) ---------------------------------------
-   Tout en flux : titre, puis liste de liens texte soulignés. Repli en colonne
-   sur petit écran. Section courante = gras + puce, jamais une couleur pâle. */
+/* --- En-tête des pages intérieures ------------------------------------------
+   Manchette réduite de l'accueil : titre lourd en surimpression rose, sections
+   en liens texte, la section courante en aplat de son encre, double filet bas. */
 
 .site-header {
-  padding-top: 1.5rem;
-  padding-bottom: 1rem;
+  padding-top: 1.25rem;
+  padding-bottom: 0.6rem;
   margin-bottom: 2rem;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 3px double var(--rule);
 }
 
 .site-title {
   display: inline-block;
   font-family: var(--serif);
-  font-weight: 700;
-  font-size: 1.3rem;
-  letter-spacing: 0.01em;
+  font-weight: 800;
+  font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   color: var(--fg-strong);
   text-decoration: none;
+  text-shadow: 0.05em 0.045em 0 var(--ink-pink);
+}
+
+.site-title:visited {
+  color: var(--fg-strong);
 }
 
 .site-title:hover,
 .site-title:focus-visible {
-  text-decoration: underline;
+  text-shadow: 0.05em 0.045em 0 var(--ink-blue);
 }
 
 .site-nav {
-  margin-top: 0.75rem;
-  font-size: 0.95rem;
-  line-height: 1.7;
+  margin-top: 0.7rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.8;
 }
 
-/* Liens séparés par un filet vertical discret (couleur du texte, jamais gris). */
-.site-nav a {
+/* Liens séparés par un filet vertical (couleur du texte, jamais gris). */
+.site-nav a,
+.site-nav a:visited {
   display: inline-block;
+  color: var(--fg);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  line-height: 1.3;
 }
 
 .site-nav a + a {
@@ -447,20 +488,28 @@ caption {
   border-left: 1px solid var(--rule);
 }
 
-/* Section courante : graisse + puce, aucun gris. */
-.site-nav a.is-current {
-  font-weight: 700;
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  text-decoration-thickness: 2px;
 }
 
-.site-nav a.is-current::before {
-  content: "▪ ";
+/* Section courante : aplat de l'encre de section, calage décalé. */
+.site-nav a.is-current {
+  text-decoration: none;
+}
+.site-nav a.is-current span {
+  padding-inline: 0.2em;
+  color: var(--on-ink);
+  background: var(--sec-ink);
+  box-shadow: 0.09em 0.09em 0 var(--sec-ink2);
 }
 
 /* Repli en colonne sur petit écran : un lien par ligne, sans filet vertical. */
 @media (max-width: 32rem) {
   .site-nav {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 0.15rem 1rem;
   }
   .site-nav a + a {
     margin-left: 0;
@@ -469,14 +518,27 @@ caption {
   }
 }
 
-/* --- Pied de page minimal (P06) -----------------------------------------------
-   Filet haut en --rule, petits texte, liens sobres sans gris. */
+/* --- Pied de page (P06) -------------------------------------------------------
+   Double filet haut, petit texte, et une barre de contrôle d'imprimeur : les
+   trois encres en pavés, la dernière décalée (repère de calage). Pur CSS. */
 
 .site-footer {
-  margin-top: 3rem;
+  position: relative;
+  margin-top: 4rem;
   padding-block: 1.25rem;
-  border-top: 1px solid var(--rule);
+  border-top: 3px double var(--rule);
   font-size: 0.875rem;
+}
+
+.site-footer::before {
+  content: "";
+  float: right;
+  width: 4.2rem;
+  height: 0.7rem;
+  margin: 0.25rem 0 0.5rem 1rem;
+  background: linear-gradient(90deg,
+    var(--ink-pink) 0 33.3%, var(--ink-blue) 0 66.6%, var(--ink-yellow) 0);
+  box-shadow: 3px 3px 0 -1px var(--bg), 3px 3px 0 0 var(--rule);
 }
 
 .site-footer p {
@@ -534,7 +596,7 @@ caption {
     padding-right: 0.75rem;
     border-right: 1px solid var(--rule);
   }
-  .site-tools a:last-child {
+  .site-tools a:last-of-type {
     border-right: 0;
   }
 }
@@ -554,7 +616,9 @@ caption {
   line-height: 1.5;
 }
 
-.breadcrumb a {
+.breadcrumb a,
+.breadcrumb a:visited {
+  color: var(--fg);
   text-decoration: none;
 }
 
@@ -639,9 +703,12 @@ caption {
   line-height: 1.5;
 }
 
+/* Numéro de note : petit aplat d'encre (jaune pour la note, rose pour le commentaire). */
 .sidenote-num {
   font-weight: 700;
-  color: var(--accent);
+  padding-inline: 0.25em;
+  color: var(--on-ink);
+  background: var(--ink-yellow);
 }
 
 .sidenote-body {
@@ -661,7 +728,7 @@ caption {
 }
 
 .sidenote--comment .sidenote-num {
-  color: var(--link);
+  background: var(--ink-pink);
 }
 
 .sidenote-label {
@@ -729,7 +796,8 @@ caption {
   letter-spacing: 0.04em;
   background: var(--bg);
   color: var(--fg);
-  border: 1px solid var(--rule);
+  border: 2px solid var(--rule);
+  box-shadow: 4px 4px 0 var(--ink-blue);
   padding: 0.55rem 1.1rem;
   cursor: pointer;
   line-height: 1;
@@ -744,14 +812,15 @@ caption {
 
 .toc-float-panel {
   position: fixed;
-  bottom: 3rem;
+  bottom: 4rem;
   left: 1.5rem;
   z-index: 20;
   max-width: min(18rem, calc(42vw - 2rem));
   max-height: calc(80vh - 4rem);
   overflow-y: auto;
   background: var(--bg);
-  border: 1px solid var(--rule);
+  border: 2px solid var(--rule);
+  box-shadow: 4px 4px 0 var(--ink-blue);
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
   line-height: 1.5;
@@ -792,7 +861,7 @@ caption {
 .article-footer {
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--rule);
+  border-top: 3px double var(--rule);
 }
 
 /* Méta : libellés mono petits, valeurs en corps — distinction par la taille. */
@@ -864,29 +933,53 @@ caption {
   gap: 1em;
 }
 
+.related-item {
+  padding-block: 0.3rem;
+}
+.related-item + .related-item {
+  margin-top: 0;
+  border-top: 1px solid var(--rule);
+}
+
 .related-item .related-date {
   flex: none;
+  font-family: var(--mono);
+  font-size: 0.75rem;
 }
 
-/* Prev / next : deux liens texte, libellé kicker au-dessus du titre. */
+/* Prev / next : deux objets à trame, libellé kicker au-dessus du titre. */
 .prevnext {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 1.5rem;
+  margin-top: 2rem;
 }
 
-.prevnext a {
+.prevnext a,
+.prevnext a:visited {
   display: block;
-  max-width: 48%;
+  padding: 0.7rem 0.9rem 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--fg);
+  text-decoration: none;
 }
 
 .prevnext-next {
-  margin-left: auto;
+  grid-column: -2;
   text-align: right;
 }
 
 .prevnext .kicker {
   display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 400;
+}
+
+.prevnext a:hover,
+.prevnext a:focus-visible {
+  color: var(--on-ink);
+  background: var(--sec-ink);
 }
 
 /* --- Accueil : planche riso --------------------------------------------------
@@ -1379,60 +1472,134 @@ body:has(.home) {
   letter-spacing: 0.05em;
 }
 
-/* --- Listes de section : gabarit unifié (P13) -------------------------------
-   Les _index.md de section sont full_width, donc <main> est .wide ; on recentre
-   la liste dans une colonne sobre comme l'accueil. Entrées en flux : titre serif
-   en lien, date/tags en mono, description en dessous. Sous-dossiers groupés sous
-   un intertitre. Différenciation par taille/graisse/casse, jamais par un gris. */
+/* --- Pages intérieures : vocabulaire riso commun ----------------------------
+   Même grammaire que l'accueil, avec retenue dans la lecture :
+   - titres lourds (800) en surimpression légère de la seconde encre ;
+   - titres de liste en aplat d'encre de section (.hl-sec), texte --on-ink ;
+   - grand numéro d'inventaire de la section, comme sur les cartes d'accueil ;
+   - doubles filets pour les séparations majeures, filet simple entre entrées ;
+   - étiquettes carrées pour les mots-clés ;
+   - trame de points (.card) réservée aux objets : embeds, fiches, boutons.
+   La prose reste calme : mesure 66ch, interlignage 1.55, aucune trame derrière. */
+
+.hl-sec {
+  --ink: var(--sec-ink);
+  --ink2: var(--sec-ink2);
+}
+
+/* En-tête de page : kicker mono, numéro d'encre, titre, double filet bas. */
+.page-head {
+  position: relative;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px double var(--rule);
+}
+
+.page-kicker {
+  min-height: 1.2em;
+  margin: 0 0 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+}
+.page-kicker a,
+.page-kicker a:visited {
+  color: var(--fg);
+}
+
+/* Numéro d'inventaire : décoratif (aria-hidden), assez grand pour l'encre. */
+.page-no {
+  position: absolute;
+  top: -0.35rem;
+  right: 0;
+  font-size: clamp(2.4rem, 1.8rem + 2.5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--sec-ink2);
+}
 
 .list {
   max-width: 44rem;
   margin-inline: auto;
 }
 
-.list-head {
-  margin-bottom: 2rem;
-}
-
 .list-title {
   margin: 0;
-  font-size: clamp(2rem, 1.5rem + 2.2vw, 2.7rem);
-  letter-spacing: -0.01em;
+  padding-right: 3.5rem;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
 .list-intro {
-  margin-top: 0.6rem;
+  margin-top: 0.9rem;
+  font-size: 1.08rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+.list-intro > :last-child {
+  margin-bottom: 0;
+}
+
+.list-count {
+  margin: 0.6rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
 }
 
 /* Regroupement : un dossier ou une pièce isolée, au même rang, toujours déployé. */
 .list-group {
-  margin-top: 2.5rem;
+  margin-top: 2.75rem;
 }
 
 .list-group-title {
-  margin: 0 0 0.3rem;
-  padding-bottom: 0.3rem;
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1.2;
-  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  margin: 0 0 0.4rem;
+  padding-bottom: 0.35rem;
+  font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.7rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  border-bottom: 3px double var(--rule);
 }
 
-.list-group-title a {
+.list-group-title a,
+.list-group-title a:visited {
+  color: var(--fg-strong);
   text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .list-group-title a:hover,
-.list-group-title a:focus {
-  text-decoration: underline;
+.list-group-title a:focus-visible {
+  color: var(--on-ink);
+  background: var(--sec-ink);
+  box-shadow: 0.08em 0.08em 0 var(--sec-ink2);
+}
+
+.list-group-count {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .list-group-desc {
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.6rem;
   font-style: italic;
 }
 
-/* Entrées : liste sans puces, titre serif puis méta et description. */
+/* Entrées : date en colonne de gauche (large), titre lourd, description,
+   étiquettes. Empilé sur petit écran. */
 .entry-list {
   list-style: none;
   padding-inline-start: 0;
@@ -1440,72 +1607,240 @@ body:has(.home) {
 }
 
 .entry {
-  padding-block: 0.6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: 0.15rem;
+  padding-block: 0.7rem;
 }
 
 .entry + .entry {
+  margin-top: 0;
   border-top: 1px solid var(--rule);
 }
 
-.entry-title {
-  font-size: 1.2rem;
+.entry-date {
+  order: -1;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@media (min-width: 40rem) {
+  .entry {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+  }
+  .entry > * {
+    grid-column: 2;
+  }
+  .entry > .entry-date {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 0.3rem;
+  }
+  /* Pièces sans date (fiches de jeu…) : pleine largeur. */
+  .entry--nodate {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .entry--nodate > * {
+    grid-column: 1;
+  }
+}
+
+.entry-title,
+.entry-title:visited {
+  justify-self: start;
+  font-size: 1.15rem;
   font-weight: 700;
+  line-height: 1.3;
+  color: var(--fg);
   text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .entry-title:hover,
-.entry-title:focus {
-  text-decoration: underline;
-}
-
-.entry-meta {
-  margin: 0.2em 0 0;
-}
-
-.entry-meta a {
-  text-decoration: none;
-}
-
-.entry-meta a:hover,
-.entry-meta a:focus {
-  text-decoration: underline;
+.entry-title:focus-visible {
+  color: var(--on-ink);
+  background: var(--ink-yellow);
+  box-shadow: 0.08em 0.08em 0 var(--ink-pink);
 }
 
 .entry-desc {
-  margin: 0.25em 0 0;
+  margin: 0;
   font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.entry-sec {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+.entry-sec a,
+.entry-sec a:visited {
+  color: var(--fg);
+}
+
+.entry--solo {
+  padding-top: 0.2rem;
+}
+
+/* Étiquettes carrées : mots-clés en minuscules, cadre franc, aplat jaune au survol. */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tags li + li {
+  margin-top: 0;
+}
+.tags a,
+.tags a:visited {
+  display: inline-block;
+  padding: 0 0.4em;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--fg);
+  text-decoration: none;
+  border: 1.5px solid var(--rule);
+}
+.tags a:hover,
+.tags a:focus-visible {
+  color: var(--on-ink);
+  background: var(--ink-yellow);
+}
+
+/* --- Article : en-tête, chapeau, méta, plan --------------------------------- */
+.article-header {
+  margin-bottom: 2rem;
+}
+
+.article-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 1.3rem + 2.2vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-shadow: 0.04em 0.035em 0 var(--sec-ink2);
+  hyphens: manual;
+}
+
+.article-lede {
+  margin: 0.9rem 0 0;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.28rem);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.article-meta {
+  margin-top: 0.9rem;
+}
+
+.article-date {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+/* Pages full_width : en-tête, fiche et pied s'alignent sur la colonne de lecture. */
+.wide > .article-header,
+.wide > .fiche,
+.wide > .article-sommaire,
+.wide > .article-toc,
+.wide > .article-footer {
+  max-width: calc(var(--measure) - 2rem);
+  margin-inline: auto;
+}
+
+/* Plan sans JS : un cadre franc replié. */
+.article-toc {
+  margin-bottom: 2rem;
+  padding: 0.4rem 0.8rem;
+  border: 1.5px solid var(--rule);
+  font-size: 0.9rem;
+}
+.article-toc summary {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+/* Titres dans la prose : lourds, sans encre, pour ne pas crier. */
+.article-prose h2,
+.article-prose h3 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* Pièce jointe : objet à trame. */
+.article-attachment {
+  margin-top: 2rem;
+}
+.attachment-link,
+.attachment-link:visited {
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  font-weight: 700;
+  color: var(--fg);
+  text-decoration: none;
+}
+.attachment-link::after {
+  content: none !important;
+}
+.attachment-link:hover,
+.attachment-link:focus-visible {
+  color: var(--on-ink);
+  background: var(--sec-ink);
+}
+.attachment-kind {
+  margin-left: 0.4em;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+/* Notes de bas de page (goldmark) : petit corps, double filet. */
+.footnotes {
+  margin-top: 3rem;
+  padding-top: 0.75rem;
+  border-top: 3px double var(--rule);
+  font-size: 0.9rem;
+}
+.footnotes hr {
+  display: none;
 }
 
 /* --- Thésaurus : index alphabétique des tags (P14) --------------------------
-   Une entrée par tag : terme souligné à gauche, compte en mono à droite. Le
-   compte se différencie par la fonte mono et la taille, jamais par un gris. */
+   Une initiale en aplat d'encre, puis les mots-clés en étiquettes carrées
+   (compte en exposant mono). Les accents rejoignent leur lettre de base. */
 
-.thesaurus-list {
-  list-style: none;
-  padding-inline-start: 0;
-  margin: 0;
+.thesaurus-group {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: start;
+  padding-block: 0.9rem;
 }
-
-.thesaurus-item {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  padding-block: 0.4rem;
-}
-
-.thesaurus-item + .thesaurus-item {
+.thesaurus-group + .thesaurus-group {
   border-top: 1px solid var(--rule);
 }
 
-.thesaurus-term {
-  font-size: 1.1rem;
+.thesaurus-letter {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
 }
 
-.thesaurus-count {
-  margin-left: auto;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
+.thesaurus-group .tag-cloud {
+  margin: 0;
 }
 
 /* Lien de tag (P14) : simple lien souligné, mono discret. Pas de « chip ». */
@@ -1519,34 +1854,19 @@ body:has(.home) {
   cursor: not-allowed;
 }
 
-/* --- 404 (P14b) : message sobre + liens de secours -------------------------- */
+/* --- 404 (P14b) : grand numéro d'encre + chemins en étiquettes ------------- */
 .notfound {
   max-width: 44rem;
   margin-inline: auto;
 }
 
-.notfound-title {
-  margin: 0.3rem 0 0;
-  font-size: clamp(2rem, 1.5rem + 2.2vw, 2.7rem);
-  letter-spacing: -0.01em;
-}
-
 .notfound-intro {
-  margin: 0.8rem 0 1.5rem;
+  margin: 0 0 1.25rem;
+  font-style: italic;
 }
 
-.notfound-links {
-  list-style: none;
-  padding-inline-start: 0;
-  margin: 0;
-}
-
-.notfound-links li {
-  padding-block: 0.3rem;
-}
-
-.notfound-links li + li {
-  border-top: 1px solid var(--rule);
+.notfound-links a {
+  font-size: 1rem;
 }
 
 /* --- Rhizome (P17) : liste lisible, sans JS --------------------------------

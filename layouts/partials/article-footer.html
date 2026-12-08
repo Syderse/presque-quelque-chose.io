@@ -64,12 +64,12 @@
   {{/* --- Prev / next : deux liens texte ---------------------------------- */}}
   <nav class="prevnext" aria-label="Navigation entre articles">
     {{ with .PrevInSection }}
-    <a class="prevnext-prev" href="{{ .RelPermalink }}">
+    <a class="card prevnext-prev" href="{{ .RelPermalink }}">
       <span class="kicker">précédent</span>{{ .Title }}
     </a>
     {{ end }}
     {{ with .NextInSection }}
-    <a class="prevnext-next" href="{{ .RelPermalink }}">
+    <a class="card prevnext-next" href="{{ .RelPermalink }}">
       <span class="kicker">suivant</span>{{ .Title }}
     </a>
     {{ end }}
