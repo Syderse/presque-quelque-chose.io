@@ -6,7 +6,6 @@
     echo "=== Starting Blog build process ==="
     echo "Node version: $(node --version)"
     echo "pnpm version: $(pnpm --version)"
-    echo "Go version: $(go version || echo 'Go not available')"
     
     echo "=== Installing dependencies ==="
     pnpm install --verbose
@@ -23,7 +22,6 @@
   publish = "public"
 
 [build.environment]
-  GO_VERSION = "1.21.5"
   NODE_VERSION = "22"
   HUGO_ENABLEGITINFO = "true"
   HUGO_LOG_I18N_WARNINGS = "true"

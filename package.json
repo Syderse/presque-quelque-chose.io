@@ -1,5 +1,5 @@
 {
-  "name": "hugo-blox-blog-starter",
+  "name": "presque-quelque-chose",
   "version": "1.0.0",
   "private": true,
   "packageManager": "pnpm@10.14.0",
@@ -9,8 +9,7 @@
     "build": "pnpm exec hugo --minify"
   },
   "dependencies": {
-    "hugo-extended": "0.160.1",
-    "preact": "^10.27.3"
+    "hugo-extended": "0.160.1"
   },
   "devDependencies": {
     "pagefind": "1.6.0"

@@ -84,19 +84,6 @@ menus:
 # ===========================================================================
 cascade:
   - target:
-      path: /blog/**
-    pager: true
-    editable: true
-    show_date_updated: true
-    reading_time: true
-    commentable: true
-    show_related: true
-    share: true
-    show_breadcrumb: false
-    header:
-      navbar:
-        enable: true
-  - target:
       path: /recherches/**
     params:
       full_width: true
@@ -123,8 +110,6 @@ defaultContentLanguage: fr
 removePathAccents: true
 enableGitInfo: false
 summaryLength: 30
-pagination:
-  pagerSize: 10
 enableEmoji: true
 enableRobotsTXT: true
 timeout: 600000
@@ -169,13 +154,6 @@ params:
     name: "Mathieu Allag" # Ajoutez votre nom ici
     birthdate: "2002-01-15"
 
-  # Site header
-  header:
-    navbar:
-      enable: true
-      show_search: true
-      show_theme_chooser: false
-
   # Site footer
   footer:
     copyright:
@@ -185,22 +163,6 @@ params:
         allow_derivatives: false
         share_alike: true
         allow_commercial: false
-
-  # Localization
-  locale:
-    date_format: "Jan 2, 2006"
-    time_format: "3:04 PM"
-
-  # Site features
-  features:
-    math:
-      enable: false
-    privacy_pack:
-      enable: false
-    repository:
-      url: "https://github.com/HugoBlox/hugo-blox-builder/"
-      content_dir: templates/blog/content
-      branch: main
 
   # ---------------------------------------------------------------------------
   # Supabase Configuration (Forum Patafoin)
