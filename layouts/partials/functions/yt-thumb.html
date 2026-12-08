@@ -1,0 +1,24 @@
+{{/* Miniature d'une pièce vidéo, pour les cartes de liste (ondes & pixels).
+     Reprend la première intégration YouTube du texte et la même miniature que
+     le shortcode embed (même chemin miniatures/<id>-640.webp : un seul fichier
+     publié, déjà en cache quand on ouvre la pièce). Renvoie false sinon. */}}
+{{ $thumb := false }}
+{{ $id := "" }}
+{{ with findRE `\{\{<\s*embed[^>]*type="youtube"[^>]*>\}\}` .RawContent 1 }}
+  {{ $sc := index . 0 }}
+  {{ with findRESubmatch `(?:id="|/embed/)([A-Za-z0-9_-]{11})` $sc 1 }}{{ $id = index (index . 0) 1 }}{{ end }}
+{{ end }}
+{{ with $id }}
+  {{ $remote := false }}
+  {{ range slice "maxresdefault" "hqdefault" }}
+    {{ if not $remote }}
+      {{ with try (resources.GetRemote (printf "https://i.ytimg.com/vi/%s/%s.jpg" $id .)) }}
+        {{ if not .Err }}{{ with .Value }}{{ $remote = . }}{{ end }}{{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ with $remote }}
+    {{ $thumb = .Resize "640x webp q72" | resources.Copy (printf "miniatures/%s-640.webp" $id) }}
+  {{ end }}
+{{ end }}
+{{ return $thumb }}

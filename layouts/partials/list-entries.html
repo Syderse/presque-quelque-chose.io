@@ -1,11 +1,21 @@
 {{/* Entrées de liste. Reçoit une collection de pages.
-     Date en colonne de gauche, titre lourd, description. */}}
-<ul class="entry-list">
-  {{ range . }}
-    <li class="entry{{ if or (not .Date) .Date.IsZero }} entry--nodate{{ end }}">
-      <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-      {{ with .Description }}<p class="entry-desc">{{ . }}</p>{{ end }}
-      {{ partial "entry-meta.html" . }}
-    </li>
-  {{ end }}
-</ul>
+     Texte : date en colonne de gauche, titre lourd, description, étiquettes.
+     Dans ondes & pixels, les entrées deviennent des cartes à miniature
+     (partial entry-card.html). */}}
+{{ $cards := false }}
+{{ with index . 0 }}{{ $cards = eq .Section "ondes-pixels" }}{{ end }}
+{{ if $cards }}
+  <ul class="card-grid">
+    {{ range . }}<li>{{ partial "entry-card.html" (dict "page" . "title" true) }}</li>{{ end }}
+  </ul>
+{{ else }}
+  <ul class="entry-list">
+    {{ range . }}
+      <li class="entry{{ if or (not .Date) .Date.IsZero }} entry--nodate{{ end }}">
+        <a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ with .Description }}<p class="entry-desc">{{ . }}</p>{{ end }}
+        {{ partial "entry-meta.html" . }}
+      </li>
+    {{ end }}
+  </ul>
+{{ end }}

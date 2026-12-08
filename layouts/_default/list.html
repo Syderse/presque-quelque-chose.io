@@ -3,8 +3,10 @@
      En-tête : numéro d'inventaire de la section (comme sur l'accueil), titre en
      aplat d'encre, intro, compte. Puis une seule suite de regroupements titrés
      et déployés : dossiers (.Sections) et pièces isolées au même rang, tri par
-     weight puis date. Sans sous-dossier (dossier lui-même), simple liste. */}}
+     weight puis date. Sans sous-dossier (dossier lui-même), simple liste.
+     Dans ondes & pixels, les entrées sont des cartes à miniature. */}}
 {{ $no := partial "functions/section-no.html" . }}
+{{ $cards := eq .Section "ondes-pixels" }}
 {{ $all := where .RegularPagesRecursive "Draft" false }}
 <div class="list">
 
@@ -36,6 +38,8 @@
         {{ with .Pages }}
           {{ partial "list-entries.html" .ByWeight }}
         {{ end }}
+      {{ else if $cards }}
+        <div class="card-grid card-grid--solo">{{ partial "entry-card.html" (dict "page" . "title" false) }}</div>
       {{ else }}
         <div class="entry entry--solo">
           {{ with .Description }}<p class="entry-desc">{{ . }}</p>{{ end }}

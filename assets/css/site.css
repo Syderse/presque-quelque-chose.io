@@ -1831,6 +1831,101 @@ body:has(.home) {
   text-shadow: 0.04em 0.035em 0 var(--sec-ink2);
 }
 
+/* Ondes & pixels : cartes à miniature, écran 16:9, ▶ d'encre. */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 1.6rem;
+  margin: 0.9rem 0 0;
+  padding: 0 0 0.5rem;
+  list-style: none;
+}
+.card-grid > li + li {
+  margin-top: 0;
+}
+.card-grid--solo {
+  grid-template-columns: minmax(0, 24rem);
+}
+
+.media-card,
+.media-card:visited {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  color: var(--fg);
+  text-decoration: none;
+}
+.media-card:hover::before,
+.media-card:focus-visible::before {
+  background-image: radial-gradient(circle, var(--ink-pink) 1.5px, transparent 1.8px);
+}
+
+.media-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--fg);
+  border-bottom: 2px solid var(--rule);
+}
+.media-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Sans vidéo : un écran en trame d'encre plutôt qu'une image. */
+.media-screen--trame {
+  background: var(--bg) radial-gradient(circle, var(--ink-blue) 1.5px, transparent 1.8px) 0 0 / 6px 6px;
+}
+.media-screen .embed-play {
+  width: 2.8rem;
+  height: 2.8rem;
+}
+.media-screen .embed-play::after {
+  border-width: 0.5rem 0 0.5rem 0.85rem;
+}
+
+.media-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.65rem 0.85rem 0.8rem;
+}
+.media-kind,
+.media-date {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+}
+.media-date {
+  margin-top: auto;
+  padding-top: 0.3rem;
+}
+.media-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+.media-desc {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.media-card:hover .media-title,
+.media-card:focus-visible .media-title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* Ondes & pixels : la façade d'embed se fait plus présente en tête de pièce. */
+.sec-ondes-pixels .embed {
+  margin-block: 2rem;
+}
+
 /* --- Thésaurus : index alphabétique des tags (P14) --------------------------
    Une initiale en aplat d'encre, puis les mots-clés en étiquettes carrées
    (compte en exposant mono). Les accents rejoignent leur lettre de base. */
@@ -2138,7 +2233,17 @@ body:has(.home) {
    Le ▶ est un disque quasi-noir plein, triangle clair : contraste franc,
    inversé au survol. Pas d'animation hors couleurs. */
 .embed {
+  position: relative;
   margin: 1.6rem 0;
+}
+/* Objet : ombre en trame de points, comme les cartes. */
+.embed::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 7px -9px -9px 7px;
+  background-image: radial-gradient(circle, var(--ink-blue) 1.3px, transparent 1.6px);
+  background-size: 5px 5px;
 }
 
 .embed-facade {
@@ -2174,15 +2279,16 @@ body:has(.home) {
   object-fit: cover; /* rogne les bandes noires des miniatures 4:3 */
 }
 
+/* ▶ : disque d'encre rose, triangle --on-ink, calage bleu décalé. */
 .embed-play {
   position: relative;
   flex-shrink: 0;
   width: 4rem;
   height: 4rem;
   border-radius: 50%;
-  background: var(--fg);
-  border: 2px solid var(--bg);
-  transition: background 0.15s, border-color 0.15s;
+  background: var(--ink-pink);
+  box-shadow: 4px 4px 0 var(--ink-blue);
+  transition: background 0.15s;
 }
 
 .embed-play::after {
@@ -2193,8 +2299,7 @@ body:has(.home) {
   transform: translate(-50%, -50%);
   border-style: solid;
   border-width: 0.75rem 0 0.75rem 1.25rem;
-  border-color: transparent transparent transparent var(--bg);
-  transition: border-color 0.15s;
+  border-color: transparent transparent transparent var(--on-ink);
 }
 
 .embed-caption {
@@ -2212,8 +2317,10 @@ body:has(.home) {
 }
 
 .embed-facade:hover .embed-play,
-.embed-facade:focus-visible .embed-play {
-  background: var(--link);
+.embed-facade:focus-visible .embed-play,
+.media-card:hover .embed-play,
+.media-card:focus-visible .embed-play {
+  background: var(--ink-yellow);
 }
 
 .embed-facade:focus-visible {
