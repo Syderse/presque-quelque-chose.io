@@ -15,8 +15,9 @@
 
 {{/* --- EN-TÊTE ARTICLE — titre lourd en surimpression, chapeau, méta ------ */}}
 {{ $savant := eq .Section "recherches" }}
-{{/* Plan : seulement s'il y a des intertitres (Hugo rend sinon un <nav> vide). */}}
-{{ $hasToc := strings.Contains .TableOfContents "<li" }}
+{{/* Plan : seulement s'il y a des intertitres (Hugo rend sinon un <nav> vide),
+     et sauf toc: false dans le front matter (pages courtes). */}}
+{{ $hasToc := and (ne .Params.toc false) (strings.Contains .TableOfContents "<li") }}
 {{/* Poids lisible de la pièce jointe PDF, s'il y en a une. */}}
 {{ $pdf := .Resources.GetMatch "*.pdf" }}
 {{ $pdfSize := "" }}
@@ -91,6 +92,6 @@
 {{ end }}
 
 {{/* --- JS bouton plan flottant (uniquement si TOC existe) ------------------ */}}
-{{ define "scripts" }}{{ if and (strings.Contains .TableOfContents "<li") (ne .Section "recherches") }}
+{{ define "scripts" }}{{ if and (ne .Params.toc false) (strings.Contains .TableOfContents "<li") (ne .Section "recherches") }}
 {{ partial "functions/inline-script.html" "toc" }}
 {{ end }}{{ end }}

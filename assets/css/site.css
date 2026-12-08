@@ -578,6 +578,57 @@ caption {
 .site-footer-social {
   margin-top: 0.5rem;
 }
+.site-footer-social .kicker {
+  margin-right: 0.6rem;
+}
+
+/* « Suivre le site » : un petit objet (cadre, ombre pleine menthe), à part
+   des liens vers les réseaux, qui restent du texte. */
+.footer-follow {
+  display: inline-block;
+  margin-top: 0.4rem;
+  padding: 0.1em 0.6em;
+  border: 2px solid var(--rule);
+  box-shadow: 3px 3px 0 var(--p-menthe);
+  color: var(--fg);
+  text-decoration: none;
+}
+.footer-follow:hover,
+.footer-follow:focus-visible {
+  text-decoration: underline;
+}
+
+/* Page « suivre » : l'adresse du flux en aplat, les deux voies en objets
+   numérotés. */
+.flux-adresse {
+  margin-block: 1.5rem 2rem;
+}
+.flux-adresse code {
+  padding: 0.25em 0.5em;
+  color: var(--on-ink);
+  background: var(--sec-ink);
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.article-prose {
+  counter-reset: voie;
+}
+.voie {
+  margin-block: 0 2rem;
+}
+.voie > h2 {
+  margin-top: 0;
+}
+.voie > h2::before {
+  counter-increment: voie;
+  content: counter(voie, decimal-leading-zero);
+  margin-right: 0.5em;
+  color: var(--sec-deep);
+}
+.voie > :last-child {
+  margin-bottom: 0;
+}
 
 /* --- Outils transversaux : niveau secondaire sous la nav de contenu ----------
    Plus petit que les sections, sous un filet discret. Distinction par taille et
