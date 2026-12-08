@@ -44,16 +44,20 @@ Le site est en **refonte vers un idéal ultra-typographique** — esprit (souple
 
 | | Cible |
 |---|---|
-| Palette | **Fond clair, texte quasi-noir**, haut contraste |
+| Palette | **Sombre par défaut** (encre chaude `#141311`, texte papier), **bascule clair** mémorisée (`data-theme`, `localStorage`), haut contraste dans les deux modes. Tout passe par les tokens `:root` de `site.css` : jamais de couleur en dur |
 | Corps | **Serif système** (Charter/Georgia/Times…) |
 | CSS/build | **Un seul CSS écrit à la main** (`assets/css/site.css`), **sans Tailwind ni Hugo Blox** |
-| Accueil | Index typographique pur |
+| Accueil | **Planche riso** dense : cartes de section, derniers textes, objets (hasard, almanach, DOM, thésaurus). Pas d'en-tête général sur l'accueil |
 | DOM | **Sacré** : le bouton-récit (000→999, `dom-story.json`, pierre tombale) reconverti, jamais supprimé |
-| Layout | **Limité et centré** (`max-width: ~40em-45em`), respirant, responsive par défaut |
+| Layout | **Limité et centré** (`max-width: ~40em-45em` pour la lecture, ~68rem pour l'accueil-index), respirant, responsive par défaut |
 
-**Principes web/UI à respecter pour toute intervention sur l'UI** (et à ne PAS contredire en réintroduisant l'ancien maximalisme) :
+**L'économie de moyens est le cœur du projet (esthétique ET fonctionnelle).** Esprit motherfuckingwebsite.com : la page doit rester légère, rapide, sobre en énergie et en octets. Mais **sobriété technique ≠ minimalisme visuel** : la densité, l'abondance, le maximalisme de *contenu* et de *mise en page* sont bienvenus, à condition d'être obtenus avec presque rien (HTML sémantique, un CSS à la main, quelques variables). Quand un effet coûte, on cherche la technique plus fine qui le rend gratuit (ex. trames riso en `radial-gradient` de points plutôt qu'en image, défaut de calage en `box-shadow`/`text-shadow` plutôt qu'en SVG ou JS). Bannir les tics « design d'IA » : dégradés noir→gris, glassmorphism, ombres floues, halos, cartes arrondies génériques, animations d'apparition. On imite des principes, jamais l'esthétique reconnaissable d'un autre site.
 
-1. **Contrastes francs, jamais de gris baveux.** Texte quasi-noir sur fond clair. Pour distinguer un texte secondaire : taille, graisse, italique, petites capitales, filets — **jamais** une couleur grise délavée.
+**Identité graphique actuelle : riso / imprimerie.** Encres en ton direct (`--ink-pink`, `--ink-blue`, `--ink-yellow`) en aplats DERRIÈRE un texte `--on-ink`, défaut de calage, trames de points, coins carrés, doubles filets, numéros d'inventaire. Jamais de texte courant en couleur d'encre.
+
+**Principes web/UI à respecter pour toute intervention sur l'UI** (et à ne PAS contredire en réintroduisant l'ancien maximalisme *technique* : frameworks, widgets, images décoratives) :
+
+1. **Contrastes francs, jamais de gris baveux.** Texte papier sur encre (sombre) ou quasi-noir sur papier (clair). Pour distinguer un texte secondaire : taille, graisse, italique, petites capitales, filets — **jamais** une couleur grise délavée.
 2. **Aucune fonte distante.** Stacks système uniquement. Pas de `fonts.googleapis.com`, pas de `@import url(...)`.
 3. **Léger et rapide, même rendu partout.** HTML sémantique, CSS minimal, JS quasi nul. Pas d'effets fragiles, de dépendances exotiques, de CDN si on peut auto-héberger.
 4. **Rien ne doit gêner le texte.** Le texte est le héros ; tout le reste se tait.
