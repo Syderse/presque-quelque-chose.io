@@ -1287,20 +1287,19 @@ caption {
   white-space: nowrap;
 }
 
-/* Tampon « nouveau » : moins de 30 jours en ligne. Cadre d'encre, pas d'aplat. */
+/* Étiquette « nouveau » : moins de 30 jours en ligne. Un petit aplat d'une
+   seule encre, mot en petites capitales --on-ink ; ni cadre, ni gras. */
 .stamp {
   grid-area: stamp;
   justify-self: end;
   align-self: center;
-  padding: 0 0.35rem;
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  border: 2px solid var(--p-rose);
-  outline: 1px solid var(--p-rose);
-  outline-offset: 1px;
+  padding: 0 0.3em 0.05em;
+  font-size: 0.78rem;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  color: var(--on-ink);
+  background: var(--p-rose);
 }
 
 /* Colonne d'objets */
