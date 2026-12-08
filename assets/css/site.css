@@ -1816,6 +1816,21 @@ body:has(.home) {
   display: none;
 }
 
+/* --- Variantes de section ----------------------------------------------------
+   Même base partout ; chaque section ajoute une seule petite touche. */
+
+/* Solutions imaginaires : lettrine lourde en surimpression au premier
+   paragraphe, comme les titres. Aucune encre derrière la prose. */
+.sec-solutions-imaginaires .article-prose > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.06em 0.1em 0 0;
+  font-size: 3.3em;
+  font-weight: 800;
+  line-height: 0.82;
+  color: var(--fg-strong);
+  text-shadow: 0.04em 0.035em 0 var(--sec-ink2);
+}
+
 /* --- Thésaurus : index alphabétique des tags (P14) --------------------------
    Une initiale en aplat d'encre, puis les mots-clés en étiquettes carrées
    (compte en exposant mono). Les accents rejoignent leur lettre de base. */
