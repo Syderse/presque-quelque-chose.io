@@ -1,7 +1,7 @@
 ---
 title: "antenne radio"
 date: 2026-05-19
-description: "Index public minimal d'une veille locale en études radiophoniques."
+description: "Index public d'une veille locale en études radiophoniques."
 full_width: true
 outputs:
   - HTML
