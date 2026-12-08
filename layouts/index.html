@@ -1,58 +1,115 @@
 {{ define "main" }}
-{{/* Accueil — index typographique pur (P12).
-     Plus de grille bento ni de widgets ctp-* : titre, accroche, intro, sections,
-     derniers textes, ligne almanach (P16), lien au hasard, emplacement DOM (P15). */}}
+{{/* Accueil — planche typographique (refonte « Brets »).
+     Une grille de cartes bordées à ombre dure sur papier quadrillé : sections,
+     derniers textes, au hasard, almanach, DOM, thésaurus. Tout est calculé au
+     build ; le JS (almanach, DOM) ne fait qu'enrichir. Sans JS, rien ne casse. */}}
+{{ $contentSections := slice "solutions-imaginaires" "ondes-pixels" "recherches" "rhizome-curieux" }}
+{{ $now := now }}
 <div class="home">
 
+  {{/* --- Manchette : titre lourd, accroche, ligne de date pataphysique --- */}}
   <header class="home-head">
-    <h1 class="home-title">{{ site.Title }}</h1>
+    <h1 class="home-title">
+      {{- $parts := split site.Title "-" -}}
+      {{- if eq (len $parts) 3 -}}
+        {{ index $parts 0 }}-<span class="hl">{{ index $parts 1 }}</span>-{{ index $parts 2 }}
+      {{- else -}}
+        {{ site.Title }}
+      {{- end -}}
+    </h1>
     <p class="home-tagline">{{ site.Params.description }}</p>
+    {{/* Bandeau de journal : date pataphysique, outils transversaux, bascule de thème
+         (l'en-tête général n'est pas affiché sur l'accueil). */}}
+    <div class="home-bar">
+      <p id="almanach-line" class="home-dateline" hidden></p>
+      <nav class="home-tools" aria-label="Outils">
+        <a href="/manuel/">manuel</a>
+        <a href="/recherche/">chercher</a>
+        {{ partial "theme-toggle.html" . }}
+      </nav>
+    </div>
   </header>
 
-  <nav class="home-sections" aria-label="Sections du site">
-    <h2 class="home-h2">Les sections</h2>
-    <dl class="sections-list">
-      {{ range site.Menus.main }}
-        {{ $page := site.GetPage .URL }}
-        <dt class="section-name"><a href="{{ .URL }}">{{ .Name }}</a></dt>
-        <dd class="section-desc">{{ with $page }}{{ .Description }}{{ end }}</dd>
+  <div class="home-grid">
+
+    {{/* --- Sections : une carte par entrée du menu principal --- */}}
+    <nav class="home-sections" aria-label="Sections du site">
+      <h2 class="visually-hidden">Les sections</h2>
+      <ul class="section-cards">
+        {{ range $i, $m := site.Menus.main }}
+          {{ $page := site.GetPage $m.URL }}
+          {{ $count := 0 }}
+          {{ with $page }}{{ $count = len (where site.RegularPages "Section" .Section) }}{{ end }}
+          <li class="card section-card">
+            <a href="{{ $m.URL }}" class="section-link">
+              <span class="section-no" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
+              <span class="section-name"><span class="hl">{{ $m.Name }}</span></span>
+              <span class="section-desc">{{ with $page }}{{ .Description }}{{ end }}</span>
+              {{ if gt $count 1 }}<span class="section-count">{{ $count }} pièces</span>{{ end }}
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+    </nav>
+
+    {{/* --- Derniers textes : la carte la plus large --- */}}
+    <section class="card home-latest" aria-labelledby="latest-h">
+      <h2 class="card-h" id="latest-h">Derniers textes</h2>
+      {{ $posts := where site.RegularPages "Section" "in" $contentSections }}
+      {{ $posts = where $posts "Draft" false }}
+      {{/* Tri par mise en ligne : publishDate si renseigné (projet ancien publié après coup), sinon date. */}}
+      {{ $posts = sort $posts "PublishDate" "desc" | first 12 }}
+      <ol class="latest-list">
+        {{ range $posts }}
+          {{ $fresh := and (not .PublishDate.IsZero) (lt ($now.Sub .PublishDate).Hours 720) }}
+          <li class="latest-item">
+            <span class="latest-sec">{{ with site.GetPage (printf "/%s" .Section) }}{{ .LinkTitle | lower }}{{ end }}</span>
+            <a href="{{ .RelPermalink }}" class="latest-title">{{ .Title }}</a>
+            {{ if $fresh }}<span class="stamp">nouveau</span>{{ end }}
+            {{ if not .PublishDate.IsZero }}
+              <time class="latest-date" datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate | time.Format ":date_medium" }}</time>
+            {{ end }}
+          </li>
+        {{ end }}
+      </ol>
+    </section>
+
+    {{/* --- Colonne de droite : objets à manipuler --- */}}
+    <div class="home-side">
+
+      <a class="card card-hasard" href="/solutions-imaginaires/" onclick="randomArticle(); return false;">
+        <span class="hasard-kicker">tirer une carte</span>
+        <span class="hasard-label">un texte au hasard&nbsp;↗</span>
+      </a>
+
+      {{/* Almanach — entrée tirée au hasard (P16). Cachée sans JS. */}}
+      <section class="card home-almanach" aria-labelledby="almanach-h">
+        <h2 class="card-h" id="almanach-h"><span class="hl hl-pink">Almanach</span></h2>
+        <p id="almanach-entry" class="almanach-entry" hidden></p>
+        <p class="almanach-more"><a href="/almanach/">tout l'almanach</a></p>
+      </section>
+
+      {{/* DOM reconverti (P15) — le bouton récalcitrant. */}}
+      <div class="card home-dom">
+        {{ partial "dom.html" . }}
+      </div>
+
+      {{/* --- Thésaurus : les mots-clés les plus fournis --- */}}
+      {{ with site.Taxonomies.tags }}
+        <section class="card home-tags" aria-labelledby="tags-h">
+          <h2 class="card-h" id="tags-h"><span class="hl hl-yellow">Thésaurus</span></h2>
+          <ul class="tag-cloud">
+            {{ range first 24 .ByCount }}
+              <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle | lower }}<sup>{{ .Count }}</sup></a></li>
+            {{ end }}
+            <li class="tag-all"><a href="/tags/">tous les mots&nbsp;→</a></li>
+          </ul>
+        </section>
       {{ end }}
-    </dl>
-  </nav>
 
-  <section class="home-latest" aria-label="Derniers textes">
-    <h2 class="home-h2">Derniers textes</h2>
-    {{ $sections := slice "solutions-imaginaires" "ondes-pixels" "recherches" "rhizome-curieux" }}
-    {{ $posts := where site.RegularPages "Section" "in" $sections }}
-    {{ $posts = where $posts "Draft" false }}
-    {{/* Tri par mise en ligne : publishDate si renseigné (projet ancien publié après coup), sinon date. */}}
-    {{ $posts = sort $posts "PublishDate" "desc" | first 12 }}
-    <ul class="latest-list">
-      {{ range $posts }}
-        <li class="latest-item">
-          <a href="{{ .RelPermalink }}" class="latest-title">{{ .Title }}</a>
-          {{ if not .PublishDate.IsZero }}
-            <time class="latest-date" datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate | time.Format ":date_long" }}</time>
-          {{ end }}
-        </li>
-      {{ end }}
-    </ul>
-  </section>
+    </div>
 
-  <p class="home-random">
-    <a href="/solutions-imaginaires/" onclick="randomArticle(); return false;">un texte au hasard</a>
-  </p>
-
-  {{/* Almanach — date pataphysique du jour + entrée tirée au hasard (P16).
-       Les deux lignes restent cachées sans JS, sans rien casser. */}}
-  <section class="almanach" aria-label="Almanach pataphysique">
-    <p id="almanach-line" class="almanach-line" hidden></p>
-    <p id="almanach-entry" class="almanach-entry" hidden></p>
-  </section>
-
-  {{/* DOM reconverti (P15) — le bouton récalcitrant, en bas de l'accueil. */}}
-  {{ partial "dom.html" . }}
-
+  </div>
 </div>
 {{ end }}
 

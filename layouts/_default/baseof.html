@@ -2,13 +2,16 @@
 <html lang="{{ .Site.Language.Lang | default "fr" }}">
 
 <head>
+  {{/* Thème mémorisé, appliqué avant tout rendu (pas de flash). Sombre par défaut. */}}
+  <script>try{var t=localStorage.getItem('pqch.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
   {{- partial "seo.html" . -}}
   {{- partial "css.html" . -}}
 </head>
 
 <body>
 
-  {{- partial "header.html" . -}}
+  {{/* Sur l'accueil, les cartes de section tiennent lieu de navigation. */}}
+  {{- if not .IsHome }}{{ partial "header.html" . }}{{ end -}}
 
   <main class="{{ if .Params.full_width }}wide{{ else }}measure{{ end }}">
     {{ block "main" . }}{{ end }}
@@ -30,6 +33,15 @@
         }
       } catch (e) { console.error("Randomizer Error:", e); }
       if (fallback) window.location.href = fallback;
+    }
+  </script>
+
+  <script>
+    function toggleTheme() {
+      var r = document.documentElement;
+      var next = r.dataset.theme === 'light' ? 'dark' : 'light';
+      r.dataset.theme = next;
+      try { localStorage.setItem('pqch.theme', next); } catch (e) {}
     }
   </script>
 

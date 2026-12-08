@@ -16,5 +16,6 @@
     <a href="/tags/"{{ if hasPrefix .RelPermalink "/tags/" }} class="is-current" aria-current="page"{{ end }}>thésaurus</a>
     <a href="/recherche/"{{ if hasPrefix .RelPermalink "/recherche/" }} class="is-current" aria-current="page"{{ end }}>chercher</a>
     <a href="#" onclick="randomArticle(); return false;">au hasard</a>
+    {{ partial "theme-toggle.html" . }}
   </nav>
 </header>
