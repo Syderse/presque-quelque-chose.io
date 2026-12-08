@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{/* Accueil — planche typographique (refonte « Brets »).
      Une grille de cartes bordées à ombre dure sur papier quadrillé : sections,
-     derniers textes, au hasard, almanach, DOM, thésaurus. Tout est calculé au
+     nouvelles entrées, au hasard, almanach, DOM, thésaurus. Tout est calculé au
      build ; le JS (almanach, DOM) ne fait qu'enrichir. Sans JS, rien ne casse. */}}
 {{ $contentSections := slice "solutions-imaginaires" "ondes-pixels" "recherches" "rhizome-curieux" }}
 {{ $now := now }}
@@ -52,9 +52,9 @@
       </ul>
     </nav>
 
-    {{/* --- Derniers textes : la carte la plus large --- */}}
+    {{/* --- Nouvelles entrées : la carte la plus large (textes, vidéos, sons) --- */}}
     <section class="card home-latest" aria-labelledby="latest-h">
-      <h2 class="card-h" id="latest-h">Derniers textes</h2>
+      <h2 class="card-h" id="latest-h">Nouvelles entrées</h2>
       {{ $posts := where site.RegularPages "Section" "in" $contentSections }}
       {{ $posts = where $posts "Draft" false }}
       {{/* Tri par mise en ligne : publishDate si renseigné (projet ancien publié après coup), sinon date. */}}

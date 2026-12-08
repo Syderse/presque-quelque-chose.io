@@ -1231,7 +1231,9 @@ caption {
   letter-spacing: 0.04em;
 }
 
-/* Derniers textes */
+/* Nouvelles entrées : une colonne, puis deux au-dessus de 64rem (plus bas,
+   la carte est trop étroite et les titres s'empilent), lues de
+   haut en bas (flux par colonnes, rangées alignées d'une colonne à l'autre). */
 .latest-list {
   margin: 0;
   padding: 0;
@@ -1282,6 +1284,27 @@ caption {
   font-family: var(--mono);
   font-size: 0.72rem;
   white-space: nowrap;
+}
+
+@media (min-width: 64rem) {
+  .latest-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(6, auto);
+    grid-auto-flow: column;
+    column-gap: 1.5rem;
+  }
+  .latest-item:nth-child(6n + 1) { border-top: 0; }
+  /* Colonnes étroites : la date remonte sur la ligne de section, le titre
+     prend toute la largeur. */
+  .latest-item {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "sec   stamp date"
+      "title title title";
+    column-gap: 0.5rem;
+  }
+  .latest-title { font-size: 1.05rem; }
 }
 
 /* Étiquette « nouveau » : moins de 30 jours en ligne. Noir sur aplat miel
