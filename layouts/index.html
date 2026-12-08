@@ -40,10 +40,10 @@
           {{ $page := site.GetPage $m.URL }}
           {{ $count := 0 }}
           {{ with $page }}{{ $count = len (where site.RegularPages "Section" .Section) }}{{ end }}
-          <li class="card section-card">
+          <li class="card section-card sec-{{ trim $m.URL "/" | urlize }}">
             <a href="{{ $m.URL }}" class="section-link">
               <span class="section-no" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span>
-              <span class="section-name"><span class="hl">{{ $m.Name }}</span></span>
+              <span class="section-name"><span class="hl hl-sec">{{ $m.Name }}</span></span>
               <span class="section-desc">{{ with $page }}{{ .Description }}{{ end }}</span>
               {{ if gt $count 1 }}<span class="section-count">{{ $count }} pièces</span>{{ end }}
             </a>
@@ -83,8 +83,8 @@
       </a>
 
       {{/* Almanach — entrée tirée au hasard (P16). Cachée sans JS. */}}
-      <section class="card home-almanach" aria-labelledby="almanach-h">
-        <h2 class="card-h" id="almanach-h"><span class="hl hl-pink">Almanach</span></h2>
+      <section class="card home-almanach ink-lavande" aria-labelledby="almanach-h">
+        <h2 class="card-h" id="almanach-h"><span class="hl">Almanach</span></h2>
         <p id="almanach-entry" class="almanach-entry" hidden></p>
         <p class="almanach-more"><a href="/almanach/">tout l'almanach</a></p>
       </section>
@@ -96,8 +96,8 @@
 
       {{/* --- Thésaurus : les mots-clés les plus fournis --- */}}
       {{ with site.Taxonomies.tags }}
-        <section class="card home-tags" aria-labelledby="tags-h">
-          <h2 class="card-h" id="tags-h"><span class="hl hl-yellow">Thésaurus</span></h2>
+        <section class="card home-tags ink-sauge" aria-labelledby="tags-h">
+          <h2 class="card-h" id="tags-h"><span class="hl">Thésaurus</span></h2>
           <ul class="tag-cloud">
             {{ range first 24 .ByCount }}
               <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle | lower }}<sup>{{ .Count }}</sup></a></li>

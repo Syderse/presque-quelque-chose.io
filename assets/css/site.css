@@ -34,15 +34,23 @@
   --link-visited: #d0a8ff;
   --accent:       #7fb6ff;
   --rule:         #ede8dd; /* filets = couleur du texte (jamais gris) */
-  --mark:         #ffe14d;
+  --mark:         #e8cb84;
   --code-bg:      #24221e;
 
-  /* Encres riso (aplats, trames) — jamais en couleur de texte courant.
-     Un texte posé sur une encre prend toujours --on-ink. */
-  --ink-pink:   #ff5cbf;
-  --ink-blue:   #3d9bff;
-  --ink-yellow: #ffe14d;
-  --on-ink:     #14110d;
+  /* Pastels profonds — huit teintes à même clarté et même saturation
+     (OKLCH L 0.81, C 0.085 ; seule la teinte tourne) : elles s'accordent
+     toutes entre elles. Aplats et trames seulement, jamais en couleur de
+     texte courant. Un texte posé dessus prend toujours --on-ink.
+     Règle : une seule couleur par mot ou par objet. */
+  --p-rose:    #f2abb2; /* h 12  */
+  --p-abricot: #ebb48a; /* h 58  */
+  --p-miel:    #e8cb84; /* h 88, un cran plus clair : un jaune s'éteint s'il est aussi sombre que les autres */
+  --p-sauge:   #a2cf9c; /* h 142 */
+  --p-menthe:  #7ed3c8; /* h 185 */
+  --p-ciel:    #8cc9f2; /* h 238 */
+  --p-lavande: #c0b8f5; /* h 290 */
+  --p-mauve:   #e4add7; /* h 335 */
+  --on-ink:    #14110d;
 
   /* Typographie — 100% système */
   --serif: Charter, "Bitstream Charter", "Sitka Text", "Iowan Old Style",
@@ -65,12 +73,18 @@
   --link-visited: #5a2a86; /* violet profond */
   --accent:       #1a4d8f; /* bleu profond */
   --rule:         #14110d;
-  --mark:         #fff2a8;
+  --mark:         #e6c375;
   --code-bg:      #f0ede6;
 
-  --ink-pink:   #ff48b0;
-  --ink-blue:   #0078bf;
-  --ink-yellow: #ffe800;
+  /* Sur papier, un cran plus profond (L 0.79, C 0.095). */
+  --p-rose:    #f1a1aa;
+  --p-abricot: #e9ac7d;
+  --p-miel:    #e6c375;
+  --p-sauge:   #98ca92;
+  --p-menthe:  #6ccfc2;
+  --p-ciel:    #7ec4f1;
+  --p-lavande: #b9b0f4;
+  --p-mauve:   #e1a4d3;
 }
 
 /* =============================================================================
@@ -146,20 +160,41 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Encre de section : chaque section reprend l'aplat de sa carte d'accueil
-   (impaires jaune calé rose, paires rose calé bleu). Cf. classe sec-* sur <body>. */
+/* Encre de section : un pastel par section (classe sec-* sur <body>, et sur
+   chaque carte de section de l'accueil). Les pages hors section (thésaurus,
+   manuel, 404…) prennent la menthe. */
 body {
-  --sec-ink: var(--ink-yellow);
-  --sec-ink2: var(--ink-pink);
+  --sec-ink: var(--p-menthe);
   /* Les trames débordent volontairement des objets : on coupe sans barre de défilement. */
   overflow-x: clip;
 }
-.sec-recherches,
-.sec-antenne-radio,
-.sec-patafoin {
-  --sec-ink: var(--ink-pink);
-  --sec-ink2: var(--ink-blue);
+.sec-solutions-imaginaires { --sec-ink: var(--p-rose); }
+.sec-recherches            { --sec-ink: var(--p-lavande); }
+.sec-ondes-pixels          { --sec-ink: var(--p-ciel); }
+.sec-antenne-radio         { --sec-ink: var(--p-abricot); }
+.sec-rhizome-curieux       { --sec-ink: var(--p-sauge); }
+.sec-patafoin              { --sec-ink: var(--p-miel); }
+
+/* Variante profonde de l'encre, pour les rares glyphes en couleur (grands
+   numéros, lettrine) : en clair, un pastel sur papier manquerait de contraste. */
+body,
+[class^="sec-"],
+[class*=" sec-"] {
+  --sec-deep: var(--sec-ink);
 }
+:root[data-theme="light"] :is(body, [class^="sec-"], [class*=" sec-"]) {
+  --sec-deep: oklch(from var(--sec-ink) 0.56 calc(c * 1.5) h);
+}
+
+/* Encres nommées, pour choisir un pastel à la main (aplats .hl, rhizome…). */
+.ink-rose    { --ink: var(--p-rose); }
+.ink-abricot { --ink: var(--p-abricot); }
+.ink-miel    { --ink: var(--p-miel); }
+.ink-sauge   { --ink: var(--p-sauge); }
+.ink-menthe  { --ink: var(--p-menthe); }
+.ink-ciel    { --ink: var(--p-ciel); }
+.ink-lavande { --ink: var(--p-lavande); }
+.ink-mauve   { --ink: var(--p-mauve); }
 
 /* Les trames en z-index -1 restent au-dessus du fond de page. */
 main {
@@ -453,7 +488,6 @@ caption {
   letter-spacing: -0.035em;
   color: var(--fg-strong);
   text-decoration: none;
-  text-shadow: 0.05em 0.045em 0 var(--ink-pink);
 }
 
 .site-title:visited {
@@ -462,7 +496,8 @@ caption {
 
 .site-title:hover,
 .site-title:focus-visible {
-  text-shadow: 0.05em 0.045em 0 var(--ink-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 .site-nav {
@@ -501,7 +536,6 @@ caption {
   padding-inline: 0.2em;
   color: var(--on-ink);
   background: var(--sec-ink);
-  box-shadow: 0.09em 0.09em 0 var(--sec-ink2);
 }
 
 /* Repli en colonne sur petit écran : un lien par ligne, sans filet vertical. */
@@ -519,8 +553,8 @@ caption {
 }
 
 /* --- Pied de page (P06) -------------------------------------------------------
-   Double filet haut, petit texte, et une barre de contrôle d'imprimeur : les
-   trois encres en pavés, la dernière décalée (repère de calage). Pur CSS. */
+   Double filet haut, petit texte, et le nuancier de la gamme : les huit
+   pastels en pavés jointifs, comme une barre de contrôle d'imprimeur. Pur CSS. */
 
 .site-footer {
   position: relative;
@@ -533,12 +567,13 @@ caption {
 .site-footer::before {
   content: "";
   float: right;
-  width: 4.2rem;
+  width: 6.4rem;
   height: 0.7rem;
   margin: 0.25rem 0 0.5rem 1rem;
   background: linear-gradient(90deg,
-    var(--ink-pink) 0 33.3%, var(--ink-blue) 0 66.6%, var(--ink-yellow) 0);
-  box-shadow: 3px 3px 0 -1px var(--bg), 3px 3px 0 0 var(--rule);
+    var(--p-rose) 0 12.5%, var(--p-abricot) 0 25%, var(--p-miel) 0 37.5%,
+    var(--p-sauge) 0 50%, var(--p-menthe) 0 62.5%, var(--p-ciel) 0 75%,
+    var(--p-lavande) 0 87.5%, var(--p-mauve) 0);
 }
 
 .site-footer p {
@@ -708,7 +743,7 @@ caption {
   font-weight: 700;
   padding-inline: 0.25em;
   color: var(--on-ink);
-  background: var(--ink-yellow);
+  background: var(--p-miel);
 }
 
 .sidenote-body {
@@ -728,7 +763,7 @@ caption {
 }
 
 .sidenote--comment .sidenote-num {
-  background: var(--ink-pink);
+  background: var(--p-rose);
 }
 
 .sidenote-label {
@@ -797,7 +832,7 @@ caption {
   background: var(--bg);
   color: var(--fg);
   border: 2px solid var(--rule);
-  box-shadow: 4px 4px 0 var(--ink-blue);
+  box-shadow: 4px 4px 0 var(--p-ciel);
   padding: 0.55rem 1.1rem;
   cursor: pointer;
   line-height: 1;
@@ -820,7 +855,7 @@ caption {
   overflow-y: auto;
   background: var(--bg);
   border: 2px solid var(--rule);
-  box-shadow: 4px 4px 0 var(--ink-blue);
+  box-shadow: 4px 4px 0 var(--p-ciel);
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
   line-height: 1.5;
@@ -982,12 +1017,12 @@ caption {
   background: var(--sec-ink);
 }
 
-/* --- Accueil : planche riso --------------------------------------------------
-   Esprit zine imprimé en risographie, deux encres (rose fluo, bleu) + jaune.
-   Les gestes :
+/* --- Accueil : planche imprimée ----------------------------------------------
+   Esprit zine imprimé, gamme de pastels profonds. Les gestes :
    - aplats d'encre DERRIÈRE un texte toujours en --on-ink (jamais de texte
      courant en couleur, jamais de gris) ;
-   - défaut de calage : une seconde encre décalée sous l'aplat ou sous le titre ;
+   - une seule couleur par mot ou par objet : l'équilibre vient des contrastes
+     entre motifs (aplat, trame, filet), pas de la superposition d'encres ;
    - cartes à coins carrés, ombre en trame de points (pas d'ombre pleine, pas
      de flou, pas d'inclinaison) ;
    - grands numéros d'inventaire en encre, décoratifs ;
@@ -1005,19 +1040,15 @@ body:has(.home) {
   isolation: isolate; /* les trames en z-index -1 restent au-dessus du fond */
 }
 
-/* Aplat d'encre avec défaut de calage (seconde encre décalée). */
+/* Aplat d'encre : un seul pastel derrière un texte --on-ink. Le pastel vient
+   de --ink (classes ink-*) ou de l'encre de section (.hl-sec) ; miel sinon. */
 .hl {
-  --ink: var(--ink-yellow);
-  --ink2: var(--ink-pink);
-  background: var(--ink);
+  background: var(--ink, var(--p-miel));
   color: var(--on-ink);
   padding-inline: 0.15em;
-  box-shadow: 0.09em 0.09em 0 var(--ink2);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.hl-pink   { --ink: var(--ink-pink);   --ink2: var(--ink-blue); }
-.hl-yellow { --ink: var(--ink-yellow); --ink2: var(--ink-blue); }
 
 /* Trame : soleil de points rose derrière la manchette. */
 .home-head {
@@ -1032,13 +1063,13 @@ body:has(.home) {
   right: -1.5rem;
   width: min(17rem, 60vw);
   aspect-ratio: 1;
-  background-image: radial-gradient(circle, var(--ink-pink) 1.6px, transparent 1.9px);
+  background-image: radial-gradient(circle, var(--p-rose) 1.6px, transparent 1.9px);
   background-size: 7px 7px;
   -webkit-mask-image: radial-gradient(circle, #000 0 38%, transparent 70%);
   mask-image: radial-gradient(circle, #000 0 38%, transparent 70%);
 }
 
-/* Titre : surimpression, l'encre rose déborde du noir (ou du blanc). */
+/* Titre : lourd, un seul mot en aplat. */
 .home-title {
   margin: 0;
   font-size: clamp(2.1rem, 0.9rem + 6vw, 5.5rem);
@@ -1046,11 +1077,6 @@ body:has(.home) {
   line-height: 0.98;
   letter-spacing: -0.035em;
   color: var(--fg-strong);
-  text-shadow: 0.045em 0.04em 0 var(--ink-pink);
-}
-.home-title .hl {
-  text-shadow: none;
-  box-shadow: 0.06em 0.06em 0 var(--ink-blue);
 }
 
 .home-tagline {
@@ -1099,7 +1125,7 @@ body:has(.home) {
 .theme-toggle:hover,
 .theme-toggle:focus-visible {
   color: var(--on-ink);
-  background: var(--ink-yellow);
+  background: var(--p-miel);
 }
 .site-tools .theme-toggle {
   margin-left: 0.75rem;
@@ -1125,7 +1151,7 @@ body:has(.home) {
   .home-side     { grid-column: 8 / -1; }
 }
 
-/* Carte : coins carrés, filet franc, ombre en trame de points bleue.
+/* Carte : coins carrés, filet franc, ombre en trame de points (ciel par défaut).
    (Aucune transformation sur .card : la trame z-index -1 doit rester dessous.) */
 .card {
   position: relative;
@@ -1138,7 +1164,7 @@ body:has(.home) {
   position: absolute;
   z-index: -1;
   inset: 7px -9px -9px 7px;
-  background-image: radial-gradient(circle, var(--ink-blue) 1.3px, transparent 1.6px);
+  background-image: radial-gradient(circle, var(--p-ciel) 1.3px, transparent 1.6px);
   background-size: 5px 5px;
 }
 
@@ -1152,12 +1178,18 @@ body:has(.home) {
   border-bottom: 3px double var(--rule);
 }
 
-/* Survol des cartes cliquables : la trame passe au rose. */
+/* Survol des cartes cliquables : la trame se resserre (même encre). */
 .section-card:hover::before,
 .section-card:focus-within::before,
 .card-hasard:hover::before,
 .card-hasard:focus-visible::before {
-  background-image: radial-gradient(circle, var(--ink-pink) 1.5px, transparent 1.8px);
+  background-size: 4px 4px;
+}
+
+/* Carte de section : tout en une encre, celle de la section (aplat du nom,
+   numéro, trame). */
+.section-card::before {
+  background-image: radial-gradient(circle, var(--sec-ink) 1.3px, transparent 1.6px);
 }
 
 /* Sections */
@@ -1200,9 +1232,8 @@ body:has(.home) {
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: var(--ink-pink);
+  color: var(--sec-deep);
 }
-.section-card:nth-child(even) .section-no { color: var(--ink-blue); }
 @media (min-width: 50rem) {
   .section-no {
     position: absolute;
@@ -1219,7 +1250,6 @@ body:has(.home) {
   line-height: 1.15;
   letter-spacing: -0.025em;
 }
-.section-card:nth-child(even) .hl { --ink: var(--ink-pink); --ink2: var(--ink-blue); }
 
 .section-desc {
   font-size: clamp(0.85rem, 0.8rem + 0.2vw, 0.92rem);
@@ -1276,8 +1306,7 @@ body:has(.home) {
 .latest-title:hover,
 .latest-title:focus-visible {
   color: var(--on-ink);
-  background: var(--ink-yellow);
-  box-shadow: 0.08em 0.08em 0 var(--ink-pink);
+  background: var(--p-miel);
 }
 
 .latest-date {
@@ -1299,8 +1328,8 @@ body:has(.home) {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border: 2px solid var(--ink-pink);
-  outline: 1px solid var(--ink-pink);
+  border: 2px solid var(--p-rose);
+  outline: 1px solid var(--p-rose);
   outline-offset: 1px;
 }
 
@@ -1314,7 +1343,7 @@ body:has(.home) {
 .card-hasard {
   display: block;
   color: var(--on-ink);
-  background: var(--ink-pink);
+  background: var(--p-rose);
   text-decoration: none;
 }
 .card-hasard:visited {
@@ -1361,10 +1390,10 @@ body:has(.home) {
 }
 .home-dom .dom-button {
   border-width: 2px;
-  box-shadow: 3px 3px 0 var(--ink-pink);
+  box-shadow: 3px 3px 0 var(--p-abricot);
 }
 .home-dom .dom-button:active {
-  box-shadow: 0 0 0 var(--ink-pink);
+  box-shadow: 0 0 0 var(--p-abricot);
 }
 
 /* Thésaurus : étiquettes carrées. */
@@ -1391,7 +1420,7 @@ body:has(.home) {
 .tag-cloud a:hover,
 .tag-cloud a:focus-visible {
   color: var(--on-ink);
-  background: var(--ink-yellow);
+  background: var(--ink, var(--sec-ink));
 }
 .tag-cloud sup {
   margin-left: 0.2em;
@@ -1474,7 +1503,7 @@ body:has(.home) {
 
 /* --- Pages intérieures : vocabulaire riso commun ----------------------------
    Même grammaire que l'accueil, avec retenue dans la lecture :
-   - titres lourds (800) en surimpression légère de la seconde encre ;
+   - titres lourds (800), sans aucune encre sur les mots du titre ;
    - titres de liste en aplat d'encre de section (.hl-sec), texte --on-ink ;
    - grand numéro d'inventaire de la section, comme sur les cartes d'accueil ;
    - doubles filets pour les séparations majeures, filet simple entre entrées ;
@@ -1484,7 +1513,6 @@ body:has(.home) {
 
 .hl-sec {
   --ink: var(--sec-ink);
-  --ink2: var(--sec-ink2);
 }
 
 /* En-tête de page : kicker mono, numéro d'encre, titre, double filet bas. */
@@ -1516,7 +1544,7 @@ body:has(.home) {
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: var(--sec-ink2);
+  color: var(--sec-deep);
 }
 
 .list {
@@ -1582,7 +1610,6 @@ body:has(.home) {
 .list-group-title a:focus-visible {
   color: var(--on-ink);
   background: var(--sec-ink);
-  box-shadow: 0.08em 0.08em 0 var(--sec-ink2);
 }
 
 .list-group-count {
@@ -1663,8 +1690,7 @@ body:has(.home) {
 .entry-title:hover,
 .entry-title:focus-visible {
   color: var(--on-ink);
-  background: var(--ink-yellow);
-  box-shadow: 0.08em 0.08em 0 var(--ink-pink);
+  background: var(--sec-ink);
 }
 
 .entry-desc {
@@ -1713,7 +1739,7 @@ body:has(.home) {
 .tags a:hover,
 .tags a:focus-visible {
   color: var(--on-ink);
-  background: var(--ink-yellow);
+  background: var(--sec-ink);
 }
 
 /* --- Article : en-tête, chapeau, méta, plan --------------------------------- */
@@ -1727,7 +1753,6 @@ body:has(.home) {
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.03em;
-  text-shadow: 0.04em 0.035em 0 var(--sec-ink2);
   hyphens: manual;
 }
 
@@ -1819,16 +1844,16 @@ body:has(.home) {
 /* --- Variantes de section ----------------------------------------------------
    Même base partout ; chaque section ajoute une seule petite touche. */
 
-/* Solutions imaginaires : lettrine lourde en surimpression au premier
-   paragraphe, comme les titres. Aucune encre derrière la prose. */
+/* Solutions imaginaires : lettrine lourde au premier paragraphe, d'une
+   seule couleur (le pastel de la section, approfondi en mode clair).
+   Aucune encre derrière la prose. */
 .sec-solutions-imaginaires .article-prose > p:first-of-type::first-letter {
   float: left;
   margin: 0.06em 0.1em 0 0;
   font-size: 3.3em;
   font-weight: 800;
   line-height: 0.82;
-  color: var(--fg-strong);
-  text-shadow: 0.04em 0.035em 0 var(--sec-ink2);
+  color: var(--sec-deep);
 }
 
 /* Recherches : registre de fiche savante. Titres d'œuvres en italique
@@ -1911,7 +1936,7 @@ body:has(.home) {
 }
 .media-card:hover::before,
 .media-card:focus-visible::before {
-  background-image: radial-gradient(circle, var(--ink-pink) 1.5px, transparent 1.8px);
+  background-size: 4px 4px;
 }
 
 .media-screen {
@@ -1932,7 +1957,7 @@ body:has(.home) {
 }
 /* Sans vidéo : un écran en trame d'encre plutôt qu'une image. */
 .media-screen--trame {
-  background: var(--bg) radial-gradient(circle, var(--ink-blue) 1.5px, transparent 1.8px) 0 0 / 6px 6px;
+  background: var(--bg) radial-gradient(circle, var(--p-ciel) 1.5px, transparent 1.8px) 0 0 / 6px 6px;
 }
 .media-screen .embed-play {
   width: 2.8rem;
@@ -2012,6 +2037,17 @@ body:has(.home) {
   border-top: 1px solid var(--rule);
 }
 
+/* Les initiales font le tour du cercle chromatique, un pastel par lettre ;
+   les étiquettes de la lettre s'allument dans le même pastel. */
+.thesaurus-group:nth-child(8n+1) { --sec-ink: var(--p-rose); }
+.thesaurus-group:nth-child(8n+2) { --sec-ink: var(--p-abricot); }
+.thesaurus-group:nth-child(8n+3) { --sec-ink: var(--p-miel); }
+.thesaurus-group:nth-child(8n+4) { --sec-ink: var(--p-sauge); }
+.thesaurus-group:nth-child(8n+5) { --sec-ink: var(--p-menthe); }
+.thesaurus-group:nth-child(8n+6) { --sec-ink: var(--p-ciel); }
+.thesaurus-group:nth-child(8n+7) { --sec-ink: var(--p-lavande); }
+.thesaurus-group:nth-child(8n)   { --sec-ink: var(--p-mauve); }
+
 .thesaurus-letter {
   margin: 0;
   font-size: 1.7rem;
@@ -2052,17 +2088,14 @@ body:has(.home) {
 
 /* --- Rhizome (P17) : liste lisible, sans JS --------------------------------
    Racines (notes internes) en entrées, spores (liens externes) en étiquettes
-   carrées. Chaque item porte son encre (ancienne couleur Catppuccin rabattue
-   sur rose/bleu/jaune) : petit pavé devant le titre, aplat au survol. */
+   carrées. Chaque item porte son pastel (ancienne couleur Catppuccin rabattue
+   sur la teinte la plus proche de la gamme) : petit pavé devant le titre,
+   aplat au survol. */
 
 .rhizome {
   max-width: 44rem;
   margin-inline: auto;
 }
-
-.ink-pink   { --ink: var(--ink-pink); }
-.ink-blue   { --ink: var(--ink-blue); }
-.ink-yellow { --ink: var(--ink-yellow); }
 
 .swatch {
   display: inline-block;
@@ -2343,7 +2376,7 @@ body:has(.home) {
   position: absolute;
   z-index: -1;
   inset: 7px -9px -9px 7px;
-  background-image: radial-gradient(circle, var(--ink-blue) 1.3px, transparent 1.6px);
+  background-image: radial-gradient(circle, var(--p-ciel) 1.3px, transparent 1.6px);
   background-size: 5px 5px;
 }
 
@@ -2380,15 +2413,14 @@ body:has(.home) {
   object-fit: cover; /* rogne les bandes noires des miniatures 4:3 */
 }
 
-/* ▶ : disque d'encre rose, triangle --on-ink, calage bleu décalé. */
+/* ▶ : disque du pastel de la section, triangle --on-ink ; miel au survol. */
 .embed-play {
   position: relative;
   flex-shrink: 0;
   width: 4rem;
   height: 4rem;
   border-radius: 50%;
-  background: var(--ink-pink);
-  box-shadow: 4px 4px 0 var(--ink-blue);
+  background: var(--sec-ink);
   transition: background 0.15s;
 }
 
@@ -2421,7 +2453,7 @@ body:has(.home) {
 .embed-facade:focus-visible .embed-play,
 .media-card:hover .embed-play,
 .media-card:focus-visible .embed-play {
-  background: var(--ink-yellow);
+  background: var(--p-miel);
 }
 
 .embed-facade:focus-visible {
@@ -2487,7 +2519,7 @@ body:has(.home) {
   color: var(--fg);
   background: var(--bg);
   border: 2px solid var(--rule);
-  box-shadow: 3px 3px 0 var(--sec-ink2);
+  box-shadow: 3px 3px 0 var(--sec-ink);
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
@@ -2593,7 +2625,7 @@ body:has(.home) {
 
 .pf-topic[open] {
   border-width: 2px;
-  box-shadow: 4px 4px 0 var(--sec-ink2);
+  box-shadow: 4px 4px 0 var(--sec-ink);
 }
 
 .pf-topic-summary {

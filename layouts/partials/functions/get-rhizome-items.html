@@ -1,18 +1,23 @@
 {{/* Fonction: get-rhizome-items
-Objectif: Séparer le contenu Markdown et les liens YAML + rabattre les couleurs sur les encres riso.
+Objectif: Séparer le contenu Markdown et les liens YAML + rabattre les couleurs sur la gamme pastel.
 Retourne: Un Dict avec "internal" et "external".
 */}}
 
 {{/* 1. Couleurs : les anciens noms Catppuccin du front matter (color: "mauve"…)
-   sont rabattus sur les trois encres riso du site. La page HTML utilise le nom
-   d'encre (classe ink-*, donc les tokens clair/sombre de site.css) ; l'endpoint
-   JSON garde colorName et donne en colorHex la teinte riso de référence. */}}
+   sont rabattus sur la teinte la plus proche de la gamme pastel du site. La
+   page HTML utilise le nom d'encre (classe ink-*, donc les tokens clair/sombre
+   de site.css) ; l'endpoint JSON garde colorName et donne en colorHex le
+   pastel de référence (mode sombre). */}}
 {{ $inkOf := dict
-  "pink" "pink" "rosewater" "pink" "flamingo" "pink" "red" "pink" "maroon" "pink" "mauve" "pink"
-  "blue" "blue" "sapphire" "blue" "sky" "blue" "teal" "blue" "lavender" "blue" "green" "blue"
-  "yellow" "yellow" "peach" "yellow"
+  "rosewater" "rose" "flamingo" "rose" "red" "rose" "maroon" "rose"
+  "peach" "abricot" "yellow" "miel" "green" "sauge" "teal" "menthe"
+  "sky" "ciel" "sapphire" "ciel" "blue" "ciel"
+  "lavender" "lavande" "mauve" "lavande" "pink" "mauve"
 }}
-{{ $hexOf := dict "pink" "#ff48b0" "blue" "#0078bf" "yellow" "#ffe800" }}
+{{ $hexOf := dict
+  "rose" "#f2abb2" "abricot" "#ebb48a" "miel" "#e8cb84" "sauge" "#a2cf9c"
+  "menthe" "#7ed3c8" "ciel" "#8cc9f2" "lavande" "#c0b8f5" "mauve" "#e4add7"
+}}
 
 {{ $internalItems := slice }}
 {{ $externalItems := slice }}
@@ -20,7 +25,7 @@ Retourne: Un Dict avec "internal" et "external".
 {{/* 2. Traitement des Racines (Markdown) */}}
 {{ range .Pages }}
   {{ $colorName := .Params.color | default "mauve" }}
-  {{ $ink := index $inkOf $colorName | default "pink" }}
+  {{ $ink := index $inkOf $colorName | default "lavande" }}
   {{ $hex := index $hexOf $ink }}
   
   {{ $item := dict
@@ -41,7 +46,7 @@ Retourne: Un Dict avec "internal" et "external".
 {{ if .Params.items }}
   {{ range $index, $element := .Params.items }}
     {{ $colorName := .color | default "subtext0" }}
-    {{ $ink := index $inkOf $colorName | default "yellow" }}
+    {{ $ink := index $inkOf $colorName | default "miel" }}
     {{ $hex := index $hexOf $ink }}
     
     {{/* Création d'un ID unique stable basé sur l'index */}}
