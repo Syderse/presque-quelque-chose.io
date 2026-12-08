@@ -24,19 +24,7 @@
     <a href="/patafoin/?sujet={{ .Title | urlquery }}">en parler dans 'patafoin</a>
   </p>
 
-  <script>
-    (function () {
-      var btn = document.getElementById('btn-share-article');
-      if (!btn || !navigator.clipboard) { if (btn) btn.hidden = true; return; }
-      var label = btn.textContent;
-      btn.addEventListener('click', function () {
-        navigator.clipboard.writeText(window.location.href).then(function () {
-          btn.textContent = 'lien copié';
-          setTimeout(function () { btn.textContent = label; }, 1000);
-        }).catch(function () {});
-      });
-    })();
-  </script>
+  {{ partial "functions/inline-script.html" "share" }}
 
   {{/* --- Articles liés : liste de liens (titre + date) ------------------- */}}
   {{ $related := slice }}

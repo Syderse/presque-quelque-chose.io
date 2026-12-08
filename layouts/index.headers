@@ -1,0 +1,25 @@
+{{- /* Fichier _headers de Netlify (sortie HEADERS de l'accueil). Seule la CSP
+       est ici, parce qu'elle dépend du build : les scripts en ligne y sont
+       autorisés par leur empreinte sha256 (functions/inline-js.html), sans
+       'unsafe-inline'. Les autres en-têtes restent dans netlify.toml. */ -}}
+{{- $hashes := slice -}}
+{{- range partialCached "functions/inline-js.html" "inline-js" -}}
+  {{- $hashes = $hashes | append (printf "'%s'" .hash) -}}
+{{- end -}}
+{{- $csp := slice
+  "default-src 'self'"
+  "base-uri 'self'"
+  "object-src 'none'"
+  "frame-ancestors 'none'"
+  "form-action 'self'"
+  (printf "script-src 'self' 'wasm-unsafe-eval' https://api.podcache.net %s" (delimit $hashes " "))
+  "style-src 'self' 'unsafe-inline'"
+  "font-src 'self' data:"
+  "img-src 'self' data: https:"
+  "connect-src 'self' https:"
+  "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://open.spotify.com https://embed.acast.com https://api.podcache.net https://redcircle.com"
+  "media-src 'self' https:"
+  "upgrade-insecure-requests"
+-}}
+/*
+  Content-Security-Policy: {{ delimit $csp "; " }}

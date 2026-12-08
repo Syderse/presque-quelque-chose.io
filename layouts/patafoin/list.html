@@ -105,12 +105,7 @@
 </template>
 
 {{/* --- Config + scripts, chargés UNIQUEMENT sur cette page ----------------- */}}
-<script>
-  window.SUPABASE_CONFIG = {
-    url: "{{ with getenv "HUGO_SUPABASE_URL" }}{{ . }}{{ else }}{{ .Site.Params.supabase_url }}{{ end }}",
-    key: "{{ with getenv "HUGO_SUPABASE_KEY" }}{{ . }}{{ else }}{{ .Site.Params.supabase_key }}{{ end }}"
-  };
-</script>
+{{ partial "functions/inline-script.html" "supabase" }}
 {{/* Client Supabase auto-hébergé (assets/vendor) : compatible CSP « self »,
      SRI via fingerprint, hash de contenu dans l'URL pour un cache propre. */}}
 {{ $sb := resources.Get "vendor/supabase.min.js" | fingerprint "sha384" }}

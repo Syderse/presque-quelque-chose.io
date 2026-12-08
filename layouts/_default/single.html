@@ -92,43 +92,5 @@
 
 {{/* --- JS bouton plan flottant (uniquement si TOC existe) ------------------ */}}
 {{ define "scripts" }}{{ if and (strings.Contains .TableOfContents "<li") (ne .Section "recherches") }}
-<script>
-(function () {
-  var btn = document.getElementById('toc-btn');
-  var details = document.querySelector('.article-toc');
-  if (!btn || !details) return;
-
-  var src = details.querySelector('nav');
-  var panel = document.createElement('aside');
-  panel.className = 'toc-float-panel';
-  panel.setAttribute('aria-label', 'Plan de l\'article');
-  panel.hidden = true;
-  panel.appendChild(src.cloneNode(true));
-  document.body.appendChild(panel);
-
-  details.hidden = true;
-  btn.hidden = false;
-
-  btn.addEventListener('click', function () {
-    var open = panel.hidden;
-    panel.hidden = !open;
-    btn.setAttribute('aria-expanded', String(open));
-  });
-
-  panel.addEventListener('click', function (e) {
-    if (e.target.tagName === 'A') {
-      panel.hidden = true;
-      btn.setAttribute('aria-expanded', 'false');
-    }
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !panel.hidden) {
-      panel.hidden = true;
-      btn.setAttribute('aria-expanded', 'false');
-      btn.focus();
-    }
-  });
-})();
-</script>
+{{ partial "functions/inline-script.html" "toc" }}
 {{ end }}{{ end }}

@@ -31,7 +31,18 @@ module:
 # ===========================================================================
 # OUTPUTS & FORMATS (API STATIC)
 # ===========================================================================
+mediaTypes:
+  text/netlify:
+    delimiter: ""
+
 outputFormats:
+  # Fichier _headers de Netlify : CSP avec les empreintes des scripts en ligne
+  # (layouts/index.headers, functions/inline-js.html).
+  HEADERS:
+    mediaType: "text/netlify"
+    baseName: "_headers"
+    isPlainText: true
+    notAlternative: true
   ALMANACH:
     mediaType: "application/json"
     baseName: "index"
@@ -49,7 +60,7 @@ outputFormats:
     notAlternative: true
 
 outputs:
-  home: [HTML, RSS, RANDOMIZER]
+  home: [HTML, RSS, RANDOMIZER, HEADERS]
   section: [HTML, RSS]
   page: ["HTML"]
   taxonomy: ["HTML"]

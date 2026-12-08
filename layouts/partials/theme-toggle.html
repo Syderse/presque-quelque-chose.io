@@ -1,6 +1,6 @@
 {{/* Bascule clair / sombre. Clair par défaut ; le libellé annonce le mode
-     vers lequel on bascule (géré en CSS selon [data-theme]). Logique : toggleTheme()
-     dans baseof.html. Sans JS, le bouton reste inerte et le site reste clair. */}}
-<button type="button" class="theme-toggle" onclick="toggleTheme()" aria-label="basculer entre mode clair et mode sombre">
+     vers lequel on bascule (géré en CSS selon [data-theme]). Logique : script
+     « site » de functions/inline-js.html, qui écoute les clics sur .theme-toggle. Sans JS, le bouton reste inerte et le site reste clair. */}}
+<button type="button" class="theme-toggle" aria-label="basculer entre mode clair et mode sombre">
   <span class="theme-to-light">☼ clair</span><span class="theme-to-dark">☾ sombre</span>
 </button>

@@ -4,7 +4,7 @@
 <head>
   {{/* Thème appliqué avant tout rendu (pas de flash) : le choix mémorisé, sinon
        la préférence du système ; clair si rien n'est indiqué. */}}
-  <script>try{var t=localStorage.getItem('pqch.theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  {{ partial "functions/inline-script.html" "theme" }}
   {{- partial "seo.html" . -}}
   {{- partial "css.html" . -}}
 </head>
@@ -21,31 +21,9 @@
 
   {{- partial "footer.html" . -}}
 
-  {{/* Lien « article au hasard » — minuscule, inline. */}}
-  <script>
-    async function randomArticle(fallback = '/solutions-imaginaires/') {
-      try {
-        const r = await fetch('/articles-aleatoires.json');
-        if (r.ok) {
-          const data = await r.json();
-          if (data.length > 0) {
-            window.location.href = data[Math.floor(Math.random() * data.length)].permalink;
-            return;
-          }
-        }
-      } catch (e) { console.error("Randomizer Error:", e); }
-      if (fallback) window.location.href = fallback;
-    }
-  </script>
-
-  <script>
-    function toggleTheme() {
-      var r = document.documentElement;
-      var next = r.dataset.theme === 'dark' ? 'light' : 'dark';
-      r.dataset.theme = next;
-      try { localStorage.setItem('pqch.theme', next); } catch (e) {}
-    }
-  </script>
+  {{/* Bascule de thème et « au hasard » : écouteurs, pas d'attribut onclick
+       (CSP par empreintes, cf. functions/inline-js.html). */}}
+  {{ partial "functions/inline-script.html" "site" }}
 
   {{ block "scripts" . }}{{ end }}
 

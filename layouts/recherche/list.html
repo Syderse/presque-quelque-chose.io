@@ -18,18 +18,5 @@
 
 {{ define "scripts" }}
 <script src="/pagefind/pagefind-ui.js"></script>
-<script>
-  window.addEventListener('DOMContentLoaded', () => {
-    if (typeof PagefindUI === 'undefined') return;
-    new PagefindUI({
-      element: '#search',
-      showSubResults: true,
-      showImages: false,
-      translations: {
-        placeholder: 'Fouiller le cabinet…',
-        zero_results: 'Rien trouvé pour « [SEARCH_TERM] »',
-      },
-    });
-  });
-</script>
+{{ partial "functions/inline-script.html" "pagefind" }}
 {{ end }}

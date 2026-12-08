@@ -1,0 +1,7 @@
+{{- /* <script> en ligne, depuis la source unique functions/inline-js.html
+       (dont l'empreinte est dans la CSP). Contexte : le nom du script. */ -}}
+{{- with index (partialCached "functions/inline-js.html" "inline-js") . -}}
+<script>{{ .js | safeJS }}</script>
+{{- else -}}
+{{- errorf "inline-script : script « %s » inconnu" . -}}
+{{- end -}}
