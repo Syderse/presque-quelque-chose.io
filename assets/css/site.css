@@ -39,7 +39,7 @@
 
   /* Pastels profonds — huit teintes à même clarté et même saturation
      (OKLCH L 0.81, C 0.085 ; seule la teinte tourne) : elles s'accordent
-     toutes entre elles. Aplats et trames seulement, jamais en couleur de
+     toutes entre elles. Aplats et ombres seulement, jamais en couleur de
      texte courant. Un texte posé dessus prend toujours --on-ink.
      Règle : une seule couleur par mot ou par objet. */
   --p-rose:    #f2abb2; /* h 12  */
@@ -165,8 +165,6 @@ body {
    manuel, 404…) prennent la menthe. */
 body {
   --sec-ink: var(--p-menthe);
-  /* Les trames débordent volontairement des objets : on coupe sans barre de défilement. */
-  overflow-x: clip;
 }
 .sec-solutions-imaginaires { --sec-ink: var(--p-rose); }
 .sec-recherches            { --sec-ink: var(--p-lavande); }
@@ -195,11 +193,6 @@ body,
 .ink-ciel    { --ink: var(--p-ciel); }
 .ink-lavande { --ink: var(--p-lavande); }
 .ink-mauve   { --ink: var(--p-mauve); }
-
-/* Les trames en z-index -1 restent au-dessus du fond de page. */
-main {
-  isolation: isolate;
-}
 
 ::selection {
   background: var(--fg);
@@ -982,7 +975,7 @@ caption {
   font-size: 0.75rem;
 }
 
-/* Prev / next : deux objets à trame, libellé kicker au-dessus du titre. */
+/* Prev / next : deux objets à ombre pleine, libellé kicker au-dessus du titre. */
 .prevnext {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
@@ -994,7 +987,6 @@ caption {
 .prevnext a:visited {
   display: block;
   padding: 0.7rem 0.9rem 0.8rem;
-  font-weight: 700;
   line-height: 1.3;
   color: var(--fg);
   text-decoration: none;
@@ -1008,13 +1000,12 @@ caption {
 .prevnext .kicker {
   display: block;
   margin-bottom: 0.25rem;
-  font-weight: 400;
 }
 
 .prevnext a:hover,
 .prevnext a:focus-visible {
-  color: var(--on-ink);
-  background: var(--sec-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 /* --- Accueil : planche imprimée ----------------------------------------------
@@ -1022,22 +1013,16 @@ caption {
    - aplats d'encre DERRIÈRE un texte toujours en --on-ink (jamais de texte
      courant en couleur, jamais de gris) ;
    - une seule couleur par mot ou par objet : l'équilibre vient des contrastes
-     entre motifs (aplat, trame, filet), pas de la superposition d'encres ;
-   - cartes à coins carrés, ombre en trame de points (pas d'ombre pleine, pas
-     de flou, pas d'inclinaison) ;
+     entre motifs (aplat, filet, cadre), pas de la superposition d'encres ;
+   - cartes à coins carrés, cadre 2px et ombre pleine décalée d'un pastel
+     (comme le bouton « plan » : pas de flou, pas de trame, pas d'inclinaison) ;
    - grands numéros d'inventaire en encre, décoratifs ;
-   - aucune transformation : seules les couleurs changent au survol. */
-
-/* Les trames débordent volontairement des cartes : on coupe sans barre de défilement. */
-body:has(.home) {
-  overflow-x: clip;
-}
+   - au survol, le titre se souligne : ni trame, ni nouvelle couleur. */
 
 .home {
   max-width: 68rem;
   margin-inline: auto;
   padding-block: 2rem 3rem;
-  isolation: isolate; /* les trames en z-index -1 restent au-dessus du fond */
 }
 
 /* Aplat d'encre : un seul pastel derrière un texte --on-ink. Le pastel vient
@@ -1050,23 +1035,8 @@ body:has(.home) {
   box-decoration-break: clone;
 }
 
-/* Trame : soleil de points rose derrière la manchette. */
 .home-head {
-  position: relative;
   margin-bottom: 2.25rem;
-}
-.home-head::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -4rem;
-  right: -1.5rem;
-  width: min(17rem, 60vw);
-  aspect-ratio: 1;
-  background-image: radial-gradient(circle, var(--p-rose) 1.6px, transparent 1.9px);
-  background-size: 7px 7px;
-  -webkit-mask-image: radial-gradient(circle, #000 0 38%, transparent 70%);
-  mask-image: radial-gradient(circle, #000 0 38%, transparent 70%);
 }
 
 /* Titre : lourd, un seul mot en aplat. */
@@ -1151,21 +1121,14 @@ body:has(.home) {
   .home-side     { grid-column: 8 / -1; }
 }
 
-/* Carte : coins carrés, filet franc, ombre en trame de points (ciel par défaut).
-   (Aucune transformation sur .card : la trame z-index -1 doit rester dessous.) */
+/* Objet : coins carrés, cadre franc, ombre pleine décalée d'un seul pastel,
+   comme le bouton « plan ». Encre de l'objet (--ink) ou de la section. */
 .card {
   position: relative;
   background: var(--bg);
   border: 2px solid var(--rule);
+  box-shadow: 5px 5px 0 var(--ink, var(--sec-ink));
   padding: 1.1rem 1.25rem 1.25rem;
-}
-.card::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 7px -9px -9px 7px;
-  background-image: radial-gradient(circle, var(--p-ciel) 1.3px, transparent 1.6px);
-  background-size: 5px 5px;
 }
 
 .card-h {
@@ -1178,19 +1141,18 @@ body:has(.home) {
   border-bottom: 3px double var(--rule);
 }
 
-/* Survol des cartes cliquables : la trame se resserre (même encre). */
-.section-card:hover::before,
-.section-card:focus-within::before,
-.card-hasard:hover::before,
-.card-hasard:focus-visible::before {
-  background-size: 4px 4px;
+/* Survol des cartes cliquables : le titre se souligne, rien d'autre. */
+.section-link:hover .hl,
+.section-link:focus-visible .hl,
+.card-hasard:hover .hasard-label,
+.card-hasard:focus-visible .hasard-label {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
 }
 
 /* Carte de section : tout en une encre, celle de la section (aplat du nom,
-   numéro, trame). */
-.section-card::before {
-  background-image: radial-gradient(circle, var(--sec-ink) 1.3px, transparent 1.6px);
-}
+   numéro, ombre). */
 
 /* Sections */
 .section-cards {
@@ -1349,6 +1311,7 @@ body:has(.home) {
 }
 
 .card-hasard {
+  --ink: var(--p-rose);
   display: block;
   color: var(--on-ink);
   background: var(--p-rose);
@@ -1516,8 +1479,8 @@ body:has(.home) {
    - grand numéro d'inventaire de la section, comme sur les cartes d'accueil ;
    - doubles filets pour les séparations majeures, filet simple entre entrées ;
    - étiquettes carrées pour les mots-clés ;
-   - trame de points (.card) réservée aux objets : embeds, fiches, boutons.
-   La prose reste calme : mesure 66ch, interlignage 1.55, aucune trame derrière. */
+   - ombre pleine décalée (.card) réservée aux objets : embeds, fiches, boutons.
+   La prose reste calme : mesure 66ch, interlignage 1.55, rien derrière. */
 
 .hl-sec {
   --ink: var(--sec-ink);
@@ -1811,7 +1774,7 @@ body:has(.home) {
   letter-spacing: -0.02em;
 }
 
-/* Pièce jointe : objet à trame. */
+/* Pièce jointe : objet à ombre pleine. */
 .article-attachment {
   margin-top: 2rem;
 }
@@ -1819,7 +1782,6 @@ body:has(.home) {
 .attachment-link:visited {
   display: inline-block;
   padding: 0.55rem 0.9rem;
-  font-weight: 700;
   color: var(--fg);
   text-decoration: none;
 }
@@ -1828,14 +1790,13 @@ body:has(.home) {
 }
 .attachment-link:hover,
 .attachment-link:focus-visible {
-  color: var(--on-ink);
-  background: var(--sec-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 .attachment-kind {
   margin-left: 0.4em;
   font-family: var(--mono);
   font-size: 0.72rem;
-  font-weight: 400;
 }
 
 /* Notes de bas de page (goldmark) : petit corps, double filet. */
@@ -1865,7 +1826,7 @@ body:has(.home) {
 }
 
 /* Recherches : registre de fiche savante. Titres d'œuvres en italique
-   (convention bibliographique), notice en cadre à trame, sommaire ouvert. */
+   (convention bibliographique), notice en cadre à ombre pleine, sommaire ouvert. */
 .sec-recherches .entry-title,
 .sec-recherches .article-title {
   font-style: italic;
@@ -1942,10 +1903,6 @@ body:has(.home) {
   color: var(--fg);
   text-decoration: none;
 }
-.media-card:hover::before,
-.media-card:focus-visible::before {
-  background-size: 4px 4px;
-}
 
 .media-screen {
   position: relative;
@@ -1963,9 +1920,16 @@ body:has(.home) {
   height: 100%;
   object-fit: cover;
 }
-/* Sans vidéo : un écran en trame d'encre plutôt qu'une image. */
-.media-screen--trame {
-  background: var(--bg) radial-gradient(circle, var(--p-ciel) 1.5px, transparent 1.8px) 0 0 / 6px 6px;
+/* Sans vidéo : un écran en aplat uni de l'encre de section plutôt qu'une image ;
+   le ▶ y passe en disque --on-ink, triangle de l'encre. */
+.media-screen--uni {
+  background: var(--sec-ink);
+}
+.media-screen--uni .embed-play {
+  background: var(--on-ink);
+}
+.media-screen--uni .embed-play::after {
+  border-left-color: var(--sec-ink);
 }
 .media-screen .embed-play {
   width: 2.8rem;
@@ -2378,14 +2342,11 @@ body:has(.home) {
   position: relative;
   margin: 1.6rem 0;
 }
-/* Objet : ombre en trame de points, comme les cartes. */
-.embed::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 7px -9px -9px 7px;
-  background-image: radial-gradient(circle, var(--p-ciel) 1.3px, transparent 1.6px);
-  background-size: 5px 5px;
+/* Objet : cadre franc et ombre pleine de l'encre de section, comme les cartes.
+   Le cadre est porté par .embed pour survivre au remplacement par l'iframe. */
+.embed {
+  border: 2px solid var(--rule);
+  box-shadow: 5px 5px 0 var(--sec-ink);
 }
 
 .embed-facade {
@@ -2395,7 +2356,7 @@ body:has(.home) {
   text-align: left;
   background: var(--bg);
   color: var(--fg);
-  border: 2px solid var(--rule);
+  border: 0;
   font-family: inherit;
   cursor: pointer;
 }
@@ -2421,7 +2382,7 @@ body:has(.home) {
   object-fit: cover; /* rogne les bandes noires des miniatures 4:3 */
 }
 
-/* ▶ : disque du pastel de la section, triangle --on-ink ; miel au survol. */
+/* ▶ : disque du pastel de la section, triangle --on-ink. */
 .embed-play {
   position: relative;
   flex-shrink: 0;
@@ -2429,7 +2390,6 @@ body:has(.home) {
   height: 4rem;
   border-radius: 50%;
   background: var(--sec-ink);
-  transition: background 0.15s;
 }
 
 .embed-play::after {
@@ -2455,13 +2415,6 @@ body:has(.home) {
   gap: 0.2rem;
   min-height: var(--embed-h, 110px);
   padding-left: 1rem;
-}
-
-.embed-facade:hover .embed-play,
-.embed-facade:focus-visible .embed-play,
-.media-card:hover .embed-play,
-.media-card:focus-visible .embed-play {
-  background: var(--p-miel);
 }
 
 .embed-facade:focus-visible {

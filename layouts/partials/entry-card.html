@@ -1,11 +1,11 @@
 {{/* Carte d'une pièce audio/vidéo (ondes & pixels) : miniature réelle si la
-     pièce contient une vidéo, sinon un écran en trame ; puis titre, date,
+     pièce contient une vidéo, sinon un écran en aplat de l’encre de section ; puis titre, date,
      description. Reçoit dict "page" et "title" (false si un intertitre le porte déjà). */}}
 {{ $p := .page }}
 {{ $thumb := partial "functions/yt-thumb.html" $p }}
 {{ $audio := findRE `type="(?:redcircle|spotify|acast)"` $p.RawContent 1 }}
 <a class="card media-card" href="{{ $p.RelPermalink }}">
-  <span class="media-screen{{ if not $thumb }} media-screen--trame{{ end }}">
+  <span class="media-screen{{ if not $thumb }} media-screen--uni{{ end }}">
     {{ with $thumb }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy" decoding="async">{{ end }}
     <span class="embed-play" aria-hidden="true"></span>
   </span>
