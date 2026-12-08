@@ -14,6 +14,7 @@
 </nav>
 
 {{/* --- EN-TÊTE ARTICLE — titre lourd en surimpression, chapeau, méta ------ */}}
+{{ $savant := eq .Section "recherches" }}
 {{/* Plan : seulement s'il y a des intertitres (Hugo rend sinon un <nav> vide). */}}
 {{ $hasToc := strings.Contains .TableOfContents "<li" }}
 {{/* Poids lisible de la pièce jointe PDF, s'il y en a une. */}}
@@ -27,23 +28,47 @@
   <h1 class="article-title">{{ .Title }}</h1>
   {{ with .Description }}<p class="article-lede">{{ . }}</p>{{ end }}
 
+  {{ if not $savant }}
   <div class="article-meta">
     {{- with .Date -}}{{ if not .IsZero }}
       <time class="article-date" datetime="{{ .Format "2006-01-02" }}">{{ time.Format ":date_long" . }}</time>
     {{- end }}{{ end -}}
     {{ partial "tag-labels.html" (dict "tags" .Params.tags "class" "article-tags") }}
   </div>
+  {{ end }}
 </header>
 
-{{/* --- PLAN : fallback <details> (no-JS) + bouton flottant (JS) ----------- */}}
+{{/* --- RECHERCHES : fiche savante (notice bibliographique) -------------- */}}
+{{ if $savant }}
+  <aside class="fiche card" aria-label="Notice">
+    <p class="fiche-h">notice</p>
+    <dl class="fiche-dl">
+      {{ with .Params.authors }}<dt>auteur</dt><dd>{{ range $i, $a := . }}{{ if $i }}, {{ end }}{{ replace $a "-" " " | title }}{{ end }}</dd>{{ end }}
+      {{ with .Date }}{{ if not .IsZero }}<dt>réalisé</dt><dd><time datetime="{{ .Format "2006-01-02" }}">{{ time.Format ":date_long" . }}</time></dd>{{ end }}{{ end }}
+      {{ if and (not .PublishDate.IsZero) (ne (.PublishDate.Format "2006-01-02") (.Date.Format "2006-01-02")) }}<dt>en ligne</dt><dd><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ time.Format ":date_long" .PublishDate }}</time></dd>{{ end }}
+      {{ with .Params.tags }}<dt>mots-clés</dt><dd>{{ partial "tag-labels.html" (dict "tags" . "class" "fiche-tags") }}</dd>{{ end }}
+      {{ with $pdf }}<dt>document</dt><dd><a href="{{ .RelPermalink }}" target="_blank" rel="noopener">PDF</a>, {{ replace $pdfSize " " "&nbsp;" | safeHTML }}</dd>{{ end }}
+    </dl>
+  </aside>
+{{ end }}
+
+{{/* --- PLAN : fallback <details> (no-JS) + bouton flottant (JS) -----------
+     Recherches : le sommaire reste ouvert en tête, pas de bouton flottant. */}}
 {{ if $hasToc }}{{ with .TableOfContents }}
   {{ $toc := . | replaceRE `HAHAHUGOSHORTCODE-?\d+s\d+HBHB` "" | safeHTML }}
+  {{ if $savant }}
+    <nav class="article-sommaire" aria-label="Sommaire">
+      <p class="fiche-h">sommaire</p>
+      {{ $toc }}
+    </nav>
+  {{ else }}
   <details class="article-toc">
     <summary>plan</summary>
     <nav aria-label="Table des matières">{{ $toc }}</nav>
   </details>
   <button class="toc-btn" id="toc-btn" hidden
           aria-label="Ouvrir le plan" aria-expanded="false">plan</button>
+  {{ end }}
 {{ end }}{{ end }}
 
 {{/* --- CONTENU — ne pas toucher à .Content ------------------------------- */}}
@@ -52,9 +77,9 @@
 </article>
 
 {{/* --- PIÈCE JOINTE PDF — objet à trame, n'apparaît que si la page en porte un */}}
-{{ with $pdf }}
+{{ if and $pdf (not $savant) }}
   <p class="article-attachment measure">
-    <a class="card attachment-link" href="{{ .RelPermalink }}" target="_blank" rel="noopener">↓ télécharger le document <span class="attachment-kind">PDF · {{ replace $pdfSize " " "&nbsp;" | safeHTML }}</span></a>
+    <a class="card attachment-link" href="{{ $pdf.RelPermalink }}" target="_blank" rel="noopener">↓ télécharger le document <span class="attachment-kind">PDF · {{ replace $pdfSize " " "&nbsp;" | safeHTML }}</span></a>
   </p>
 {{ end }}
 
@@ -66,7 +91,7 @@
 {{ end }}
 
 {{/* --- JS bouton plan flottant (uniquement si TOC existe) ------------------ */}}
-{{ define "scripts" }}{{ if strings.Contains .TableOfContents "<li" }}
+{{ define "scripts" }}{{ if and (strings.Contains .TableOfContents "<li") (ne .Section "recherches") }}
 <script>
 (function () {
   var btn = document.getElementById('toc-btn');
