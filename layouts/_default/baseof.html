@@ -2,8 +2,9 @@
 <html lang="{{ .Site.Language.Lang | default "fr" }}">
 
 <head>
-  {{/* Thème mémorisé, appliqué avant tout rendu (pas de flash). Sombre par défaut. */}}
-  <script>try{var t=localStorage.getItem('pqch.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+  {{/* Thème appliqué avant tout rendu (pas de flash) : le choix mémorisé, sinon
+       la préférence du système ; clair si rien n'est indiqué. */}}
+  <script>try{var t=localStorage.getItem('pqch.theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'';if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   {{- partial "seo.html" . -}}
   {{- partial "css.html" . -}}
 </head>
