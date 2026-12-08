@@ -89,11 +89,6 @@
         <p class="almanach-more"><a href="/almanach/">tout l'almanach</a></p>
       </section>
 
-      {{/* DOM reconverti (P15) — le bouton récalcitrant. */}}
-      <div class="card home-dom">
-        {{ partial "dom.html" . }}
-      </div>
-
       {{/* --- Thésaurus : les mots-clés les plus fournis --- */}}
       {{ with site.Taxonomies.tags }}
         <section class="card home-tags ink-sauge" aria-labelledby="tags-h">
@@ -110,6 +105,10 @@
     </div>
 
   </div>
+
+  {{/* DOM reconverti (P15) — le bouton récalcitrant, dernier élément du DOM de
+       la planche : en bas, centré, la réplique a toute la largeur de lecture. */}}
+  {{ partial "dom.html" . }}
 </div>
 {{ end }}
 

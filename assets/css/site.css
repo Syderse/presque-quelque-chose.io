@@ -1348,24 +1348,6 @@ caption {
   font-size: 0.75rem;
 }
 
-/* DOM dans sa carte : on retire l'habillage de bas de page. */
-.home-dom .dom {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.home-dom .dom-line {
-  max-width: none;
-  margin-top: 1rem;
-}
-.home-dom .dom-button {
-  border-width: 2px;
-  box-shadow: 3px 3px 0 var(--p-abricot);
-}
-.home-dom .dom-button:active {
-  box-shadow: 0 0 0 var(--p-abricot);
-}
-
 /* Thésaurus : étiquettes carrées. */
 .tag-cloud {
   display: flex;
@@ -1422,21 +1404,30 @@ caption {
   margin-bottom: 0.75rem;
 }
 
+/* Même facture que le bouton « plan » : cadre 2px, ombre pleine d'un pastel,
+   inversion au survol, ombre rentrée à l'appui. */
 .dom-button {
   font-family: var(--mono);
   font-size: 0.9rem;
   letter-spacing: 0.04em;
-  color: var(--bg);
-  background: var(--fg);
-  border: 1px solid var(--fg);
+  line-height: 1.2;
+  color: var(--fg);
+  background: var(--bg);
+  border: 2px solid var(--rule);
+  box-shadow: 4px 4px 0 var(--p-abricot);
   padding: 0.5em 1.1em;
   cursor: pointer;
 }
 
 .dom-button:hover,
 .dom-button:focus-visible {
-  color: var(--fg);
-  background: var(--bg);
+  color: var(--bg);
+  background: var(--fg);
+  outline: none;
+}
+
+.dom-button:active {
+  box-shadow: 0 0 0 var(--p-abricot);
 }
 
 .dom-glyph {
