@@ -265,7 +265,8 @@ li > ol {
 }
 
 dt {
-  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
 }
 
 dd {
@@ -314,7 +315,6 @@ a[target="_blank"]::after {
 a.broken-link {
   color: var(--fg);
   text-decoration-style: dashed;
-  text-decoration-color: color-mix(in srgb, var(--fg) 40%, transparent);
   text-decoration-thickness: 1px;
 }
 
@@ -325,7 +325,6 @@ a.broken-link:visited {
 a.broken-link::after {
   content: "\202F✗";
   font-size: 0.75em;
-  color: color-mix(in srgb, var(--fg) 50%, transparent);
 }
 
 /* --- Citations : filet à gauche, couleur du texte ------------------------ */
@@ -496,7 +495,6 @@ caption {
 .site-nav {
   margin-top: 0.7rem;
   font-size: 0.98rem;
-  font-weight: 700;
   line-height: 1.8;
 }
 
@@ -605,7 +603,7 @@ caption {
 }
 
 .site-tools a.is-current {
-  font-weight: 700;
+  text-decoration: none;
 }
 
 @media (max-width: 32rem) {
@@ -656,7 +654,7 @@ caption {
 }
 
 .breadcrumb-current {
-  font-weight: 700;
+  font-style: italic;
 }
 
 /* --- Sidenotes Tufte, CSS pur (P09) -----------------------------------------
@@ -687,7 +685,6 @@ caption {
   cursor: pointer;
   font-family: var(--mono);
   font-size: 0.7em;
-  font-weight: 700;
   line-height: 0;
   vertical-align: super;
   color: var(--accent);
@@ -704,10 +701,10 @@ caption {
   color: var(--link);
 }
 
-/* Note ouverte : l'appel passe en gras (repère visuel de l'état). */
+/* Note ouverte : l'appel se souligne franchement (repère visuel de l'état). */
 .sidenote-toggle:checked + .sidenote-call {
-  font-weight: 800;
   text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 /* Focus clavier visible : la case cachée reçoit le focus, on stylise l'appel. */
@@ -733,7 +730,6 @@ caption {
 
 /* Numéro de note : petit aplat d'encre (jaune pour la note, rose pour le commentaire). */
 .sidenote-num {
-  font-weight: 700;
   padding-inline: 0.25em;
   color: var(--on-ink);
   background: var(--p-miel);
@@ -941,6 +937,7 @@ caption {
 /* Titre de section ("à lire aussi") : kicker mono, marge calée. */
 .article-footer-head {
   margin: 0 0 0.6rem;
+  font-weight: 400;
 }
 
 /* Articles liés : liste de liens, titre + date sur une ligne. */
@@ -1266,7 +1263,7 @@ caption {
 .latest-title {
   grid-area: title;
   justify-self: start;
-  font-weight: 700;
+  font-size: 1.12rem;
   line-height: 1.3;
   color: var(--fg);
   text-decoration: none;
@@ -1380,7 +1377,6 @@ caption {
   font-size: 0.62em;
 }
 .tag-cloud .tag-all a {
-  font-weight: 700;
   color: var(--bg);
   background: var(--fg);
 }
@@ -1640,7 +1636,6 @@ caption {
 .entry-title:visited {
   justify-self: start;
   font-size: 1.15rem;
-  font-weight: 700;
   line-height: 1.3;
   color: var(--fg);
   text-decoration: none;
@@ -1847,7 +1842,7 @@ caption {
 .fiche-dl dt {
   font-family: var(--mono);
   font-size: 0.72rem;
-  font-weight: 400;
+  font-variant: normal;
   letter-spacing: 0.04em;
   padding-top: 0.2rem;
 }
@@ -1946,10 +1941,8 @@ caption {
   padding-top: 0.3rem;
 }
 .media-title {
-  font-size: 1.08rem;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
+  font-size: 1.12rem;
+  line-height: 1.25;
 }
 .media-desc {
   font-size: 0.9rem;
@@ -2426,7 +2419,6 @@ caption {
 
 .embed-facade-title {
   font-size: 1.1rem;
-  font-weight: 600;
   line-height: 1.25;
 }
 
@@ -2599,7 +2591,6 @@ caption {
 
 .pf-topic-marker {
   font-family: var(--mono);
-  font-weight: 700;
   transition: transform 0.15s;
 }
 
@@ -2610,7 +2601,6 @@ caption {
 .pf-topic-title {
   flex: 1 1 14rem;
   min-width: 0;
-  font-weight: 700;
   font-size: 1.15rem;
   line-height: 1.3;
 }
@@ -2676,7 +2666,7 @@ caption {
 }
 
 .pf-node-author {
-  font-weight: 700;
+  font-style: italic;
 }
 
 .pf-node-id {
