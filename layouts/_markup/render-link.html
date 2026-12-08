@@ -6,8 +6,8 @@
 {{- /* Système de liens internes « hugoesque » : on écrit dans le markdown un chemin de
        contenu absolu ([texte](/section/page/#ancre)), et ce hook le résout via GetPage vers
        le permalien canonique. C'est le remplaçant moderne du shortcode relref : il dé-accentue
-       (removePathAccents), survit aux changements de config de permaliens, et signale les liens
-       cassés (classe broken-link) au lieu de les laisser passer silencieusement.
+       (removePathAccents), survit aux changements de config de permaliens, et fait échouer
+       le build sur les liens cassés au lieu de les laisser passer silencieusement.
 
        Filet de sécurité relref : Hugo remplace les shortcodes par un marqueur opaque
        (HAHAHUGOSHORTCODE…HBHB) AVANT goldmark, donc le hook voit le marqueur, jamais l'URL.
@@ -54,7 +54,9 @@
 <a href="{{ $dest | safeURL }}" class="internal-link"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
 
 {{- else -}}
-{{- /* Chemin relatif non résolu : vrai lien cassé, on le signale */ -}}
+{{- /* Chemin relatif non résolu : vrai lien cassé. Le build échoue (errorf,
+       après avoir listé tous les liens cassés) ; la classe reste pour le dev. */ -}}
+{{- errorf "lien interne cassé « %s » dans %s" $dest .Page.Path -}}
 <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }} class="broken-link">{{ .Text | safeHTML }}</a>
 {{- end -}}
 
