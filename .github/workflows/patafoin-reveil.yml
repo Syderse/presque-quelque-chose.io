@@ -1,0 +1,26 @@
+# Garde le projet Supabase gratuit du forum Patafoin éveillé :
+# une lecture deux fois par semaine évite la mise en pause pour inactivité.
+name: patafoin-reveil
+
+on:
+  schedule:
+    - cron: "17 6 * * 1,4" # lundi et jeudi, 6 h 17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Lecture d'un sujet
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" -m 30 \
+            "$SUPABASE_URL/rest/v1/topics?select=id&limit=1" \
+            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY")
+          echo "Supabase a répondu $code"
+          test "$code" = 200

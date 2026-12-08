@@ -135,17 +135,24 @@ document.addEventListener('DOMContentLoaded', async () => {
         return clone;
     }
 
+    // Base injoignable ou requête refusée : on le dit au lieu de rester sur « Chargement… ».
+    function showLoadError(err) {
+        console.error(err);
+        dom.tree.innerHTML = '<p class="pf-error">Le forum est momentanément indisponible (base de données injoignable).</p>';
+        if (dom.btnRoot) dom.btnRoot.hidden = true;
+    }
+
     // Fonction Principale de Chargement
     async function loadSystem() {
         dom.tree.innerHTML = '<p class="pf-loading">Chargement…</p>';
 
         // 1. Fetch Topics
         const { data: topics, error: errT } = await sb.from('topics').select('*').order('created_at', { ascending: false });
-        if (errT) return console.error(errT);
+        if (errT) return showLoadError(errT);
 
         // 2. Fetch Posts
         const { data: posts, error: errP } = await sb.from('posts').select('*');
-        if (errP) return console.error(errP);
+        if (errP) return showLoadError(errP);
 
         const fullTree = [];
 

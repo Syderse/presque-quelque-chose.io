@@ -82,3 +82,6 @@ Desktop.ini
 
 *.log
 npm-debug.log*
+
+# Supabase CLI (état local de liaison)
+supabase/.temp/
