@@ -5,8 +5,10 @@
 <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
 
 <div class="recherche">
-  <header class="list-head">
-    <h1 class="list-title">{{ .Title }}</h1>
+  <header class="list-head page-head">
+    <p class="page-kicker">outil</p>
+    {{ with partial "functions/section-no.html" . }}<span class="page-no" aria-hidden="true">{{ . }}</span>{{ end }}
+    <h1 class="list-title"><span class="hl hl-sec">{{ .Title }}</span></h1>
     {{ with .Content }}<div class="list-intro">{{ . }}</div>{{ end }}
   </header>
 

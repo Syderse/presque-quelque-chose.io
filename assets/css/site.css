@@ -1979,6 +1979,24 @@ body:has(.home) {
   margin-block: 2rem;
 }
 
+/* Recherche (Pagefind) : on branche l'interface sur les tokens du site. */
+.recherche-ui {
+  --pagefind-ui-scale: 0.9;
+  --pagefind-ui-primary: var(--fg);
+  --pagefind-ui-text: var(--fg);
+  --pagefind-ui-background: var(--bg);
+  --pagefind-ui-border: var(--rule);
+  --pagefind-ui-tag: var(--code-bg);
+  --pagefind-ui-border-width: 2px;
+  --pagefind-ui-border-radius: 0;
+  --pagefind-ui-image-border-radius: 0;
+  --pagefind-ui-font: var(--serif);
+}
+.recherche {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
 /* --- Thésaurus : index alphabétique des tags (P14) --------------------------
    Une initiale en aplat d'encre, puis les mots-clés en étiquettes carrées
    (compte en exposant mono). Les accents rejoignent leur lettre de base. */
@@ -2125,6 +2143,7 @@ body:has(.home) {
 
 .antenne-meta {
   margin-top: 0.8rem;
+  margin-bottom: 0;
 }
 
 /* Filtre : libellé mono + champ, sur une ligne, sobre. */
@@ -2139,7 +2158,8 @@ body:has(.home) {
 .antenne-filter input {
   flex: 1 1 16rem;
   padding: 0.35em 0.5em;
-  border: 1px solid var(--rule);
+  border: 2px solid var(--rule);
+  border-radius: 0;
   background: var(--bg);
   color: var(--fg);
 }
@@ -2181,7 +2201,7 @@ body:has(.home) {
 .antenne-about {
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 2px solid var(--rule);
+  border-top: 3px double var(--rule);
 }
 
 .antenne-about-title,
@@ -2467,19 +2487,21 @@ body:has(.home) {
   color: var(--fg);
   background: var(--bg);
   border: 2px solid var(--rule);
+  box-shadow: 3px 3px 0 var(--sec-ink2);
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
 
 .pf-btn:hover,
 .pf-btn:focus-visible {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--sec-ink);
+  color: var(--on-ink);
 }
 
 .pf-btn--ghost {
   border-width: 1px;
   border-style: dashed;
+  box-shadow: none;
 }
 
 .pf-new-topic {
@@ -2490,7 +2512,7 @@ body:has(.home) {
 .pf-form {
   margin: 1.25rem 0;
   padding: 1rem 1.1rem;
-  border: 1px solid var(--rule);
+  border: 2px solid var(--rule);
 }
 
 .pf-form--reply {
@@ -2530,7 +2552,8 @@ body:has(.home) {
   font: inherit;
   color: var(--fg);
   background: var(--bg);
-  border: 1px solid var(--rule);
+  border: 1.5px solid var(--rule);
+  border-radius: 0;
 }
 
 .pf-form textarea {
@@ -2570,11 +2593,13 @@ body:has(.home) {
 
 .pf-topic[open] {
   border-width: 2px;
+  box-shadow: 4px 4px 0 var(--sec-ink2);
 }
 
 .pf-topic-summary {
   list-style: none;
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 0.6rem;
   padding: 0.7rem 0.9rem;
@@ -2600,13 +2625,19 @@ body:has(.home) {
 }
 
 .pf-topic-title {
+  flex: 1 1 14rem;
+  min-width: 0;
   font-weight: 700;
   font-size: 1.15rem;
+  line-height: 1.3;
 }
 
+/* Méta (auteur, date) : passe sous le titre plutôt que de l'écraser. */
 .pf-topic-meta {
+  flex: 0 1 auto;
   margin-left: auto;
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .pf-topic-body {

@@ -8,8 +8,10 @@
 
 <div class="patafoin">
 
-  <header class="list-head">
-    <h1 class="list-title">{{ .Title | default "patafoin" }}</h1>
+  <header class="list-head page-head">
+    <p class="page-kicker">section</p>
+    {{ with partial "functions/section-no.html" . }}<span class="page-no" aria-hidden="true">{{ . }}</span>{{ end }}
+    <h1 class="list-title"><span class="hl hl-sec">{{ .Title | default "patafoin" }}</span></h1>
     {{ with .Content }}<div class="list-intro">{{ . }}</div>
     {{ else }}<p class="list-intro">Forum ouvert aux remarques particulières, et au reste si l'envie vous prend.</p>{{ end }}
   </header>

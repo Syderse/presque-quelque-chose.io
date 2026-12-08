@@ -20,8 +20,10 @@
 
 <div class="antenne">
 
-  <header class="list-head">
-    <h1 class="list-title">{{ .Title }}</h1>
+  <header class="list-head page-head">
+    <p class="page-kicker">section</p>
+    {{ with partial "functions/section-no.html" . }}<span class="page-no" aria-hidden="true">{{ . }}</span>{{ end }}
+    <h1 class="list-title"><span class="hl hl-sec">{{ .Title }}</span></h1>
     {{ with .Content }}<div class="list-intro">{{ . }}</div>
     {{ else }}{{ with .Description }}<p class="list-intro">{{ . }}</p>{{ end }}{{ end }}
     <p class="antenne-meta kicker">
