@@ -31,7 +31,7 @@ DEFAULT_TIMEOUT_SECONDS = 20
 DEFAULT_DELAY_SECONDS = 1.0
 DEFAULT_WINDOW_MONTHS = 18
 DEFAULT_SORT = "relevance_score:desc"
-DEFAULT_USER_AGENT = "radio-watch/0.1 (https://presque-quelque-chose.io)"
+DEFAULT_USER_AGENT = "radio-watch/0.1 (https://presque-quelque-chose.com)"
 SECRET_QUERY_RE = re.compile(r"([?&](?:mailto|api_key)=)[^&\s'\"]+")
 
 

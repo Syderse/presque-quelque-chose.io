@@ -1,4 +1,4 @@
-# HISTORIQUE.md - presque-quelque-chose.io
+# HISTORIQUE.md - presque-quelque-chose.com
 
 Journal minimal des changements structurels du site. Noter seulement ce qui aide a comprendre l'archeologie : date, decision, consequence. Rester tres tres tres concis.
 

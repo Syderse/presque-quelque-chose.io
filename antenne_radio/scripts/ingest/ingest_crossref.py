@@ -26,7 +26,7 @@ DEFAULT_BASE_URL = "https://api.crossref.org"
 DEFAULT_ROWS = 20
 DEFAULT_TIMEOUT_SECONDS = 20
 DEFAULT_DELAY_SECONDS = 1.0
-DEFAULT_USER_AGENT = "radio-watch/0.1 (https://presque-quelque-chose.io)"
+DEFAULT_USER_AGENT = "radio-watch/0.1 (https://presque-quelque-chose.com)"
 MAILTO_QUERY_RE = re.compile(r"([?&]mailto=)[^&\s'\"]+")
 
 

@@ -1,4 +1,4 @@
-# AGENTS.md - presque-quelque-chose.io
+# AGENTS.md - presque-quelque-chose.com
 
 **Version :** 9.0, fiche lightweight
 **Dernier audit :** 2026-05-15
@@ -12,7 +12,7 @@ Pour l'archeologie du site, utiliser [HISTORIQUE.md](HISTORIQUE.md) : y consigne
 
 ## Intention
 
-`presque-quelque-chose.io` est un site personnel dense : textes longs, carnets, recherches, objets audio/video, rhizome de liens, forum maison, almanach et dashboard vivant. Ce n'est pas seulement un blog lineaire.
+`presque-quelque-chose.com` est un site personnel dense : textes longs, carnets, recherches, objets audio/video, rhizome de liens, forum maison, almanach et dashboard vivant. Ce n'est pas seulement un blog lineaire.
 
 ---
 
