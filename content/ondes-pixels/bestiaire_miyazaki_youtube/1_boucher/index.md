@@ -1,6 +1,7 @@
 ---
 title: "Bestiaire Miyazaki #1 : Un boucher anti-merveilleux ?"
 date: 2024-11-01
+publishDate: 2025-12-21
 description: "Miyazaki est-il un boucher ?"
 color: "green"
 tags:

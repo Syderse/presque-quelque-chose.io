@@ -1,6 +1,7 @@
 ---
 title: "Autour du pot #2 : Plat de résistance"
 date: 2024-10-04
+publishDate: 2025-11-17
 description: "Au cœur des marmites et de la méthode HACCP."
 color: "peach"
 tags:

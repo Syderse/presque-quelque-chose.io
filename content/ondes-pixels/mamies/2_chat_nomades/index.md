@@ -1,6 +1,7 @@
 ---
 title: "Mamies #2 : Nomades et pointillés"
 date: 2024-10-08
+publishDate: 2025-12-21
 description: "Le nomadisme en pointillé. Les grands-pères ne sont pas les seuls chasseurs."
 color: "flamingo"
 tags:

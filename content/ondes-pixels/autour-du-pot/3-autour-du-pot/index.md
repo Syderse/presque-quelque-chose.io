@@ -1,6 +1,7 @@
 ---
 title: "Autour du pot #3 : Pot-au-feu"
 date: 2024-10-11
+publishDate: 2025-11-17
 description: "Exploration finale des chambres froides."
 color: "lavender"
 tags:

@@ -1,6 +1,7 @@
 ---
 title: "Autour du pot #1 : Coup de feu"
 date: 2024-09-27
+publishDate: 2025-11-17
 description: "Immersion sonore lors du coup de feu en cuisine."
 tags:
   - documentaire sonore

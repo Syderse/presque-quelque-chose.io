@@ -1,6 +1,7 @@
 ---
 title: "Portrait d'un ami bruyant"
 date: 2024-10-01
+publishDate: 2026-12-08
 draft: false
 weight: 10
 description: "Tentative de portrait sonore."

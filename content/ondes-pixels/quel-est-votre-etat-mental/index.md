@@ -1,6 +1,7 @@
 ---
 title: "Quel est votre état mental ?"
 date: 2026-11-08
+publishDate: 2026-12-08
 description: "Est-ce que vous pensez pouvoir identifier l'état attentionnel d'une personne en regardant son visage ?"
 tags:
   - création sonore

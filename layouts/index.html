@@ -25,13 +25,14 @@
     {{ $sections := slice "solutions-imaginaires" "ondes-pixels" "recherches" "rhizome-curieux" }}
     {{ $posts := where site.RegularPages "Section" "in" $sections }}
     {{ $posts = where $posts "Draft" false }}
-    {{ $posts = sort $posts "Date" "desc" | first 12 }}
+    {{/* Tri par mise en ligne : publishDate si renseigné (projet ancien publié après coup), sinon date. */}}
+    {{ $posts = sort $posts "PublishDate" "desc" | first 12 }}
     <ul class="latest-list">
       {{ range $posts }}
         <li class="latest-item">
           <a href="{{ .RelPermalink }}" class="latest-title">{{ .Title }}</a>
-          {{ if not .Date.IsZero }}
-            <time class="latest-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+          {{ if not .PublishDate.IsZero }}
+            <time class="latest-date" datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate | time.Format ":date_long" }}</time>
           {{ end }}
         </li>
       {{ end }}

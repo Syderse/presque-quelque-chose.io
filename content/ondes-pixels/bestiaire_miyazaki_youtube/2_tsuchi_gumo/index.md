@@ -1,6 +1,7 @@
 ---
 title: "Bestiaire Miyazaki #2 : Tsuchi-gumo"
 date: 2024-11-15
+publishDate: 2025-12-21
 description: "La véritable nature du Tatari-gami : monstre ou assemblage politique ?"
 color: "lavender"
 tags:

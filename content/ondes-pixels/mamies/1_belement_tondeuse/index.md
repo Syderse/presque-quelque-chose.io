@@ -1,6 +1,7 @@
 ---
 title: "Mamies #1 : Bêlement et tondeuse"
 date: 2024-10-01
+publishDate: 2025-12-21
 description: "L'immobilité n'est pas une fatalité, c'est une typologie."
 color: "peach"
 tags:

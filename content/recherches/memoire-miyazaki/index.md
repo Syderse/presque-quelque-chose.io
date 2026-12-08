@@ -2,6 +2,7 @@
 title: "Fabriquer un bestiaire aujourd’hui"
 full_width: true
 date: 2024-06-17
+publishDate: 2025-11-20
 description: "Princesse Mononoké et Nausicaä de la vallée du vent"
 tags: 
   - animal studies
