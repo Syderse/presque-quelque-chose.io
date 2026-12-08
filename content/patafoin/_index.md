@@ -1,4 +1,4 @@
 ---
-title: "'patafoin'"
+title: "'patafoin"
 description: "Forum de discussion."
 ---
