@@ -11,5 +11,8 @@
   "dependencies": {
     "hugo-extended": "0.160.1",
     "preact": "^10.27.3"
+  },
+  "devDependencies": {
+    "pagefind": "1.6.0"
   }
 }

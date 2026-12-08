@@ -16,7 +16,7 @@
     pnpm exec hugo --gc --minify --cleanDestinationDir -b $HUGO_BASEURL --logLevel debug --printI18nWarnings --printPathWarnings
     
     echo "=== Running Pagefind indexing ==="
-    pnpm dlx pagefind --site 'public' --verbose
+    pnpm exec pagefind --site 'public' --verbose
     
     echo "=== Build completed successfully ==="
   """
@@ -52,7 +52,7 @@
     echo "Hugo version: $(pnpm exec hugo version)"
     # Ici on garde -b car l'URL est dynamique
     pnpm exec hugo --gc --minify --cleanDestinationDir --buildFuture -b $DEPLOY_PRIME_URL --logLevel debug --printI18nWarnings --printPathWarnings
-    pnpm dlx pagefind --site 'public' --verbose
+    pnpm exec pagefind --site 'public' --verbose
   """
 
 [context.branch-deploy]
@@ -64,7 +64,7 @@
     echo "Hugo version: $(pnpm exec hugo version)"
     # Ici on garde -b car l'URL est dynamique
     pnpm exec hugo --gc --minify --cleanDestinationDir -b $DEPLOY_PRIME_URL --logLevel debug --printI18nWarnings --printPathWarnings
-    pnpm dlx pagefind --site 'public' --verbose
+    pnpm exec pagefind --site 'public' --verbose
   """
 
 [[plugins]]
@@ -90,15 +90,29 @@
 # PERFORMANCE HEADERS
 # ═══════════════════════════════════════════════════════════════════════════
 
+# Immuable : seulement les fichiers à empreinte de contenu dans le nom
+# (Hugo Pipes : css/, js/, vendor/).
 [[headers]]
-  for = "/*.css"
+  for = "/css/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
-  for = "/*.js"
+  for = "/js/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Pagefind : pagefind.js, pagefind-ui.js, l'entrée de l'index gardent le même
+# nom d'un build à l'autre ; revalidation à chaque visite (304 via ETag).
+[[headers]]
+  for = "/pagefind/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/media/*"
