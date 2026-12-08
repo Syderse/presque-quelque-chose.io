@@ -1,10 +1,10 @@
 {{ define "main" }}
 {{/* Gabarit de liste unifié (P13) — sobre, type-heavy.
      Titre de section + intro (.Content du _index.md), puis les entrées.
-     Les sous-dossiers (.Sections) sont rendus en regroupements titrés, pour
-     préserver la structure éditoriale (solutions-imaginaires, ondes-pixels…).
-     Tri par weight puis date (ordre Hugo par défaut, .ByWeight pour les
-     dossiers). Aucune carte décorée, aucune image, aucune classe Tailwind. */}}
+     Sous-dossiers (.Sections) et pages isolées forment une seule suite de
+     regroupements titrés, déployés, pour préserver la structure éditoriale
+     (solutions-imaginaires, ondes-pixels…). Tri par weight puis date.
+     Aucune carte décorée, aucune image, aucune classe Tailwind. */}}
 <div class="list">
 
   <header class="list-head">
@@ -12,23 +12,28 @@
     {{ with .Content }}<div class="list-intro">{{ . }}</div>{{ end }}
   </header>
 
-  {{/* Pages directement sous la section (sans dossier). */}}
-  {{ with .RegularPages }}
-    {{ partial "list-entries.html" .ByWeight }}
-  {{ end }}
-
-  {{/* Sous-dossiers : repliés par défaut, titre <summary> + marqueur. */}}
-  {{ range .Sections.ByWeight }}
-    <details class="list-group">
-      <summary class="list-group-title">
-        <span class="list-group-marker" aria-hidden="true">▶</span>
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-      </summary>
-      {{ with .Description }}<p class="list-group-desc">{{ . }}</p>{{ end }}
-      {{ with .Pages }}
-        {{ partial "list-entries.html" .ByWeight }}
+  {{/* Une seule suite : dossiers et pièces isolées au même niveau, chacun
+       sous un titre de même rang, tous déployés. Tri Hugo par défaut (weight,
+       puis date décroissante). Un dossier liste ses pièces ; une pièce isolée
+       porte directement sa méta et sa description. Sans sous-dossier (tags,
+       dossiers eux-mêmes), simple liste d'entrées. */}}
+  {{ if not .Sections }}
+    {{ with .RegularPages }}{{ partial "list-entries.html" .ByWeight }}{{ end }}
+  {{ else }}
+  {{ range (.Sections | append .RegularPages).ByWeight }}
+    <section class="list-group">
+      <h2 class="list-group-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ if .IsSection }}
+        {{ with .Description }}<p class="list-group-desc">{{ . }}</p>{{ end }}
+        {{ with .Pages }}
+          {{ partial "list-entries.html" .ByWeight }}
+        {{ end }}
+      {{ else }}
+        {{ partial "entry-meta.html" . }}
+        {{ with .Description }}<p class="entry-desc">{{ . }}</p>{{ end }}
       {{ end }}
-    </details>
+    </section>
+  {{ end }}
   {{ end }}
 
 </div>

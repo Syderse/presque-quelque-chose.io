@@ -1080,7 +1080,7 @@ caption {
   margin-top: 0.6rem;
 }
 
-/* Regroupement par sous-dossier : replié par défaut via <details>. */
+/* Regroupement : un dossier ou une pièce isolée, au même rang, toujours déployé. */
 .list-group {
   margin-top: 2.5rem;
 }
@@ -1088,33 +1088,10 @@ caption {
 .list-group-title {
   margin: 0 0 0.3rem;
   padding-bottom: 0.3rem;
-  font-size: 1.3rem;
+  font-size: 1.6rem;
   font-weight: 700;
+  line-height: 1.2;
   border-bottom: 1px solid var(--rule);
-  list-style: none;
-  display: flex;
-  align-items: baseline;
-  gap: 0.4em;
-  cursor: pointer;
-}
-
-.list-group-title::-webkit-details-marker {
-  display: none;
-}
-
-.list-group-title::marker {
-  content: '';
-}
-
-.list-group-marker {
-  font-size: 0.65em;
-  opacity: 0.5;
-  transition: transform 0.15s;
-  flex-shrink: 0;
-}
-
-.list-group[open] > .list-group-title .list-group-marker {
-  transform: rotate(90deg);
 }
 
 .list-group-title a {

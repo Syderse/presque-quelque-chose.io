@@ -1,0 +1,13 @@
+{{/* Ligne de méta d'une page : date longue puis tags (mono, petites capitales). */}}
+{{ $hasDate := and .Date (not .Date.IsZero) }}
+{{ if or $hasDate .Params.tags }}
+  <p class="entry-meta kicker">
+    {{- if $hasDate -}}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+    {{- end -}}
+    {{- range $i, $t := .Params.tags -}}
+      {{- if or $hasDate (gt $i 0) }}<span class="entry-meta-sep"> · </span>{{ end -}}
+      <a href="{{ printf "/tags/%s/" ($t | urlize) | relURL }}">#{{ $t | lower }}</a>
+    {{- end -}}
+  </p>
+{{ end }}
