@@ -44,7 +44,7 @@ Le site est en **refonte vers un idéal ultra-typographique** — esprit (souple
 
 | | Cible |
 |---|---|
-| Palette | **Sombre par défaut** (encre chaude `#141311`, texte papier), **bascule clair** mémorisée (`data-theme`, `localStorage`), haut contraste dans les deux modes. Tout passe par les tokens `:root` de `site.css` : jamais de couleur en dur |
+| Palette | **Clair par défaut** (papier chaud `#fbfaf7`, texte quasi-noir), **bascule sombre** mémorisée (`data-theme="dark"`, `localStorage` `pqch.theme`), haut contraste dans les deux modes. Tout passe par les tokens `:root` de `site.css` : jamais de couleur en dur |
 | Corps | **Serif système** (Charter/Georgia/Times…) |
 | CSS/build | **Un seul CSS écrit à la main** (`assets/css/site.css`), **sans Tailwind ni Hugo Blox** |
 | Accueil | **Planche imprimée** dense : cartes de section, derniers textes, objets (hasard, almanach, DOM, thésaurus). Pas d'en-tête général sur l'accueil |
@@ -54,7 +54,7 @@ Le site est en **refonte vers un idéal ultra-typographique** — esprit (souple
 **L'économie de moyens est le cœur du projet (esthétique ET fonctionnelle).** Esprit motherfuckingwebsite.com : la page doit rester légère, rapide, sobre en énergie et en octets. Mais **sobriété technique ≠ minimalisme visuel** : la densité, l'abondance, le maximalisme de *contenu* et de *mise en page* sont bienvenus, à condition d'être obtenus avec presque rien (HTML sémantique, un CSS à la main, quelques variables). Quand un effet coûte, on cherche la technique plus fine qui le rend gratuit (ex. ombre pleine décalée en `box-shadow` sans flou plutôt qu'un pseudo-élément, nuancier en `linear-gradient` à arrêts francs, variante foncée d'un pastel par `oklch(from …)` plutôt qu'un jeu de couleurs en double). Bannir les tics « design d'IA » : dégradés noir→gris, glassmorphism, ombres floues, halos, cartes arrondies génériques, animations d'apparition. On imite des principes, jamais l'esthétique reconnaissable d'un autre site.
 
 **Identité graphique actuelle : imprimerie en pastels profonds.**
-- **Gamme** : huit pastels `--p-rose`, `--p-abricot`, `--p-miel`, `--p-sauge`, `--p-menthe`, `--p-ciel`, `--p-lavande`, `--p-mauve`, à même clarté et même saturation en OKLCH (seule la teinte tourne ; le miel un cran plus clair pour ne pas virer au kaki), un cran plus profonds en mode clair. Pas de couleurs criardes ni fluo.
+- **Gamme** : huit pastels `--p-rose`, `--p-abricot`, `--p-miel`, `--p-sauge`, `--p-menthe`, `--p-ciel`, `--p-lavande`, `--p-mauve`, à même clarté et même saturation en OKLCH (seule la teinte tourne ; le miel un cran plus clair pour ne pas virer au kaki), un cran plus profonds en mode clair (le défaut), un cran plus clairs sur encre. Pas de couleurs criardes ni fluo.
 - **Un pastel par section** (`--sec-ink`, classe `sec-*` sur `<body>` et sur les cartes d'accueil) : solutions imaginaires rose, recherches lavande, ondes & pixels ciel, antenne radio abricot, rhizome sauge, patafoin miel, pages hors section menthe. `--sec-deep` en donne la version foncée pour les rares glyphes colorés (grands numéros, lettrine).
 - **Une seule couleur par mot ou par objet.** Pas de double fond, pas de seconde encre décalée, pas d'ombre colorée sous un titre. L'équilibre vient du contraste entre motifs (aplat, filets, cadre), jamais de la superposition de couleurs.
 - Aplats DERRIÈRE un texte `--on-ink`, coins carrés, doubles filets, numéros d'inventaire. Jamais de texte courant en couleur d'encre.

@@ -40,7 +40,7 @@
   <script>
     function toggleTheme() {
       var r = document.documentElement;
-      var next = r.dataset.theme === 'light' ? 'dark' : 'light';
+      var next = r.dataset.theme === 'dark' ? 'light' : 'dark';
       r.dataset.theme = next;
       try { localStorage.setItem('pqch.theme', next); } catch (e) {}
     }

@@ -24,32 +24,32 @@
 
 :root {
   /* Palette — haut contraste, zéro gris baveux.
-     Mode SOMBRE par défaut (aussi sans JS) ; [data-theme="light"] sur <html>
-     bascule en clair. Le choix est mémorisé (localStorage, script en <head>). */
-  color-scheme: dark;
-  --bg:           #141311; /* noir d'encre chaud */
-  --fg:           #ede8dd; /* papier : le texte */
-  --fg-strong:    #ffffff;
-  --link:         #ff9a84; /* vermillon éclairci, lisible sur noir */
-  --link-visited: #d0a8ff;
-  --accent:       #7fb6ff;
-  --rule:         #ede8dd; /* filets = couleur du texte (jamais gris) */
-  --mark:         #e8cb84;
-  --code-bg:      #24221e;
+     Mode CLAIR par défaut (aussi sans JS) ; [data-theme="dark"] sur <html>
+     bascule en sombre. Le choix est mémorisé (localStorage, script en <head>). */
+  color-scheme: light;
+  --bg:           #fbfaf7; /* papier chaud */
+  --fg:           #14110d; /* quasi-noir : le texte */
+  --fg-strong:    #000000;
+  --link:         #9a1f1b; /* rouge profond */
+  --link-visited: #5a2a86; /* violet profond */
+  --accent:       #1a4d8f; /* bleu profond */
+  --rule:         #14110d;
+  --mark:         #e6c375;
+  --code-bg:      #f0ede6;
 
-  /* Pastels profonds — huit teintes à même clarté et même saturation
-     (OKLCH L 0.81, C 0.085 ; seule la teinte tourne) : elles s'accordent
-     toutes entre elles. Aplats et ombres seulement, jamais en couleur de
-     texte courant. Un texte posé dessus prend toujours --on-ink.
-     Règle : une seule couleur par mot ou par objet. */
-  --p-rose:    #f2abb2; /* h 12  */
-  --p-abricot: #ebb48a; /* h 58  */
-  --p-miel:    #e8cb84; /* h 88, un cran plus clair : un jaune s'éteint s'il est aussi sombre que les autres */
-  --p-sauge:   #a2cf9c; /* h 142 */
-  --p-menthe:  #7ed3c8; /* h 185 */
-  --p-ciel:    #8cc9f2; /* h 238 */
-  --p-lavande: #c0b8f5; /* h 290 */
-  --p-mauve:   #e4add7; /* h 335 */
+  /* Pastels profonds : sur papier, un cran plus profonds (L 0.79, C 0.095) ;
+     huit teintes à même clarté et même saturation, seule la teinte tourne.
+     Aplats et ombres seulement, jamais en couleur de texte courant. Un texte
+     posé dessus prend toujours --on-ink. Règle : une seule couleur par mot
+     ou par objet. */
+  --p-rose:    #f1a1aa;
+  --p-abricot: #e9ac7d;
+  --p-miel:    #e6c375;
+  --p-sauge:   #98ca92;
+  --p-menthe:  #6ccfc2;
+  --p-ciel:    #7ec4f1;
+  --p-lavande: #b9b0f4;
+  --p-mauve:   #e1a4d3;
   --on-ink:    #14110d;
 
   /* Typographie — 100% système */
@@ -64,27 +64,27 @@
   --lh: 1.55;
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg:           #fbfaf7; /* papier chaud */
-  --fg:           #14110d; /* quasi-noir : le texte */
-  --fg-strong:    #000000;
-  --link:         #9a1f1b; /* rouge profond */
-  --link-visited: #5a2a86; /* violet profond */
-  --accent:       #1a4d8f; /* bleu profond */
-  --rule:         #14110d;
-  --mark:         #e6c375;
-  --code-bg:      #f0ede6;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:           #141311; /* noir d'encre chaud */
+  --fg:           #ede8dd; /* papier : le texte */
+  --fg-strong:    #ffffff;
+  --link:         #ff9a84; /* vermillon éclairci, lisible sur noir */
+  --link-visited: #d0a8ff;
+  --accent:       #7fb6ff;
+  --rule:         #ede8dd; /* filets = couleur du texte (jamais gris) */
+  --mark:         #e8cb84;
+  --code-bg:      #24221e;
 
-  /* Sur papier, un cran plus profond (L 0.79, C 0.095). */
-  --p-rose:    #f1a1aa;
-  --p-abricot: #e9ac7d;
-  --p-miel:    #e6c375;
-  --p-sauge:   #98ca92;
-  --p-menthe:  #6ccfc2;
-  --p-ciel:    #7ec4f1;
-  --p-lavande: #b9b0f4;
-  --p-mauve:   #e1a4d3;
+  /* Sur encre, les pastels un cran plus clairs (OKLCH L 0.81, C 0.085). */
+  --p-rose:    #f2abb2; /* h 12  */
+  --p-abricot: #ebb48a; /* h 58  */
+  --p-miel:    #e8cb84; /* h 88, un cran plus clair : un jaune s'éteint s'il est aussi sombre que les autres */
+  --p-sauge:   #a2cf9c; /* h 142 */
+  --p-menthe:  #7ed3c8; /* h 185 */
+  --p-ciel:    #8cc9f2; /* h 238 */
+  --p-lavande: #c0b8f5; /* h 290 */
+  --p-mauve:   #e4add7; /* h 335 */
 }
 
 /* =============================================================================
@@ -180,7 +180,7 @@ body,
 [class*=" sec-"] {
   --sec-deep: var(--sec-ink);
 }
-:root[data-theme="light"] :is(body, [class^="sec-"], [class*=" sec-"]) {
+:root:not([data-theme="dark"]) :is(body, [class^="sec-"], [class*=" sec-"]) {
   --sec-deep: oklch(from var(--sec-ink) 0.56 calc(c * 1.5) h);
 }
 
@@ -1097,9 +1097,9 @@ caption {
 .site-tools .theme-toggle {
   margin-left: 0.75rem;
 }
-.theme-to-dark { display: none; }
-:root[data-theme="light"] .theme-to-light { display: none; }
-:root[data-theme="light"] .theme-to-dark  { display: inline; }
+.theme-to-light { display: none; }
+:root[data-theme="dark"] .theme-to-dark  { display: none; }
+:root[data-theme="dark"] .theme-to-light { display: inline; }
 
 /* Grille générale */
 .home-grid {
