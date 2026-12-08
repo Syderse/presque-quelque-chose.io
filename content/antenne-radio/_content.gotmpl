@@ -1,25 +1,58 @@
-{{/* Antenne radio — pages 2…N de l'index, 50 signaux par page.
-     Content adapter : on ne crée que des coquilles numérotées (/antenne-radio/page/2/…),
-     sans aucun champ du JSON ; le gabarit antenne-radio/single.html relit le JSON
-     whitelisté et n'en affiche que la tranche. La page 1 reste la liste de section.
+{{/* Antenne radio — pages générées de l'index, 50 signaux par page :
+       /antenne-radio/page/n/                 pages 2…N de l'index entier ;
+       /antenne-radio/source/<source>/[page/n/]   un filtre par source ;
+       /antenne-radio/langue/<code>/[page/n/]     un filtre par langue.
+     Content adapter : on ne crée que des coquilles (numéro de page, facette),
+     sans aucun champ du JSON en plus de ceux déjà affichés ; le gabarit
+     antenne-radio/single.html relit le JSON whitelisté et n'en affiche que la
+     tranche. La page 1 de l'index reste la liste de section.
      build.list = never : ces pages n'entrent dans aucune collection (accueil,
      hasard, compte de pièces, RSS, sitemap). Le dict build doit être complet :
      une clé omise vaut zéro, et render vide = page jamais rendue. */}}
 {{ $per := 50 }}
 {{ $path := "static/antenne-radio/index.json" }}
 {{ if fileExists $path }}
-  {{ $data := readFile $path | transform.Unmarshal }}
-  {{ $n := len (or $data.items slice) }}
-  {{ $pages := int (math.Ceil (div (float $n) $per)) }}
-  {{ range seq 2 (cond (ge $pages 2) $pages 1) }}
-    {{ if ge $pages 2 }}
+  {{ $items := (readFile $path | transform.Unmarshal).items | default slice }}
+  {{ $build := dict "list" "never" "render" "always" "publishResources" true }}
+
+  {{/* Index entier : pages 2…N. */}}
+  {{ $pages := int (math.Ceil (div (float (len $items)) $per)) }}
+  {{ range seq 2 (int (math.Max $pages 2)) }}
+    {{ if le . $pages }}
       {{ $.AddPage (dict
         "path" (printf "page/%d" .)
         "title" (printf "antenne radio, page %d" .)
         "kind" "page"
-        "build" (dict "list" "never" "render" "always" "publishResources" true)
+        "build" $build
         "params" (dict "pageno" . "pages" $pages)
       ) }}
+    {{ end }}
+  {{ end }}
+
+  {{/* Facettes : une page (et sa pagination) par source et par langue. */}}
+  {{ range $facet := slice (dict "key" "source_name" "dir" "source" "label" "source")
+                           (dict "key" "language" "dir" "langue" "label" "langue") }}
+    {{ $values := slice }}
+    {{ range $items }}{{ with index . $facet.key }}{{ $values = $values | append . }}{{ end }}{{ end }}
+    {{ range $value := uniq $values }}
+      {{/* Même slug que dans partials/antenne/facets.html. */}}
+      {{ $slug := strings.Trim ($value | lower | replaceRE `[^\p{L}\p{N}]+` "-") "-" }}
+      {{ $n := len (where $items $facet.key $value) }}
+      {{ $fpages := int (math.Ceil (div (float $n) $per)) }}
+      {{ range $no := seq $fpages }}
+        {{ $.AddPage (dict
+          "path" (cond (eq $no 1)
+                   (printf "%s/%s" $facet.dir $slug)
+                   (printf "%s/%s/page/%d" $facet.dir $slug $no))
+          "title" (printf "antenne radio, %s %s%s" $facet.label $value (cond (eq $no 1) "" (printf ", page %d" $no)))
+          "kind" "page"
+          "build" $build
+          "params" (dict
+            "pageno" $no "pages" $fpages
+            "facet" $facet.key "facet_value" $value
+            "robots" "noindex, follow")
+        ) }}
+      {{ end }}
     {{ end }}
   {{ end }}
 {{ end }}

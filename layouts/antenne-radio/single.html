@@ -1,4 +1,10 @@
 {{ define "main" }}
-{{/* Pages 2…N de l'index (créées par content/antenne-radio/_content.gotmpl). */}}
-{{ partial "antenne/index.html" (dict "pageno" (.Params.pageno | default 1)) }}
+{{/* Pages générées de l'index (content/antenne-radio/_content.gotmpl) :
+     pages 2…N, filtres par source et par langue. La base de pagination est
+     l'URL de la page 1 de la même vue. */}}
+{{ partial "antenne/index.html" (dict
+  "pageno" (.Params.pageno | default 1)
+  "base" (replaceRE `page/\d+/$` "" .RelPermalink)
+  "facet" .Params.facet
+  "value" .Params.facet_value) }}
 {{ end }}

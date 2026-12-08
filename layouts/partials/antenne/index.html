@@ -2,10 +2,15 @@
      site.css. Le JSON whitelisté est lu au build (readFile | Unmarshal) ; on
      n'affiche que les champs déjà exposés, 50 par page (page 1 = liste de
      section, pages 2…N créées par content/antenne-radio/_content.gotmpl).
-     Tout est lisible sans JS. Le filtre (révélé par JS) cherche dans tout
-     l'index : il charge le JSON public à la première frappe seulement.
-     Contexte : dict "pageno" (numéro, à partir de 1). */}}
+     Tout est lisible sans JS, filtres par source et par langue compris (pages
+     générées au build). Le filtre texte (révélé par JS) cherche dans toute la
+     vue : il charge le JSON public à la première frappe seulement.
+     Contexte : dict "pageno" (numéro, à partir de 1), "base" (URL de la page 1
+     de la vue), "facet" et "value" (champ et valeur filtrés, vides sinon). */}}
 {{ $pageno := .pageno | default 1 }}
+{{ $facet := .facet | default "" }}
+{{ $value := .value | default "" }}
+{{ $langs := dict "en" "anglais" "fr" "français" "und" "indéterminée" }}
 {{ $per := 50 }}
 {{ $section := site.GetPage "/antenne-radio" }}
 {{ $publicPath := "static/antenne-radio/index.json" }}
@@ -22,10 +27,12 @@
 {{ $generatedLabel := "non datée" }}
 {{ if $generatedAt }}{{ $generatedLabel = (time $generatedAt).Format "2006-01-02 15:04 UTC" }}{{ end }}
 {{ $items = sort $items "published_at" "desc" }}
+{{ $all := $items }}
+{{ with $facet }}{{ $items = where $items . $value }}{{ end }}
 {{ $total := len $items }}
 {{ $pages := int (math.Ceil (div (float (math.Max $total 1)) $per)) }}
 {{ $slice := $items | after (mul (sub $pageno 1) $per) | first $per }}
-{{ $base := $section.RelPermalink }}
+{{ $base := .base | default $section.RelPermalink }}
 
 <div class="antenne">
 
@@ -33,18 +40,22 @@
     <p class="page-kicker">section</p>
     {{ with partial "functions/section-no.html" $section }}<span class="page-no" aria-hidden="true">{{ . }}</span>{{ end }}
     <h1 class="list-title"><span class="hl hl-sec">{{ $section.Title }}</span></h1>
-    {{ if eq $pageno 1 }}
+    {{ if $facet }}
+      <p class="list-intro">{{ if eq $facet "language" }}Langue : {{ index $langs $value | default $value }}{{ else }}Source : {{ $value }}{{ end }}.</p>
+    {{ else if eq $pageno 1 }}
       {{ with $section.Content }}<div class="list-intro">{{ . }}</div>
       {{ else }}{{ with $section.Description }}<p class="list-intro">{{ . }}</p>{{ end }}{{ end }}
     {{ end }}
     <p class="antenne-meta kicker">
-      {{ $total }} signaux · {{ len $sources }} sources · mise à jour {{ $generatedLabel }}{{ if gt $pages 1 }} · page {{ $pageno }} sur {{ $pages }}{{ end }}
+      {{ $total }} signaux{{ if not $facet }} · {{ len $sources }} sources{{ end }} · mise à jour {{ $generatedLabel }}{{ if gt $pages 1 }} · page {{ $pageno }} sur {{ $pages }}{{ end }}{{ with $section.OutputFormats.Get "rss" }} · <a href="{{ .RelPermalink }}">flux rss</a>{{ end }}
     </p>
   </header>
 
+  {{ if $all }}{{ partial "antenne/facets.html" (dict "items" $all "facet" $facet "value" $value "langs" $langs) }}{{ end }}
+
   {{ if $items }}
     {{/* Filtre minimal sans dépendance, révélé par JS (caché sinon). */}}
-    <div class="antenne-filter" data-antenne-filter hidden>
+    <div class="antenne-filter" data-antenne-filter{{ with $facet }} data-facet="{{ . }}" data-facet-value="{{ $value }}"{{ end }} hidden>
       <label class="kicker" for="antenne-q">filtrer</label>
       <input id="antenne-q" type="search" autocomplete="off" placeholder="titre, source, langue, DOI…">
       <span class="antenne-filter-count" data-antenne-count aria-live="polite"></span>
@@ -110,7 +121,8 @@
 </div>
 
 <script>
-  // Filtre sans dépendance, sur tout l'index (pas seulement la page affichée) :
+  // Filtre sans dépendance, sur toute la vue (index entier, ou une source, ou
+  // une langue), pas seulement la page affichée :
   // à la première frappe, charge le JSON public déjà servi (/antenne-radio/index.json),
   // puis affiche les correspondances à la place de la page ; vide, on revient
   // à la page et à sa pagination. Sans JS, la table paginée reste entière.
@@ -129,7 +141,10 @@
       if (!loading) loading = fetch('/antenne-radio/index.json')
         .then(function (r) { return r.json(); })
         .then(function (d) {
-          all = (d.items || []).slice().sort(function (a, b) {
+          var f = box.dataset.facet, v = box.dataset.facetValue;
+          all = (d.items || []).filter(function (it) {
+            return !f || it[f] === v;
+          }).sort(function (a, b) {
             return String(b.published_at || '').localeCompare(String(a.published_at || ''));
           });
         });

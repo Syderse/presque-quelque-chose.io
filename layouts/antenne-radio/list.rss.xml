@@ -1,0 +1,34 @@
+{{- /* Flux RSS de l'index antenne radio : les 50 signaux les plus récents du
+       JSON whitelisté, avec les seuls champs déjà affichés (titre, lien,
+       date, source, langue, DOI). */ -}}
+{{- $items := slice -}}
+{{- $path := "static/antenne-radio/index.json" -}}
+{{- if fileExists $path }}{{ with (readFile $path | transform.Unmarshal).items }}{{ $items = . }}{{ end }}{{ end -}}
+{{- $items = sort $items "published_at" "desc" | first 50 -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ .Title }} · {{ site.Title }}</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ .Description }}</description>
+    <language>fr-fr</language>
+    {{- with $items }}{{ with (index . 0).published_at }}
+    <lastBuildDate>{{ (time .).Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- end }}{{ end }}
+    {{- with .OutputFormats.Get "rss" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType | safeHTML }}
+    {{- end }}
+    {{- range $items }}
+    <item>
+      <title>{{ .title }}</title>
+      <link>{{ .url }}</link>
+      <guid isPermaLink="true">{{ .url }}</guid>
+      {{- with .published_at }}
+      <pubDate>{{ (time .).Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      {{- end }}
+      <category>{{ .source_name }}</category>
+      <description>{{ .source_name }}{{ with .language }} · {{ . }}{{ end }}{{ with .doi }} · doi:{{ . }}{{ end }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>

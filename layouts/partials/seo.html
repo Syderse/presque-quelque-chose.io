@@ -106,6 +106,9 @@
 {{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="alternate" type="application/rss+xml" title="{{ $siteTitle }}" href="{{ "index.xml" | absURL }}">
+{{- if not .IsHome }}{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" title="{{ $.Title }} · {{ $siteTitle }}" href="{{ .Permalink }}">
+{{- end }}{{ end }}
 {{- if .Params.robots }}
 <meta name="robots" content="{{ .Params.robots }}">
 {{- else if $isNotFound }}

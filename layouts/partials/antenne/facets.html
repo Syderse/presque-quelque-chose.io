@@ -1,0 +1,25 @@
+{{/* Filtres de l'index antenne radio : liens simples vers les pages par source
+     et par langue générées au build (content/antenne-radio/_content.gotmpl),
+     sans JS. Contexte : dict "items" (tous les signaux), "facet", "value"
+     (vue courante), "langs" (libellés des codes de langue). */}}
+{{- $items := .items -}}{{- $cur := .value -}}{{- $langs := .langs -}}
+{{- $section := site.GetPage "/antenne-radio" -}}
+<nav class="antenne-facets" aria-label="Filtrer l'index">
+  {{- range $facet := slice (dict "key" "language" "dir" "langue" "label" "par langue")
+                            (dict "key" "source_name" "dir" "source" "label" "par source") }}
+  <p>
+    <span class="kicker">{{ $facet.label }}</span>
+    {{- $values := slice -}}
+    {{- range $items }}{{ with index . $facet.key }}{{ $values = $values | append . }}{{ end }}{{ end -}}
+    {{- range $value := sort (uniq $values) }}
+      {{- /* Même slug que dans le content adapter. */ -}}
+      {{- $slug := strings.Trim ($value | lower | replaceRE `[^\p{L}\p{N}]+` "-") "-" -}}
+      {{- with site.GetPage (printf "/antenne-radio/%s/%s" $facet.dir $slug) }}
+      {{- $label := cond (eq $facet.key "language") (index $langs $value | default $value) $value }}
+      {{ if eq $value $cur }}<span class="antenne-facet-current" aria-current="page">{{ $label }}</span>{{ else }}<a href="{{ .RelPermalink }}">{{ $label }}</a>{{ end }}<sup>{{ len (where $items $facet.key $value) }}</sup>
+      {{- end }}
+    {{- end }}
+  </p>
+  {{- end }}
+  {{ with $cur }}<p><a href="{{ $section.RelPermalink }}">← tout l'index</a></p>{{ end }}
+</nav>
