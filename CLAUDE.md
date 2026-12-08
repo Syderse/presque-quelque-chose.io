@@ -27,7 +27,7 @@ cd antenne_radio && make test      # tests pytest ; make run ; make export-publi
 
 ## Architecture (le non-évident)
 
-- **Sorties JSON custom = API statique.** Trois `outputFormats` dans `config/_default/hugo.yaml` produisent des endpoints consommés par du JS : `RANDOMIZER` → `/articles-aleatoires.json` (article au hasard), `RHIZOME` → `/rhizome-curieux/index.json` (plus lu par aucun script), `ALMANACH` → `/almanach/index.json`. **`ALMANACH` est déclaré uniquement dans `content/almanach/_index.md`** ; ne jamais le remettre dans `outputs.section`. Après build : `public/almanach/index.json` doit exister, `public/almanach/index.html` ne doit PAS exister.
+- **Sorties JSON custom = API statique.** Deux `outputFormats` JSON dans `config/_default/hugo.yaml` produisent des endpoints consommés par du JS : `RANDOMIZER` → `/articles-aleatoires.json` (article au hasard), `ALMANACH` → `/almanach/index.json`. **`ALMANACH` est déclaré uniquement dans `content/almanach/_index.md`** ; ne jamais le remettre dans `outputs.section`. Après build : `public/almanach/index.json` doit exister, `public/almanach/index.html` ne doit PAS exister.
 - **Données build-time.** `data/almanach.yaml` et `static/data/*.json` (dom-story, pataphysique) sont lus au build/runtime ; `static/antenne-radio/index.json` est rendu côté serveur (`readFile | transform.Unmarshal`) — c'est une **whitelist auditée**, n'ajouter aucun champ.
 - **Moteurs JS vanilla, chargés par page** (via `layouts/partials/functions/js-loader.html`), pas globalement : `PataphysicalDate.js`, `almanach.js`, `dom.js`, `patafoin.js` (+ `assets/vendor/supabase.min.js`).
 - **Scripts en ligne = une seule source** : `layouts/partials/functions/inline-js.html`, écrits par `functions/inline-script.html "nom"`. Hugo génère `public/_headers` (`layouts/index.headers`) avec la CSP et leurs empreintes sha256, sans `'unsafe-inline'`. Aucun autre `<script>` en ligne, aucun attribut `onclick` : des écouteurs.
@@ -78,7 +78,7 @@ Quand tu touches à l'UI : tends vers ces principes, n'en ré-éloigne pas le si
 ## Règles d'or quand tu édites
 
 - **Le contenu est sacré.** Ne jamais modifier `content/**/*.md`, `data/`, `static/data/`, `static/antenne-radio/index.json` sauf demande explicite. On refond l'UI (layouts, CSS, JS, build), pas les textes. Préserver les URLs accentuées (`/blog_coree/`) et les front matters.
-- **Préserver les endpoints & la discipline.** Sorties JSON (ALMANACH/RANDOMIZER/RHIZOME), RSS, whitelist antenne radio, redirects SEO, CSP. Si on retire un domaine (fonte, CDN), **adapter** la CSP de `layouts/index.headers`, ne pas la casser.
+- **Préserver les endpoints & la discipline.** Sorties JSON (ALMANACH/RANDOMIZER), RSS, whitelist antenne radio, redirects SEO, CSP. Si on retire un domaine (fonte, CDN), **adapter** la CSP de `layouts/index.headers`, ne pas la casser.
 - **Mesurer avant/après** dès qu'on touche `static/`, le CSS, les embeds ou le pipeline : `du -sh .git static public`, poids CSS/JS, présence des endpoints.
 - **Hugo récent** : `build` (pas `_build`), `cascade.target`, `files`, `locale`, `hugo.Data`, parcours via `hugo.Sites` (pas `site.AllPages`). Détails dans `docs/AGENTS.md` › « Configuration A Ne Pas Casser ».
 - **Liens internes** : toujours `[texte](/chemin/de/contenu/#ancre)` — le render hook (`layouts/_markup/render-link.html`) résout via `GetPage` → permalien canonique (dé-accentuation, validation). Un chemin relatif non résolu fait échouer le build. Ne jamais écrire `{{< relref … >}}` ni de chemins relatifs `../`.

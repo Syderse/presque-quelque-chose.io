@@ -53,11 +53,6 @@ outputFormats:
     baseName: "articles-aleatoires"
     isPlainText: true
     notAlternative: true
-  RHIZOME:
-    mediaType: "application/json"
-    baseName: "index"
-    isPlainText: true
-    notAlternative: true
 
 outputs:
   home: [HTML, RSS, RANDOMIZER, HEADERS]

@@ -57,7 +57,7 @@ Critere de sortie : la page reste belle et identifiable, mais elle charge moins,
 - Footer article : `layouts/partials/article-footer.html`
 - Sidenotes : `layouts/shortcodes/sidenote.html`
 - Almanach : `data/almanach.yaml`, `content/almanach/_index.md`, `layouts/almanach/list.almanach.json`, `assets/js/almanach.js`
-- Rhizome : `layouts/rhizome-curieux/list.html`, `layouts/rhizome-curieux/list.rhizome.json`, `layouts/partials/functions/get-rhizome-items.html`
+- Rhizome : `layouts/rhizome-curieux/list.html`, `layouts/partials/functions/get-rhizome-items.html`
 - Patafoin : `layouts/patafoin/list.html`, `assets/js/patafoin.js`
 - Antenne radio : `content/antenne-radio/_content.gotmpl` (pages 2…N, filtres par source et par langue), `layouts/partials/antenne/`, `layouts/antenne-radio/list.rss.xml`
 
@@ -77,7 +77,6 @@ Hugo recent :
 Sorties JSON :
 
 - `/articles-aleatoires.json` vient de `layouts/index.randomizer.json` ;
-- `/rhizome-curieux/index.json` vient de `RHIZOME` (plus lu par aucun script) ;
 - `/almanach/index.json` vient de `ALMANACH` declare seulement dans `content/almanach/_index.md` ;
 - ne pas remettre `ALMANACH` dans `outputs.section` ;
 - apres build propre, `public/almanach/index.json` doit exister et `public/almanach/index.html` ne doit pas exister.
@@ -138,7 +137,7 @@ L’antenne radio est un outil léger de veille académique, non une archive exh
 `/rhizome-curieux/`
 
 - Liste statique (racines et spores), sans JS.
-- Front matter critique : `full_width: true`, `layout: "list"`, outputs `HTML` + `RHIZOME`.
+- Front matter critique : `full_width: true`, `layout: "list"`, outputs `HTML`.
 
 `/patafoin/`
 

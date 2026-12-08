@@ -2,10 +2,9 @@
 title: "rhizome curieux"
 description: "Rhizome de petites découvertes."
 full_width: true
-layout: "list"  # <--- FORCE LA RÉSOLUTION vers list.rhizome.json
+layout: "list"
 outputs: 
   - HTML
-  - RHIZOME
 
 items:
   - title: "le collège"

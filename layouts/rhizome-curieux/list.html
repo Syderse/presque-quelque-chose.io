@@ -1,8 +1,7 @@
 {{ define "main" }}
 {{/* Rhizome (P17) — liste lisible par défaut, sans JS, sur le socle site.css.
      Racines = notes internes (.Pages, avec leur petit texte) ; spores = liens
-     externes (front matter `items`). Les données viennent de la même fonction
-     que l'endpoint RHIZOME (/rhizome-curieux/index.json), conservé intact.
+     externes (front matter `items`), via functions/get-rhizome-items.html.
      Chaque item porte l'encre de sa couleur (pavé, aplat au survol).
      Différenciation par taille/graisse/mono, jamais par un gris. */}}
 {{ $rhizome := partial "functions/get-rhizome-items.html" . }}
