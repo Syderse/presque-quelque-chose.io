@@ -1,5 +1,5 @@
 ---
-title: "suivre"
+title: "Suivre le site"
 description: "Être prévenu quand une pièce arrive ici. Sans newsletter, sans compte, sans rien."
 layout: "single"
 hide_footer: true
@@ -8,28 +8,33 @@ outputs:
   - HTML
 ---
 
-Ici, pas de newsletter. Le site tient un flux RSS, une adresse toujours la même où il annonce chaque nouvelle pièce. Le flux n'envoie rien de lui-même, il faut un outil qui le lise pour vous. Deux possibilités, selon votre goût pour l'installation de choses.
+J'ai pas de newsletter, mais si y en a qui veulent recevoir un bip bip quand y a du nouveau sur mon site, j'ai deux solutions simples à vous proposer. Le site tient un flux RSS, une adresse fixe, comme les podcasts, les radios, les revues, etc. Y a des outils qui lisent ce flux et qui peuvent vous tenir informés des changements sur le site. Je connais deux possibilités et le choix dépend de votre goût pour installer des trucs.
+
+Dans les deux cas ce sont des services tiers que je ne tiens pas. Je ne connaitrai même pas votre adresse mail.
 
 <p class="flux-adresse"><code>https://presque-quelque-chose.com/index.xml</code></p>
 
 <section class="card voie">
 
-## dans une application
+## Dans une application
 
-Un lecteur de flux est une boîte aux lettres pour sites. On y dépose l'adresse ci-dessus, et il relève tout seul ce qui est nouveau, ici comme sur les autres sites qu'on y range, sans algorithme pour trier à votre place.
+Un lecteur de flux est une boîte aux lettres pour sites. On y dépose l'adresse ci-dessus, et ça veille pour vous ensuite, typiquement, soit ça fait bip bip, soit juste ça ajoute une ligne dans votre répertoire à flux RSS : presque-quelque-chose a du nouveau.
 
-NetNewsWire sur Mac et iPhone, Feeder sur Android : gratuits et sans compte. Inoreader marche dans n'importe quel navigateur, gratuit avec un compte.
+Gratuits et sans compte :
+
+- NetNewsWire sur Mac et iPhone ;
+- Feeder sur Android.
+
+Inoreader marche dans n'importe quel navigateur, gratuit aussi, mais faut un compte.
 
 </section>
 
 <section class="card voie">
 
-## par courriel
+## Par courriel
 
-Rien à installer. Sur [Blogtrottr](https://blogtrottr.com/), collez l'adresse du flux et la vôtre, et chaque nouvelle pièce viendra frapper à votre boîte. Un lien en bas de chaque message suffit pour arrêter.
-
-C'est un service tiers, gratuit, que je ne tiens pas. Il connaîtra votre adresse électronique, moi pas même.
+Rien à installer. Vous allez sur [Blogtrottr](https://blogtrottr.com/), vous collez l'adresse du flux et votre adresse mail, et vous serez tenu au courant ensuite par mail. Rassurez-vous, y aura le petit lien pour se désabonner le jour où ça commencera à vous embêter.
 
 </section>
 
-Reste la vieille méthode, repasser de temps en temps voir si quelque chose a bougé. Elle marche aussi.
+Sinon vous pouvez continuer à repasser de temps en temps voir si quelque chose a bougé. C'est plus aventureux, mais aussi plus hasardeux.
