@@ -10,12 +10,11 @@ tags:
   - langue
   - police
 authors:
-  - mathieu-allag
+  - Mathieu Allag
+  - Rayan Safa
 ---
 
 **Moquée au XIX<sup>e</sup> siècle pour son « _latin de gendarme_ », un jargon de procès-verbal qui se voulait savant, la police l’est aujourd’hui pour son sabir de Snapchat. Depuis octobre 2026, le slogan « _Bismillah c’est les ténèbres_ », tiré d’un message sur l’application attribué à un policier infiltré, s’affiche sur de nombreuses pancartes du mouvement lycéen. Conjonction d’une formule arabe religieuse et d’une expression familière française, elle traduit la façon maladroite dont la police chercherait à s’approprier le langage de la jeunesse. Si l’expression est devenue virale, c’est qu’entre surveillants et surveillés, la question du « _comment tu me parles_ » dure depuis deux siècles.**
-
-Par Mathieu Allag et Rayan Safa
 
 « _Si nous nous privons de Snapchat, nous courons le risque de ne pas parler aux jeunes_ », prévenait en janvier 2021 Michel Lavaud, alors porte-parole de la police nationale, dont le nouveau compte devait aller « _à la rencontre des jeunes_ ». Cinq ans plus tard, en plein mouvement lycéen, un inconnu qui signe Youssef écrit à des élèves sur l’application : « _Au fait, tu peux me donner les noms de qui sera au blocus ? On va bien manigancer avec ma djellaba._ » Voilà pour la rencontre.
 

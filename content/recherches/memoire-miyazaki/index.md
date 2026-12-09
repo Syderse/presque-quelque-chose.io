@@ -14,7 +14,7 @@ tags:
   - miyazaki
   - études asiatiques
 authors:
-  - mathieu-allag
+  - Mathieu Allag
 
 # --- Standard Grid System ---
 icon: "🐛"

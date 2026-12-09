@@ -5,6 +5,11 @@
 
   {{/* --- Méta : date, caractères, version Git — mono discret ------------- */}}
   <dl class="article-footer-meta">
+    {{ if not .Params.authors }}
+    <dt>auteur</dt>
+    <dd>presque-quelque-chose</dd>
+    {{ end }}
+
     <dt>publié</dt>
     <dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></dd>
 

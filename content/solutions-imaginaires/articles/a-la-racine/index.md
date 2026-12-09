@@ -10,12 +10,10 @@ tags:
   - enfants de la creuse
   - la réunion
 authors:
-  - mathieu-allag
+  - Mathieu Allag
 ---
 
 **Le 29 juin 2026, l’appellation « _enfants de la Creuse_ » a été rayée de la loi française, pour être remplacée par « _mineurs de La Réunion transplantés en France hexagonale_ ». Votée à l’unanimité, la formule déplaît pourtant à celles et ceux qu’elle désigne, à savoir les deux mille enfants et adolescents déplacés de La Réunion vers l’Hexagone de 1962 à 1984. Quarante ans après, chaque mot pour raconter cette histoire reste une bataille.**
-
-Par Mathieu Allag
 
 « _Quand on transplante un arbre, il n’est pas sûr que les racines reprennent comme il faut_ », confie Jean-Charles Pitou, déporté dans la maison d’enfants de Quézac, dans le Cantal, en 1965, à l’âge de neuf ans. L’association qu’il préside, Génération brisée, a cosigné une lettre ouverte adressée à l’Élysée demandant de parler de _déportation_ et non plus de _transplantation_, un terme qui « _atténue la violence des faits_ ». Jean-Charles Pitou y voit un calcul : « _Transplantation, ça passe mieux et ça fait moins d’effets et moins d’argent à donner._ » Marie-Germaine Périgogne, présidente de la Fédération des enfants déracinés des DROM, explique que « _le terme ‘transplantation’ nous déplaît profondément, même si nous avons dû nous résoudre à l’utiliser_ ». Jean-Charles Pitou, lui, ne s’y résout pas. Il insiste pour utiliser le mot _déporté_.
 

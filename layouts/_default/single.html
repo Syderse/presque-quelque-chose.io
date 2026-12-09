@@ -26,8 +26,11 @@
   {{ $pdfSize = cond (gt $ko 1024) (replace (printf "%.1f Mo" (div (float $ko) 1024)) "." ",") (printf "%d ko" $ko) }}
 {{ end }}
 <header class="article-header page-head">
-  <h1 class="article-title">{{ .Title }}</h1>
+  <h1 class="article-title">{{ partial "functions/titre.html" . }}</h1>
   {{ with .Description }}<p class="article-lede">{{ . }}</p>{{ end }}
+  {{/* Signature : noms écrits en clair dans authors, joints « A, B et C ».
+       Sans authors, rien ici : « presque-quelque-chose » en pied d'article. */}}
+  {{ if not $savant }}{{ with .Params.authors }}<p class="article-byline">par {{ delimit . ", " " et " }}</p>{{ end }}{{ end }}
 
   {{ if not $savant }}
   <div class="article-meta">
@@ -44,7 +47,7 @@
   <aside class="fiche card" aria-label="Notice">
     <p class="fiche-h">notice</p>
     <dl class="fiche-dl">
-      {{ with .Params.authors }}<dt>auteur</dt><dd>{{ range $i, $a := . }}{{ if $i }}, {{ end }}{{ replace $a "-" " " | title }}{{ end }}</dd>{{ end }}
+      {{ with .Params.authors }}<dt>auteur</dt><dd>{{ delimit . ", " " et " }}</dd>{{ end }}
       {{ with .Date }}{{ if not .IsZero }}<dt>réalisé</dt><dd><time datetime="{{ .Format "2006-01-02" }}">{{ time.Format ":date_long" . }}</time></dd>{{ end }}{{ end }}
       {{ if and (not .PublishDate.IsZero) (ne (.PublishDate.Format "2006-01-02") (.Date.Format "2006-01-02")) }}<dt>en ligne</dt><dd><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ time.Format ":date_long" .PublishDate }}</time></dd>{{ end }}
       {{ with .Params.tags }}<dt>mots-clés</dt><dd>{{ partial "tag-labels.html" (dict "tags" . "class" "fiche-tags") }}</dd>{{ end }}

@@ -10,12 +10,10 @@ tags:
   - jeu vidéo
   - critique
 authors:
-  - mathieu-allag
+  - Mathieu Allag
 ---
 
 **Des petites créatures faites de trois blocs arrondis, sortes de canetons ou de pingouins peut-être, battent l’air de leurs bras courtauds au milieu d’une île miniature. Ces avatars transportent les joueurs dans un monde d’étranges aventures. _Big Walk_, création du studio House House sortie le 4 août, est un jeu en ligne d’énigmes en coopération, à deux ou à douze, où l’on passe autant de temps à se creuser la tête qu’à marcher et poireauter ensemble.**
-
-Par Mathieu Allag
 
 Sur le papier, il s’agit de parcourir l’île, en quête de drôles de petits édifices où se cachent les casse-tête. Le studio House House a eu l’idée du jeu pendant les confinements du covid, et plutôt que de chercher l’immersion par le réalisme, le studio a choisi le détour. Pour réunir les joueurs qui ne pouvaient se voir qu’à travers de petites fenêtres d’écran, il les a glissés dans la peau de bonshommes loufoques qui parcourent une reproduction à petite échelle du Wilsons Promontory, un parc national du sud de l’Australie.
 

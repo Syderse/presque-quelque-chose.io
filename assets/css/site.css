@@ -941,9 +941,7 @@ caption {
    jamais par un gris. */
 
 .article-footer {
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 2px solid var(--rule);
+  margin-top: 4.5rem;
 }
 
 /* Méta : libellés mono petits, valeurs en corps — distinction par la taille. */
@@ -1021,7 +1019,6 @@ caption {
 }
 .related-item + .related-item {
   margin-top: 0;
-  border-top: 1px solid var(--rule);
 }
 
 .related-item .related-date {
@@ -1970,6 +1967,11 @@ caption {
   line-height: 1.4;
 }
 
+.article-byline {
+  margin: 0.7rem 0 0;
+  font-style: italic;
+}
+
 .article-meta {
   margin-top: 0.9rem;
 }
@@ -2010,6 +2012,51 @@ caption {
   letter-spacing: -0.02em;
 }
 
+/* Article de presse : le markdown commence par un paragraphe tout en gras
+   (chapeau, collé tel quel d'Obsidian). Il devient un chapeau en graisse
+   normale (le gras reste aux titres), plus grand, détaché par l'espace.
+   Dans ces articles, intertitres numérotés et colophon final (« Paru
+   dans… » après le dernier ---). Aucun filet : le seul de la page est
+   celui sous l'en-tête. Rien à changer dans le markdown. */
+.article-prose > p:first-child:has(> strong:only-child) {
+  margin-bottom: 2rem;
+  font-size: 1.16em;
+  line-height: 1.5;
+}
+.article-prose > p:first-child > strong:only-child {
+  font-weight: inherit;
+}
+
+.article-prose:has(> p:first-child > strong:only-child) {
+  counter-reset: intertitre;
+}
+.article-prose:has(> p:first-child > strong:only-child) > h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 2.6rem;
+  font-size: 1.3rem;
+}
+.article-prose:has(> p:first-child > strong:only-child) > h2::before {
+  counter-increment: intertitre;
+  content: counter(intertitre);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--sec-deep);
+}
+
+.article-prose:has(> p:first-child > strong:only-child) > hr:has(+ p:last-child) {
+  margin-block: 2.6rem 0;
+}
+.article-prose:has(> p:first-child > strong:only-child) > hr + p:last-child {
+  margin-top: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
 /* Pièce jointe : objet à ombre pleine. */
 .article-attachment {
   margin-top: 2rem;
@@ -2035,11 +2082,9 @@ caption {
   font-size: 0.72rem;
 }
 
-/* Notes de bas de page (goldmark) : petit corps, filet plein. */
+/* Notes de bas de page (goldmark) : petit corps, détachées par l'espace. */
 .footnotes {
-  margin-top: 3rem;
-  padding-top: 0.75rem;
-  border-top: 2px solid var(--rule);
+  margin-top: 3.5rem;
   font-size: 0.9rem;
 }
 .footnotes hr {
