@@ -133,7 +133,12 @@
 {{- /* interface Pagefind (recherche) */ -}}
 {{- $src = merge $src (dict "pagefind" `
   window.addEventListener('DOMContentLoaded', () => {
-    if (typeof PagefindUI === 'undefined') return;
+    if (typeof PagefindUI === 'undefined') {
+      // Pas d'index (dev local sans « make index ») : on le dit au lieu de se taire.
+      var box = document.getElementById('search');
+      if (box) box.textContent = "L'index de recherche est introuvable ici.";
+      return;
+    }
     new PagefindUI({
       element: '#search',
       showSubResults: true,

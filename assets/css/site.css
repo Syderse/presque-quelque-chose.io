@@ -1134,6 +1134,19 @@ caption {
   margin-left: auto;
 }
 
+/* Loupe devant « fouiller » : un trait de 2 px à la couleur du lien. */
+.loupe {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.3em;
+  vertical-align: -0.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+}
+
 /* Bascule de thème (accueil et en-tête). Libellé selon le mode courant. */
 .theme-toggle {
   padding: 0.05em 0.55em;
