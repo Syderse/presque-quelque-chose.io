@@ -77,9 +77,13 @@
     {{/* --- Colonne de droite : objets à manipuler --- */}}
     <div class="home-side">
 
+      {{/* Une carte à jouer posée de travers sur la planche : index aux deux
+           coins (le second retourné), elle se redresse au survol. */}}
       <a class="card card-hasard" href="/solutions-imaginaires/" data-hasard>
+        <span class="hasard-corner" aria-hidden="true">?</span>
         <span class="hasard-kicker">tirer une carte</span>
-        <span class="hasard-label">un texte au hasard&nbsp;↗</span>
+        <span class="hasard-label">se perdre quelque part</span>
+        <span class="hasard-corner hasard-corner--bas" aria-hidden="true">?</span>
       </a>
 
       {{/* DOM reconverti (P15) — le bouton récalcitrant, haut dans la colonne

@@ -1317,7 +1317,8 @@ caption {
   letter-spacing: 0.05em;
 }
 
-.latest-title {
+.latest-title,
+.latest-title:visited {
   grid-area: title;
   justify-self: start;
   font-size: 1.12rem;
@@ -1385,15 +1386,45 @@ caption {
   gap: 2rem;
 }
 
+/* Au hasard : une carte à jouer posée un peu de travers sur la planche.
+   Index « ? » aux deux coins (le second retourné, comme sur un jeu de
+   cartes), texte centré ; elle se redresse au survol. Ombre rose. */
 .card-hasard {
   --ink: var(--p-rose);
-  display: block;
-  color: var(--on-ink);
-  background: var(--p-rose);
+  display: grid;
+  justify-items: center;
+  padding: 1.1rem 1.25rem 1.2rem;
+  color: var(--fg);
+  text-align: center;
   text-decoration: none;
+  transform: rotate(-1.5deg);
+  transition: transform 0.15s ease-out;
 }
 .card-hasard:visited {
-  color: var(--on-ink);
+  color: var(--fg);
+}
+.card-hasard:hover,
+.card-hasard:focus-visible {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-hasard { transition: none; }
+}
+
+.hasard-corner {
+  position: absolute;
+  top: 0.45rem;
+  left: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+.hasard-corner--bas {
+  top: auto;
+  left: auto;
+  bottom: 0.45rem;
+  right: 0.6rem;
+  transform: rotate(180deg);
 }
 
 .hasard-kicker {
@@ -1405,11 +1436,10 @@ caption {
 
 .hasard-label {
   display: block;
-  margin-top: 0.2rem;
-  font-size: 1.7rem;
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  margin-top: 0.25rem;
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.25;
 }
 
 .almanach-entry {
