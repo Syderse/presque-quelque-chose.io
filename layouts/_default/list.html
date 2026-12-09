@@ -8,7 +8,7 @@
 {{ $no := partial "functions/section-no.html" . }}
 {{ $cards := eq .Section "ondes-pixels" }}
 {{ $all := where .RegularPagesRecursive "Draft" false }}
-<div class="list">
+<div class="list{{ if and .Sections (not $cards) }} list--dossiers{{ end }}">
 
   <header class="list-head page-head">
     <p class="page-kicker">
@@ -26,6 +26,35 @@
 
   {{ if not .Sections }}
     {{ with .RegularPages }}{{ partial "list-entries.html" .ByWeight }}{{ end }}
+  {{ else if not $cards }}
+  {{/* Planche de dossiers : chaque dossier en objet (cadre, ombre pleine de
+       la section), en grille de 1 à 3 colonnes. Les $max premières pièces,
+       puis un renvoi vers le dossier entier. */}}
+  {{ $max := 5 }}
+  <div class="dossier-grid">
+  {{ range (.Sections | append .RegularPages).ByWeight }}
+    <section class="card dossier">
+      <h2 class="list-group-title">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ if .IsSection }}<span class="list-group-count">{{ len .RegularPagesRecursive }} pièce{{ if gt (len .RegularPagesRecursive) 1 }}s{{ end }}</span>{{ end }}
+      </h2>
+      {{ with .Description }}<p class="list-group-desc">{{ . }}</p>{{ end }}
+      {{ if .IsSection }}
+        {{ with .Pages.ByWeight }}
+          <ul class="entry-list">
+            {{ range first $max . }}
+              <li class="entry"><a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "entry-meta.html" . }}</li>
+            {{ end }}
+          </ul>
+        {{ end }}
+        {{ $n := len .RegularPagesRecursive }}
+        {{ if gt (len .Pages) $max }}<p class="dossier-more"><a href="{{ .RelPermalink }}">les {{ $n }} pièces →</a></p>{{ end }}
+      {{ else }}
+        {{ partial "entry-meta.html" . }}
+      {{ end }}
+    </section>
+  {{ end }}
+  </div>
   {{ else }}
   {{ range (.Sections | append .RegularPages).ByWeight }}
     <section class="list-group{{ if .IsSection }} list-group--dossier{{ end }}">
@@ -38,13 +67,8 @@
         {{ with .Pages }}
           {{ partial "list-entries.html" .ByWeight }}
         {{ end }}
-      {{ else if $cards }}
-        <div class="card-grid card-grid--solo">{{ partial "entry-card.html" (dict "page" . "title" false) }}</div>
       {{ else }}
-        <div class="entry entry--solo">
-          {{ with .Description }}<p class="entry-desc">{{ . }}</p>{{ end }}
-          {{ partial "entry-meta.html" . }}
-        </div>
+        <div class="card-grid card-grid--solo">{{ partial "entry-card.html" (dict "page" . "title" false) }}</div>
       {{ end }}
     </section>
   {{ end }}

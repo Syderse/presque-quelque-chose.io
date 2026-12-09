@@ -1679,6 +1679,49 @@ caption {
   font-style: italic;
 }
 
+/* Planche de dossiers (section à sous-dossiers, hors ondes & pixels) :
+   la page s'élargit, chaque dossier devient un objet, 1 à 3 colonnes. */
+.list--dossiers {
+  max-width: 68rem;
+}
+.list--dossiers > .list-head {
+  max-width: 44rem;
+}
+
+.dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 2rem 1.75rem;
+  align-items: start;
+  margin-top: 2.75rem;
+}
+
+/* Dans un dossier : titre puis date dessous, sans colonne de gauche. */
+.dossier .entry {
+  display: block;
+  padding-block: 0.45rem;
+}
+.dossier .entry-title {
+  font-size: 1.05rem;
+}
+.dossier .entry-date {
+  display: block;
+  margin-top: 0.1rem;
+}
+
+.dossier-more {
+  margin: 0.6rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 2px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+.dossier-more a,
+.dossier-more a:visited {
+  color: var(--fg-strong);
+}
+
 /* Entrées : date en colonne de gauche (large), titre lourd, description,
    étiquettes. Empilé sur petit écran. */
 .entry-list {
