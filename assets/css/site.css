@@ -330,7 +330,7 @@ a.broken-link::after {
 /* --- Citations : filet à gauche, couleur du texte ------------------------ */
 
 blockquote {
-  border-left: 6px double var(--rule);
+  border-left: 3px solid var(--rule);
   padding-left: 1em;
   font-style: italic;
 }
@@ -421,7 +421,7 @@ td {
 }
 
 thead th {
-  border-bottom: 3px double var(--rule);
+  border-bottom: 2px solid var(--rule);
 }
 
 caption {
@@ -462,13 +462,13 @@ caption {
 
 /* --- En-tête des pages intérieures ------------------------------------------
    Manchette réduite de l'accueil : titre lourd en surimpression rose, sections
-   en liens texte, la section courante en aplat de son encre, double filet bas. */
+   en liens texte, la section courante en aplat de son encre, filet plein bas. */
 
 .site-header {
   padding-top: 1.25rem;
   padding-bottom: 0.6rem;
   margin-bottom: 2rem;
-  border-bottom: 3px double var(--rule);
+  border-bottom: 2px solid var(--rule);
 }
 
 .site-title {
@@ -544,14 +544,14 @@ caption {
 }
 
 /* --- Pied de page (P06) -------------------------------------------------------
-   Double filet haut, petit texte, et le nuancier de la gamme : les huit
+   Filet plein haut, petit texte, et le nuancier de la gamme : les huit
    pastels en pavés jointifs, comme une barre de contrôle d'imprimeur. Pur CSS. */
 
 .site-footer {
   position: relative;
   margin-top: 4rem;
   padding-block: 1.25rem;
-  border-top: 3px double var(--rule);
+  border-top: 2px solid var(--rule);
   font-size: 0.875rem;
 }
 
@@ -943,7 +943,7 @@ caption {
 .article-footer {
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 3px double var(--rule);
+  border-top: 2px solid var(--rule);
 }
 
 /* Méta : libellés mono petits, valeurs en corps — distinction par la taille. */
@@ -1112,7 +1112,7 @@ caption {
   line-height: 1.35;
 }
 
-/* Bandeau de journal : double filet, date à gauche, outils à droite. */
+/* Bandeau de journal : filets pleins, date à gauche, outils à droite. */
 .home-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1121,7 +1121,7 @@ caption {
   gap: 0.5rem 1.5rem;
   margin-top: 1.4rem;
   padding-block: 0.45rem;
-  border-block: 3px double var(--rule);
+  border-block: 2px solid var(--rule);
   background: var(--bg);
   font-family: var(--mono);
   font-size: 0.78rem;
@@ -1193,7 +1193,7 @@ caption {
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.025em;
-  border-bottom: 3px double var(--rule);
+  border-bottom: 2px solid var(--rule);
 }
 
 /* Survol des cartes cliquables : le titre se souligne, rien d'autre. */
@@ -1560,7 +1560,7 @@ caption {
    - titres lourds (800), sans aucune encre sur les mots du titre ;
    - titres de liste en aplat d'encre de section (.hl-sec), texte --on-ink ;
    - grand numéro d'inventaire de la section, comme sur les cartes d'accueil ;
-   - doubles filets pour les séparations majeures, filet simple entre entrées ;
+   - filet plein de 2 px (l'épaisseur des cadres) pour les séparations majeures, filet de 1 px entre entrées ;
    - étiquettes carrées pour les mots-clés ;
    - ombre pleine décalée (.card) réservée aux objets : embeds, fiches, boutons.
    La prose reste calme : mesure 66ch, interlignage 1.55, rien derrière. */
@@ -1569,12 +1569,12 @@ caption {
   --ink: var(--sec-ink);
 }
 
-/* En-tête de page : kicker mono, numéro d'encre, titre, double filet bas. */
+/* En-tête de page : kicker mono, numéro d'encre, titre, filet plein bas. */
 .page-head {
   position: relative;
   margin-bottom: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 3px double var(--rule);
+  border-bottom: 2px solid var(--rule);
 }
 
 .page-kicker {
@@ -1649,7 +1649,7 @@ caption {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  border-bottom: 3px double var(--rule);
+  border-bottom: 2px solid var(--rule);
 }
 
 .list-group-title a,
@@ -1881,11 +1881,11 @@ caption {
   font-size: 0.72rem;
 }
 
-/* Notes de bas de page (goldmark) : petit corps, double filet. */
+/* Notes de bas de page (goldmark) : petit corps, filet plein. */
 .footnotes {
   margin-top: 3rem;
   padding-top: 0.75rem;
-  border-top: 3px double var(--rule);
+  border-top: 2px solid var(--rule);
   font-size: 0.9rem;
 }
 .footnotes hr {
@@ -1926,7 +1926,7 @@ caption {
   font-size: 0.74rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border-bottom: 3px double var(--rule);
+  border-bottom: 2px solid var(--rule);
 }
 
 .fiche-dl {
@@ -2176,7 +2176,7 @@ caption {
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  border-bottom: 3px double var(--rule);
+  border-bottom: 2px solid var(--rule);
 }
 
 .rhizome-count {
@@ -2349,7 +2349,7 @@ caption {
 .antenne-about {
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 3px double var(--rule);
+  border-top: 2px solid var(--rule);
 }
 
 .antenne-about-title,
