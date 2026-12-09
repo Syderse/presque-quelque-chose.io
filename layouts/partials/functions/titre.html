@@ -1,0 +1,7 @@
+{{/* Titre d'affichage d'une page. Le champ title reste en texte brut (balise
+     <title>, flux, fil d'Ariane) ; un champ titre facultatif, en markdown
+     en ligne, le remplace dans les titres visibles quand il faut de
+     l'italique (titre d'œuvre, de revue) : titre: "Articles *Strapontin*". */}}
+{{ $t := .Title }}
+{{ with .Params.titre }}{{ $t = $.RenderString . }}{{ end }}
+{{ return $t }}
