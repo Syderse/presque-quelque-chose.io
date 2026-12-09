@@ -1,17 +1,18 @@
 {{/* Carte d'une pièce audio/vidéo (ondes & pixels) : miniature réelle si la
      pièce contient une vidéo, sinon un écran en aplat de l’encre de section ; puis titre, date,
-     description. Reçoit dict "page" et "title" (false si un intertitre le porte déjà). */}}
+     description. Reçoit dict "page", "title" (false si un intertitre le porte déjà)
+     et "isolat" (true : grande carte d'une pièce isolée, écran à gauche). */}}
 {{ $p := .page }}
 {{ $thumb := partial "functions/yt-thumb.html" $p }}
 {{ $audio := findRE `type="(?:redcircle|spotify|acast)"` $p.RawContent 1 }}
-<a class="card media-card" href="{{ $p.RelPermalink }}">
+<a class="card media-card{{ if .isolat }} media-card--isolat{{ end }}" href="{{ $p.RelPermalink }}">
   <span class="media-screen{{ if not $thumb }} media-screen--uni{{ end }}">
     {{ with $thumb }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy" decoding="async">{{ end }}
     <span class="embed-play" aria-hidden="true"></span>
   </span>
   <span class="media-body">
-    <span class="media-kind">{{ if $thumb }}vidéo{{ end }}{{ if and $thumb $audio }} + {{ end }}{{ if $audio }}podcast{{ end }}{{ if not (or $thumb $audio) }}pièce{{ end }}</span>
-    {{ if .title }}<span class="media-title">{{ $p.Title }}</span>{{ end }}
+    <span class="media-kind">{{ if .isolat }}pièce isolée{{ if or $thumb $audio }} · {{ end }}{{ end }}{{ if $thumb }}vidéo{{ end }}{{ if and $thumb $audio }} + {{ end }}{{ if $audio }}podcast{{ end }}{{ if not (or $thumb $audio .isolat) }}pièce{{ end }}</span>
+    {{ if .title }}{{ if .isolat }}<h2 class="media-title">{{ $p.Title }}</h2>{{ else }}<span class="media-title">{{ $p.Title }}</span>{{ end }}{{ end }}
     {{ with $p.Description }}<span class="media-desc">{{ . }}</span>{{ end }}
     {{ if and $p.Date (not $p.Date.IsZero) }}<time class="media-date" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_medium" }}</time>{{ end }}
   </span>

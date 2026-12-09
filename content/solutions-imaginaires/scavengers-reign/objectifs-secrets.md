@@ -1,5 +1,7 @@
 ---
-title: "Fiches parasites"
+title: "Objectifs secrets des joueurs"
+aliases:
+  - /solutions-imaginaires/jeux/premier_jdr/04_fiches_parasites/
 weight: 40
 tags:
   - jeu de rôle

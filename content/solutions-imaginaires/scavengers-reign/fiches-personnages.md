@@ -1,5 +1,7 @@
 ---
-title: "Cartes personnages"
+title: "Fiches personnages à imprimer"
+aliases:
+  - /solutions-imaginaires/jeux/premier_jdr/05_cartes_personnages/
 weight: 71
 tags:
   - jeu de rôle

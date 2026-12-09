@@ -1,5 +1,7 @@
 ---
-title: "Cartes créatures"
+title: "Bestiaire à imprimer"
+aliases:
+  - /solutions-imaginaires/jeux/premier_jdr/06_cartes_creatures/
 weight: 70
 tags:
   - jeu de rôle

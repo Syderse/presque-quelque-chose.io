@@ -1,5 +1,7 @@
 ---
-title: "Script"
+title: "Le scénario, jour après jour"
+aliases:
+  - /solutions-imaginaires/jeux/premier_jdr/01_script/
 weight: 10
 tags:
   - jeu de rôle

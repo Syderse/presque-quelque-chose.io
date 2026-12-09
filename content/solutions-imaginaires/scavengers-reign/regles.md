@@ -1,5 +1,7 @@
 ---
-title: "Mécanismes de jeu"
+title: "Les règles du jeu"
+aliases:
+  - /solutions-imaginaires/jeux/premier_jdr/02_mecanismes/
 weight: 60
 tags:
   - jeu de rôle

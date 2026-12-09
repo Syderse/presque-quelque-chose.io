@@ -1,77 +1,100 @@
 {{ define "main" }}
 {{/* Gabarit de liste unifié — planche riso des pages intérieures.
      En-tête : numéro d'inventaire de la section (comme sur l'accueil), titre en
-     aplat d'encre, intro, compte. Puis une seule suite de regroupements titrés
-     et déployés : dossiers (.Sections) et pièces isolées au même rang, tri par
-     weight puis date. Sans sous-dossier (dossier lui-même), simple liste.
-     Dans ondes & pixels, les entrées sont des cartes à miniature. */}}
+     aplat d'encre, intro, compte. Puis une seule suite de rangées : dossiers
+     et pièces isolées au même rang (ordre : functions/rangs.html, weight puis
+     pièce la plus récente). Sans sous-dossier (dossier lui-même), simple liste.
+     Pièce isolée (isolat) : une page posée directement dans la section, ou un
+     ensemble à sous-pages marqué isolat: true (une pièce en plusieurs parties,
+     pas une série). Dans ondes & pixels, les entrées sont des cartes à miniature. */}}
 {{ $no := partial "functions/section-no.html" . }}
 {{ $cards := eq .Section "ondes-pixels" }}
 {{ $all := where .RegularPagesRecursive "Draft" false }}
-<div class="list{{ if and .Sections (not $cards) }} list--dossiers{{ end }}">
+{{ $dossiers := where .Sections "Params.isolat" "!=" true }}
+<div class="list{{ if .Sections }} list--dossiers{{ end }}">
 
   <header class="list-head page-head">
     <p class="page-kicker">
-      {{- if .IsSection }}{{ with .Parent }}{{ if not .IsHome }}<a href="{{ .RelPermalink }}">{{ .Title }}</a> › dossier{{ else }}section{{ end }}{{ end }}{{ end -}}
+      {{- if .IsSection }}{{ with .Parent }}{{ if not .IsHome }}<a href="{{ .RelPermalink }}">{{ partial "functions/titre.html" . }}</a> › {{ if $.Params.isolat }}pièce en {{ len $.Pages }} parties{{ else }}dossier{{ end }}{{ else }}section{{ end }}{{ end }}{{ end -}}
     </p>
     {{ with $no }}<span class="page-no" aria-hidden="true">{{ . }}</span>{{ end }}
-    <h1 class="list-title"><span class="hl hl-sec">{{ .Title }}</span></h1>
+    <h1 class="list-title"><span class="hl hl-sec">{{ partial "functions/titre.html" . }}</span></h1>
     {{ with .Content }}<div class="list-intro">{{ . }}</div>
     {{ else }}{{ with .Description }}<p class="list-intro">{{ . }}</p>{{ end }}{{ end }}
     {{ $n := len $all }}
     {{ if gt $n 1 }}
-      <p class="list-count">{{ $n }} pièces{{ with .Sections }} · {{ len . }} dossier{{ if gt (len .) 1 }}s{{ end }}{{ end }}</p>
+      <p class="list-count">{{ $n }} pièces{{ with $dossiers }} · {{ len . }} dossier{{ if gt (len .) 1 }}s{{ end }}{{ end }}</p>
     {{ end }}
   </header>
 
   {{ if not .Sections }}
     {{ with .RegularPages }}{{ partial "list-entries.html" .ByWeight }}{{ end }}
   {{ else if not $cards }}
-  {{/* Planche de dossiers : chaque dossier en objet (cadre, ombre pleine de
-       la section), en grille de 1 à 3 colonnes. Les $max premières pièces,
-       puis un renvoi vers le dossier entier. */}}
+  {{/* Planche d'objets : chaque dossier en objet (cadre, ombre pleine de la
+       section), en grille de 1 à 3 colonnes ; les $max premières pièces, puis
+       un renvoi. Une pièce isolée est un objet à part entière : kicker, grand
+       titre, description, date ; pour un ensemble, ses parties numérotées. */}}
   {{ $max := 5 }}
   <div class="dossier-grid">
-  {{ range (.Sections | append .RegularPages).ByWeight }}
+  {{ range partial "functions/rangs.html" . }}
+    {{ if or (not .IsSection) .Params.isolat }}
+      {{ $parts := cond .IsSection .Pages.ByWeight slice }}
+      <article class="card isolat{{ if not $parts }} isolat--seul{{ end }}">
+        <p class="isolat-kicker">{{ with $parts }}pièce en {{ len . }} parties{{ else }}pièce isolée{{ end }}</p>
+        <h2 class="isolat-title"><a href="{{ .RelPermalink }}">{{ partial "functions/titre.html" . }}</a></h2>
+        {{ with .Description }}<p class="isolat-desc">{{ . }}</p>{{ end }}
+        {{ with $parts }}
+          <ol class="isolat-parts">
+            {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+          </ol>
+        {{ else }}
+          {{ if and .Date (not .Date.IsZero) }}<time class="isolat-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>{{ end }}
+        {{ end }}
+      </article>
+    {{ else }}
     <section class="card dossier">
       <h2 class="list-group-title">
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        {{ if .IsSection }}<span class="list-group-count">{{ len .RegularPagesRecursive }} pièce{{ if gt (len .RegularPagesRecursive) 1 }}s{{ end }}</span>{{ end }}
+        <a href="{{ .RelPermalink }}">{{ partial "functions/titre.html" . }}</a>
+        <span class="list-group-count">{{ len .RegularPagesRecursive }} pièce{{ if gt (len .RegularPagesRecursive) 1 }}s{{ end }}</span>
       </h2>
       {{ with .Description }}<p class="list-group-desc">{{ . }}</p>{{ end }}
-      {{ if .IsSection }}
-        {{ with .Pages.ByWeight }}
-          <ul class="entry-list">
-            {{ range first $max . }}
-              <li class="entry"><a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "entry-meta.html" . }}</li>
-            {{ end }}
-          </ul>
-        {{ end }}
-        {{ $n := len .RegularPagesRecursive }}
-        {{ if gt (len .Pages) $max }}<p class="dossier-more"><a href="{{ .RelPermalink }}">les {{ $n }} pièces →</a></p>{{ end }}
-      {{ else }}
-        {{ partial "entry-meta.html" . }}
+      {{ with .Pages.ByWeight }}
+        <ul class="entry-list">
+          {{ range first $max . }}
+            <li class="entry"><a class="entry-title" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ partial "entry-meta.html" . }}</li>
+          {{ end }}
+        </ul>
       {{ end }}
+      {{ $n := len .RegularPagesRecursive }}
+      {{ if gt (len .Pages) $max }}<p class="dossier-more"><a href="{{ .RelPermalink }}">les {{ $n }} pièces →</a></p>{{ end }}
     </section>
+    {{ end }}
   {{ end }}
   </div>
   {{ else }}
-  {{ range (.Sections | append .RegularPages).ByWeight }}
-    <section class="list-group{{ if .IsSection }} list-group--dossier{{ end }}">
-      <h2 class="list-group-title">
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-        {{ if .IsSection }}<span class="list-group-count">{{ len .RegularPagesRecursive }} pièce{{ if gt (len .RegularPagesRecursive) 1 }}s{{ end }}</span>{{ end }}
-      </h2>
-      {{ if .IsSection }}
-        {{ with .Description }}<p class="list-group-desc">{{ . }}</p>{{ end }}
-        {{ with .Pages }}
-          {{ partial "list-entries.html" .ByWeight }}
-        {{ end }}
-      {{ else }}
-        <div class="card-grid card-grid--solo">{{ partial "entry-card.html" (dict "page" . "title" false) }}</div>
-      {{ end }}
+  {{/* Étagères (ondes & pixels) : une rangée par dossier, titre et
+       description à gauche, cartes à miniature à droite. Une pièce isolée
+       occupe sa rangée entière en grande carte : écran à gauche, texte à droite. */}}
+  <div class="shelves">
+  {{ range partial "functions/rangs.html" . }}
+    {{ if not .IsSection }}
+    <section class="shelf shelf--isolat" aria-label="{{ .Title }}">
+      {{ partial "entry-card.html" (dict "page" . "title" true "isolat" true) }}
     </section>
+    {{ else }}
+    <section class="shelf">
+      <header class="shelf-head">
+        <h2 class="list-group-title">
+          <a href="{{ .RelPermalink }}">{{ partial "functions/titre.html" . }}</a>
+          <span class="list-group-count">{{ if .Params.isolat }}pièce en {{ len .Pages }} parties{{ else }}{{ len .RegularPagesRecursive }} pièce{{ if gt (len .RegularPagesRecursive) 1 }}s{{ end }}{{ end }}</span>
+        </h2>
+        {{ with .Description }}<p class="list-group-desc">{{ . }}</p>{{ end }}
+      </header>
+      {{ with .Pages }}{{ partial "list-entries.html" .ByWeight }}{{ end }}
+    </section>
+    {{ end }}
   {{ end }}
+  </div>
   {{ end }}
 
 </div>

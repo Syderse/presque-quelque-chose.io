@@ -1696,6 +1696,46 @@ caption {
   margin-top: 2.75rem;
 }
 
+/* Étagères (ondes & pixels) : un filet plein ouvre chaque rangée ; sur
+   grand écran, le dossier à gauche, ses cartes à droite. */
+.shelves {
+  margin-top: 2.75rem;
+}
+.shelf {
+  padding-block: 1.1rem 1.75rem;
+  border-top: 2px solid var(--rule);
+}
+.shelf:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.shelf .list-group-title {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.shelf .card-grid {
+  margin-top: 0.6rem;
+}
+@media (min-width: 52rem) {
+  .shelf:not(.shelf--isolat) {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    column-gap: 2rem;
+    align-items: start;
+  }
+  .shelf .list-group-title {
+    display: block;
+    font-size: 1.3rem;
+  }
+  .shelf .list-group-count {
+    display: block;
+    margin-top: 0.35rem;
+  }
+  .shelf .card-grid {
+    margin-top: 0.3rem;
+  }
+}
+
 /* Dans un dossier : titre puis date dessous, sans colonne de gauche. */
 .dossier .entry {
   display: block;
@@ -1720,6 +1760,77 @@ caption {
 .dossier-more a,
 .dossier-more a:visited {
   color: var(--fg-strong);
+}
+
+/* Pièce isolée (isolat) : un objet à part entière, au même rang qu'un
+   dossier, sans liste ni filet. Kicker mono, grand titre (le seul gras),
+   description en italique, date ; pour un ensemble, ses parties numérotées. */
+.isolat-kicker {
+  margin: 0 0 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+.isolat-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  hyphens: manual;
+}
+.isolat-title a,
+.isolat-title a:visited {
+  color: var(--fg-strong);
+  text-decoration: none;
+}
+.isolat-title a:hover,
+.isolat-title a:focus-visible,
+.isolat--seul:hover .isolat-title a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+/* Pièce seule : tout l'objet est cliquable (lien étendu au cadre). */
+.isolat--seul .isolat-title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.isolat-desc {
+  margin: 0.75rem 0 0;
+  font-style: italic;
+  line-height: 1.45;
+}
+.isolat-date {
+  display: block;
+  margin-top: 0.9rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+.isolat-parts {
+  counter-reset: partie;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.isolat-parts li {
+  counter-increment: partie;
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr);
+  margin: 0;
+  padding-block: 0.2rem;
+}
+.isolat-parts li::before {
+  content: counter(partie, decimal-leading-zero);
+  padding-top: 0.28rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--sec-deep);
+}
+.isolat-parts a,
+.isolat-parts a:visited {
+  color: var(--fg);
 }
 
 /* Entrées : date en colonne de gauche (large), titre lourd, description,
@@ -2092,6 +2203,35 @@ caption {
 .media-card:focus-visible .media-title {
   text-decoration: underline;
   text-decoration-thickness: 2px;
+}
+
+/* Ondes & pixels : la pièce isolée prend sa rangée en grande carte,
+   écran à gauche et texte à droite dès qu'il y a la place. */
+.shelf--isolat .media-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.shelf--isolat .media-desc {
+  font-size: 1rem;
+  font-style: italic;
+}
+@media (min-width: 40rem) {
+  .media-card--isolat,
+  .media-card--isolat:visited {
+    flex-direction: row;
+  }
+  .media-card--isolat .media-screen {
+    flex: 0 0 55%;
+    border-bottom: 0;
+    border-right: 2px solid var(--rule);
+  }
+  .media-card--isolat .media-body {
+    gap: 0.45rem;
+    padding: 1rem 1.25rem 1.1rem;
+  }
 }
 
 /* Ondes & pixels : la façade d'embed se fait plus présente en tête de pièce. */

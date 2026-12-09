@@ -1,0 +1,22 @@
+{{/* Ordre des rangées d'une section : dossiers et pièces isolées mêlés.
+     Reçoit la section ; renvoie une collection de pages.
+     D'abord ce qui porte un weight (croissant), puis le reste du plus récent
+     au plus ancien, d'après la date de la pièce la plus récente (la date de
+     la pièce elle-même pour une pièce isolée). Brouillons exclus. */}}
+{{ $pesees := slice }}
+{{ $datees := slice }}
+{{ range .Sections | append .RegularPages }}
+  {{ if .Weight }}
+    {{ $pesees = $pesees | append . }}
+  {{ else }}
+    {{ $last := .Date }}
+    {{ if .IsSection }}
+      {{ with (where .RegularPagesRecursive "Draft" false).ByDate.Reverse }}{{ $last = (index . 0).Date }}{{ end }}
+    {{ end }}
+    {{ $datees = $datees | append (dict "p" . "k" ($last.Format "2006-01-02")) }}
+  {{ end }}
+{{ end }}
+{{ $out := slice }}
+{{ range sort $pesees "Weight" }}{{ $out = $out | append . }}{{ end }}
+{{ range sort $datees "k" "desc" }}{{ $out = $out | append .p }}{{ end }}
+{{ return $out }}
