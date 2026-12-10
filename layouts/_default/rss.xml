@@ -1,7 +1,9 @@
 {{- /* Flux RSS du site (accueil) et des sections. Même règle que la carte
        « Nouvelles entrées » de l'accueil : tri par mise en ligne (publishDate,
        sinon date), pages sans date écartées. Accueil : les sections de contenu ;
-       section : toutes ses pages, sous-sections comprises. antenne-radio a son
+       section : toutes ses pages, sous-sections comprises. Résumé = la seule
+       `description` du front matter, sinon rien (le résumé automatique aplatit
+       intertitres et sidenotes). antenne-radio a son
        propre flux (antenne-radio/list.rss.xml). */ -}}
 {{- $pages := .RegularPagesRecursive -}}
 {{- if .IsHome -}}
@@ -30,7 +32,9 @@
       <link>{{ .Permalink }}</link>
       <guid isPermaLink="true">{{ .Permalink }}</guid>
       <pubDate>{{ .PublishDate.Format $fmt | safeHTML }}</pubDate>
-      <description>{{ .Description | default .Summary | transform.XMLEscape | safeHTML }}</description>
+      {{- with .Description }}
+      <description>{{ . | transform.XMLEscape | safeHTML }}</description>
+      {{- end }}
     </item>
     {{- end }}
   </channel>
